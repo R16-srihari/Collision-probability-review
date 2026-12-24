@@ -1,0 +1,31 @@
+project:
+  type: manuscript
+  render: 
+    - index.qmd
+
+manuscript:
+  article: index.qmd
+
+format:
+  html:
+    styles: styles.css
+    comments:
+      hypothesis: true
+    number-sections: true
+    number-depth: 2
+  pdf:
+    include-in-header: 
+      text: |
+        \usepackage{etoolbox}
+        \AtBeginEnvironment{figure}{\centering}
+    number-sections: true
+    number-depth: 2
+    toc: true
+    toc-depth: 3
+    keep-tex: true
+
+  # (other formats)
+  # pdf: default
+
+execute:
+  freeze: auto
