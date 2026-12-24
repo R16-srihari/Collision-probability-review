@@ -1,0 +1,4035 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod,
+  oneside]{scrartcl}
+\usepackage{xcolor}
+\usepackage[left=1in,marginparwidth=2.0666666666667in,textwidth=4.1333333333333in,marginparsep=0.3in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{2}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{etoolbox}
+\AtBeginEnvironment{figure}{\centering}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{sidenotes}{}{\usepackage{sidenotes}}
+\@ifpackageloaded{marginnote}{}{\usepackage{marginnote}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Collision Probability Computation Methods for Space-Object Conjunction Assessment},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Collision Probability Computation Methods for Space-Object
+Conjunction Assessment}
+\author{Srihari S}
+\date{2026-12-24}
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Table of contents}
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+
+\subsection{Abstract}\label{abstract}
+
+Collision probability (\(P_c\)) is a fundamental statistical measure
+used in Space Situational Awareness (SSA) and conjunction assessment to
+quantify the likelihood of physical contact between two resident space
+objects (RSOs). Unlike deterministic conjunction metrics, such as the
+nominal miss distance or Distance of Closest Approach (DCA), collision
+probability accounts for uncertainty in the estimated orbital states of
+the objects and their physical dimensions.
+
+This chapter develops the theoretical foundations and computational
+methodologies used to evaluate collision probability. It begins with the
+construction of the relative position probability distribution, the
+definition of the combined hard-body radius, and the formulation of
+instantaneous and cumulative collision probabilities. It then explains
+the geometric reduction of high-speed encounters to a two-dimensional
+encounter-plane problem.
+
+The distinction between short-term and long-term encounters is examined
+in terms of relative velocity, trajectory curvature, encounter duration,
+uncertainty propagation, and the validity of simplifying assumptions.
+Computational methods are subsequently classified into numerical and
+analytical approaches. For short-term encounters, the chapter examines
+the Foster--Estes, Patera, Alfano, Chan, Bai, Xu, Serra, and
+García-Pelayo methods. For long-term encounters, it examines Monte Carlo
+simulation, Patera's nonlinear-motion method, Coppola's
+position--velocity probability-flux formulation, Gaussian mixture
+methods, adaptive local-Gaussian approximations, and Chan's special-case
+analytical formulation.
+
+Finally, the chapter presents algorithm-selection workflows,
+limitations, and practical considerations for implementing collision
+probability calculations in operational conjunction assessment.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Introduction to Collision Probability in Conjunction
+Assessment}\label{introduction-to-collision-probability-in-conjunction-assessment}
+
+\subsection{The need for probabilistic conjunction
+assessment}\label{the-need-for-probabilistic-conjunction-assessment}
+
+Conjunction assessment is the process of identifying and evaluating
+potentially hazardous close approaches between orbiting space objects.
+
+The predicted orbital trajectories of two RSOs can be used to calculate
+their nominal relative position:
+
+\[
+\mathbf r(t)=\mathbf r_s(t)-\mathbf r_p(t)
+\]
+
+where:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mathbf r_p(t)\) is the position vector of the primary object.
+\item
+  \(\mathbf r_s(t)\) is the position vector of the secondary object.
+\item
+  \(\mathbf r(t)\) is their relative position vector.
+\end{itemize}
+
+The nominal Distance of Closest Approach is
+
+\[
+d_{\mathrm{DCA}}=
+\min_{t\in[t_1,t_2]}
+\|\mathbf r(t)\|
+\]
+
+where \([t_1,t_2]\) denotes the assessment interval.
+
+Although DCA is useful for identifying close approaches, it does not
+independently quantify collision risk.
+
+Two conjunctions with identical nominal miss distances can have
+significantly different collision probabilities because their orbital
+uncertainties and physical dimensions may differ.
+
+For example:
+
+\begin{itemize}
+\tightlist
+\item
+  A nominal miss distance of 100 m may correspond to a high collision
+  probability when the positional uncertainty is small and concentrated
+  near the collision region.
+\item
+  The same miss distance may correspond to a substantially lower
+  collision probability when the uncertainty distribution is much
+  broader.
+\end{itemize}
+
+Consequently, conjunction assessment requires a probabilistic
+representation of the orbital states.
+
+The fundamental objective is to determine
+
+\[
+\boxed{
+P_c=P(\text{the two objects physically collide})
+}
+\]
+
+over a specified assessment interval.
+
+This probability depends on four principal elements:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The nominal relative trajectory of the two objects.
+\item
+  Their relative positional and velocity uncertainties.
+\item
+  Their physical dimensions, represented through a collision boundary.
+\item
+  The duration and geometry of the encounter.
+\end{enumerate}
+
+\subsection{Physical representation of the collision
+region}\label{physical-representation-of-the-collision-region}
+
+The physical geometry of spacecraft and debris objects can be
+complicated. Spacecraft may contain solar panels, antennas, protruding
+structures, and irregular surfaces.
+
+For computational simplicity, a common approximation represents each
+object by a circumscribed sphere.
+
+Let
+
+\[
+r_p=\text{radius of the primary object}
+\]
+
+\[
+r_s=\text{radius of the secondary object}
+\]
+
+The combined hard-body radius (HBR) is
+
+\[
+\boxed{R=r_c=r_p+r_s}
+\]
+
+The two-object collision problem can then be converted into an
+equivalent problem involving a point representing the primary object and
+a sphere of radius \(R\) representing the combined collision region.
+
+The collision condition is
+
+\[
+\boxed{
+\|\mathbf r(t)\|\leq R
+}
+\]
+
+A collision occurs whenever the relative position enters this combined
+sphere.
+
+This approximation avoids the need to model the instantaneous attitude
+and orientation of both objects. However, its accuracy depends on
+whether the selected spherical dimensions adequately represent their
+physical extents.
+
+\subsection{Positional uncertainty and probability
+distributions}\label{positional-uncertainty-and-probability-distributions}
+
+The actual positions of orbiting objects cannot be known perfectly.
+
+Orbit determination estimates the orbital state from observations, which
+contain measurement errors and are affected by imperfect dynamical
+models.
+
+The estimated state is therefore represented by a nominal value and an
+uncertainty distribution.
+
+For an individual object, the Cartesian state is
+
+\[
+\mathbf X=
+\begin{bmatrix}
+\mathbf r\\
+\mathbf v
+\end{bmatrix}
+\]
+
+with state covariance
+
+\[
+\mathbf P=
+\begin{bmatrix}
+\mathbf P_{rr}&\mathbf P_{rv}\\
+\mathbf P_{vr}&\mathbf P_{vv}
+\end{bmatrix}
+\]
+
+where:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mathbf P_{rr}\) represents position covariance.
+\item
+  \(\mathbf P_{vv}\) represents velocity covariance.
+\item
+  \(\mathbf P_{rv}\) and \(\mathbf P_{vr}\) represent position--velocity
+  cross-covariance.
+\end{itemize}
+
+The position uncertainty is described by the \(3\times3\) covariance
+matrix
+
+\[
+\mathbf C=
+E[(\mathbf r-\boldsymbol\mu)
+(\mathbf r-\boldsymbol\mu)^T]
+\]
+
+where \(\boldsymbol\mu\) is the nominal position.
+
+A commonly adopted approximation is a multivariate Gaussian
+distribution:
+
+\[
+\mathbf r\sim
+\mathcal N(\boldsymbol\mu,\mathbf C)
+\]
+
+Its probability density function is
+
+\[
+\boxed{
+p(\mathbf r)=
+\frac{1}{(2\pi)^{3/2}\sqrt{|\mathbf C|}}
+\exp\left[
+-\frac12
+(\mathbf r-\boldsymbol\mu)^T
+\mathbf C^{-1}
+(\mathbf r-\boldsymbol\mu)
+\right]
+}
+\]
+
+The covariance matrix determines the size, orientation, and spatial
+correlations of the uncertainty ellipsoid.
+
+It is important to recognize that covariance information does not, by
+itself, establish that the underlying probability distribution is
+Gaussian. Gaussianity is a modelling assumption that must be evaluated
+separately.
+
+\subsection{Construction of relative-position
+uncertainty}\label{construction-of-relative-position-uncertainty}
+
+The relative position is
+
+\[
+\mathbf r=\mathbf r_s-\mathbf r_p
+\]
+
+The relative-position covariance is obtained by applying the covariance
+transformation to the difference between the two random position
+vectors.
+
+In the general case,
+
+\[
+\boxed{
+\mathbf C_c=
+\mathbf C_s+\mathbf C_p
+-\mathbf C_{sp}-\mathbf C_{ps}
+}
+\]
+
+where
+
+\[
+\mathbf C_{sp}=
+\operatorname{Cov}(\mathbf r_s,\mathbf r_p)
+\]
+
+and
+
+\[
+\mathbf C_{ps}=\mathbf C_{sp}^T
+\]
+
+If the position errors are statistically independent,
+
+\[
+\boxed{
+\mathbf C_c=\mathbf C_p+\mathbf C_s
+}
+\]
+
+This is the conventional combined covariance used in many conjunction
+probability formulations.
+
+The cross-covariance terms must not be neglected when the two orbit
+solutions share observations, tracking information, or estimation errors
+that create significant statistical dependence.
+
+All covariance matrices must be expressed in the same coordinate frame,
+at the same epoch, and using consistent units before combination.
+
+\subsection{The role of the n-sigma uncertainty
+ellipsoid}\label{the-role-of-the-n-sigma-uncertainty-ellipsoid}
+
+The uncertainty distribution can be visualized through a
+three-dimensional covariance ellipsoid.
+
+The ellipsoid is defined by
+
+\[
+(\mathbf r-\boldsymbol\mu)^T
+\mathbf C^{-1}
+(\mathbf r-\boldsymbol\mu)
+\leq n^2
+\]
+
+For a three-dimensional Gaussian distribution, the probability mass
+contained in this ellipsoid is
+
+\[
+P(\chi_3^2\leq n^2)
+\]
+
+For example:
+
+\begin{itemize}
+\tightlist
+\item
+  \(n=3\) contains approximately 97.0709\% of the three-dimensional
+  Gaussian probability mass.
+\item
+  \(n=8\) contains approximately 99.999999\% of the probability mass.
+\end{itemize}
+
+The ellipsoid is useful for visualizing the uncertainty region and
+identifying the relevant encounter interval.
+
+However, the n-sigma ellipsoid is not the collision region. The
+collision region is determined by the hard-body radius. The ellipsoid
+merely describes where the uncertain position is likely to be found.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Mathematical Formulation of Collision
+Probability}\label{mathematical-formulation-of-collision-probability}
+
+\subsection{Instantaneous collision
+probability}\label{instantaneous-collision-probability}
+
+Instantaneous collision probability describes the probability of
+physical overlap at a particular instant \(t\).
+
+Let the relative position be Gaussian:
+
+\[
+\mathbf r(t)\sim
+\mathcal N(\boldsymbol\mu_r(t),\mathbf C_c(t))
+\]
+
+The instantaneous collision probability is obtained by integrating the
+relative-position PDF over the combined hard-body sphere:
+
+\[
+\boxed{
+P_{c,i}(t)=
+\iiint_{\|\mathbf r\|\leq R}
+p(\mathbf r;t)\,dV
+}
+\]
+
+Substituting the Gaussian PDF gives
+
+\[
+P_{c,i}(t)=
+\iiint_{\|\mathbf r\|\leq R}
+\frac{
+\exp\left[
+-\frac12(\mathbf r-\boldsymbol\mu_r)^T
+\mathbf C_c^{-1}
+(\mathbf r-\boldsymbol\mu_r)
+\right]
+}{
+(2\pi)^{3/2}\sqrt{|\mathbf C_c|}
+}
+\,dV
+\]
+
+This is a three-dimensional integration problem.
+
+The result represents the probability of overlap at the specified
+instant. It does not, by itself, determine the probability that a
+collision occurs at any time during the entire encounter.
+
+Detailed treatments of instantaneous collision probability appear in
+Section~\ref{sec-instantaneous-methods}.
+
+\subsection{Cumulative collision
+probability}\label{cumulative-collision-probability}
+
+Cumulative collision probability represents the probability of at least
+one collision during an assessment interval.
+
+Define the collision event
+
+\[
+\mathcal E=
+\left\{
+\exists t\in[t_1,t_2]:
+\|\mathbf r(t)\|\leq R
+\right\}
+\]
+
+Then
+
+\[
+\boxed{
+P_c=P(\mathcal E)
+}
+\]
+
+This is the most useful interpretation of collision probability for
+conjunction assessment.
+
+In general, cumulative collision probability cannot be obtained by
+simply adding instantaneous probabilities at successive time steps. The
+collision events at different times are statistically dependent because
+they are generated by the same uncertain initial orbital states.
+
+In general, cumulative collision probability cannot be obtained by
+simply adding instantaneous probabilities at successive time steps. The
+collision events at different times are statistically dependent because
+they are generated by the same uncertain initial orbital states.
+
+Computing \(P_c\) hinges on how the relative position \(\mathbf{r}(t)\)
+and its covariance evolve over \([t_1, t_2]\). Two limiting regimes
+emerge:
+
+\begin{itemize}
+\item
+  \textbf{Short-term encounters}: the pass is brief and fast, the
+  relative trajectory is nearly linear with constant velocity, and the
+  covariance is effectively frozen at TCA. Under these assumptions the
+  3D time-integral collapses to a 2D area integral over the encounter
+  plane.
+\item
+  \textbf{Long-term encounters}: nonlinear orbital motion,
+  time-dependent covariance growth, or multiple possible collision
+  entries invalidate the frozen-covariance approximation; the full
+  time-history must be propagated and integrated.
+\end{itemize}
+
+Detailed treatments appear in Section~\ref{sec-short-term} (short-term),
+Section~\ref{sec-short-term-methods} (short-term computation methods),
+Section~\ref{sec-long-term} - Section~\ref{sec-long-term-methods}
+(long-term), and Section~\ref{sec-encounter-duration}
+(regime-distinction criteria).
+
+\section{Instantaneous collision probability computation
+methods}\label{sec-instantaneous-methods}
+
+\subsection{Definition and computational
+objective}\label{definition-and-computational-objective}
+
+The instantaneous collision probability \(P_{c,i}(t)\) is the
+probability that the relative position lies inside the combined
+hard-body region at a specified epoch \(t\). For a relative position
+\(\mathbf r(t)\) with probability density \(p_{\mathbf r}(\mathbf r;t)\)
+and combined hard-body radius \(R=r_p+r_s\), the probability is
+
+\[
+P_{c,i}(t)
+=
+\iiint_{\|\mathbf r\|\leq R}
+p_{\mathbf r}(\mathbf r;t)\,d^3r .
+\]
+
+When the relative position is Gaussian,
+
+\[
+P_{c,i}(t)
+=
+\iiint_{\|\mathbf r\|\leq R}
+\frac{\exp\left[-\frac{1}{2}
+(\mathbf r-\boldsymbol\mu_r(t))^T
+\mathbf C_c^{-1}(t)
+(\mathbf r-\boldsymbol\mu_r(t))\right]}
+{(2\pi)^{3/2}\sqrt{\left|\mathbf C_c(t)\right|}}
+\,d^3r .
+\]
+
+This is a single-epoch integral over a spherical collision region. It
+should not be confused with the cumulative probability of collision over
+an assessment interval. Instantaneous methods evaluate the overlap
+probability at one time, most commonly at TCA or at several selected
+instants, but they do not accumulate first-entry events over the full
+encounter {[}1{]}.
+
+The main difficulty is the irregular combination of the covariance
+ellipsoid and the hard-body sphere. Direct evaluation in three
+dimensions is inconvenient, so methods use coordinate transformations,
+series expansions, lower-dimensional integration, surrogate
+representations, or sampling.
+
+\subsection{Classification of instantaneous
+methods}\label{classification-of-instantaneous-methods}
+
+Instantaneous methods can be grouped according to how they represent the
+uncertainty and evaluate the overlap integral.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Analytical and series methods} replace the integral by a
+  closed-form approximation or a convergent series. Examples include
+  Chan's analytical and series formulations, Bai's positive-coefficient
+  series, Xu--Xiong's explicit expressions, Serra's series
+  representation, and García-Pelayo's general series formulation. These
+  methods are generally efficient for Gaussian short-term encounters.
+\item
+  \textbf{Numerical integration methods} evaluate the integral over the
+  encounter-plane region or over a related contour. Foster--Estes,
+  Alfano, and Patera are examples of this class. Their accuracy depends
+  on the quadrature or mesh, but they retain more geometric flexibility
+  than some closed-form formulas.
+\item
+  \textbf{Surrogate methods} construct an inexpensive approximation to
+  the uncertain state or its derived miss distance, then evaluate the
+  collision event using the approximation. Polynomial-chaos expansions,
+  conjugate unscented transformations, and Gaussian-mixture models are
+  examples.
+\item
+  \textbf{Sampling methods} estimate the probability as the fraction of
+  samples that satisfy the collision condition. Direct Monte Carlo
+  sampling is general but inefficient for rare conjunctions because the
+  number of samples required grows as the probability estimate becomes
+  smaller.
+\end{itemize}
+
+The relationship among these approaches is summarized in
+Table~\ref{tbl-instantaneous-methods}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Comparison of representative instantaneous collision
+probability methods}\label{tbl-instantaneous-methods}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Method (original reference)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Classification
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Key idea and assumptions
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Principal advantage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Main limitation
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Method (original reference)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Classification
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Key idea and assumptions
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Principal advantage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Main limitation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Chan analytical approximation {[}2{]} & Analytical approximation &
+Transform covariance to approximately isotropic coordinates and apply a
+moment-matched chi-squared or error-function approximation & Very fast
+closed-form evaluation & Accuracy decreases for strongly anisotropic
+covariance or large noncentrality \\
+Chan series formulation {[}2{]} & Semi-analytical series & Rotate and
+scale to principal axes, map the collision ellipse or related region,
+and evaluate a Rician or series integral & More accurate for anisotropic
+covariance than a fully isotropic approximation & Requires series terms
+and convergence control \\
+Polynomial-chaos expansion {[}3{]}, {[}4{]} & PCE surrogate plus
+sampling & Expand the relative state or miss distance in a polynomial
+basis and generate surrogate realizations & Captures non-Gaussian
+uncertainty and reduces expensive propagations & Accuracy depends on
+polynomial order, basis, and training samples \\
+Conjugate unscented transform {[}5{]} & Sigma-point and maximum-entropy
+surrogate & Match moments with conjugate sigma points and reconstruct
+the miss-distance PDF & Captures nonlinear moments with few points &
+Depends on moment accuracy and the maximum-entropy fit \\
+Gaussian mixture plus cuboid {[}6{]} & Gaussian-mixture surrogate &
+Represent the relative-position PDF by mixture components and replace
+the collision region by an equivalent rectangle or cuboid & Captures
+non-Gaussian shapes and permits component-wise integration & Splitting
+and cuboid approximations introduce assumptions and possible bias \\
+Direct Monte Carlo {[}7{]} & Numerical sampling & Draw relative-position
+samples at time \(t\) and count points inside the hard-body sphere &
+General, transparent, and readily convergent & Requires many samples for
+low collision probabilities \\
+\end{longtable}
+
+\subsection{Gaussian short-term
+formulations}\label{gaussian-short-term-formulations}
+
+For a high-relative-velocity, short-duration encounter, the relative
+motion is commonly approximated as rectilinear and the relative-position
+covariance is treated as constant over the collision interval. These
+assumptions reduce the time-dependent three-dimensional problem to a
+two-dimensional integral over the encounter plane.
+
+Let \(\boldsymbol\mu_r=(\mu_x,\mu_y)^T\) and \(\mathbf C_{xy}\) denote
+the projected relative-position mean and covariance in that plane. Then
+
+\[
+P_{c,i}
+\approx
+\iint_{\{(x,y):x^2+y^2\leq R^2\}}
+\frac{\exp\left[-\frac12
+(\mathbf r-\boldsymbol\mu_r)^T
+\mathbf C_{xy}^{-1}
+(\mathbf r-\boldsymbol\mu_r)\right]}
+{2\pi\sqrt{\left|\mathbf C_{xy}\right|}}
+\,dx\,dy .
+\]
+
+For an isotropic covariance, \(\mathbf C_{xy}=\sigma^2\mathbf I\). In
+polar coordinates, the angular integral can be performed analytically,
+leaving a one-dimensional integral involving a Rician distribution.
+Chan's series uses this result in either isotropic coordinates or after
+an anisotropic covariance is transformed and the collision ellipse is
+approximated by an equivalent circle. Other methods evaluate the
+two-dimensional integral directly, integrate around the boundary, or
+expand the Gaussian integral as a series.
+
+The short-term reduction is efficient when the covariance can reasonably
+be held constant and velocity uncertainty is negligible over the
+encounter. It is not valid in cases with strong relative-motion
+curvature, large covariance growth, or significant velocity uncertainty.
+
+\subsection{Chan's analytical and series
+methods}\label{chans-analytical-and-series-methods}
+
+Chan {[}2{]} developed both a fast analytical approximation and a more
+general semi-analytical series. The two formulations illustrate the
+tradeoff between computational speed and covariance accuracy.
+
+\subsubsection{Method A: isotropic analytical
+approximation}\label{method-a-isotropic-analytical-approximation}
+
+In Method A, the covariance is transformed to principal or isotropic
+coordinates. The key steps are:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Propagate states and covariances to epoch \(t\).}
+\item
+  \textbf{Form the relative mean and covariance.} Combine
+  \(\boldsymbol\mu_r(t)\) with \(\mathbf C_p(t)\) and
+  \(\mathbf C_s(t)\), including cross-covariance terms if the estimates
+  are dependent.
+\item
+  \textbf{Diagonalize the projected covariance.} Rotate the coordinate
+  frame and scale by the principal standard deviations so that the
+  Gaussian distribution becomes approximately isotropic.
+\item
+  \textbf{Compute the normalized miss distance.} In scaled coordinates,
+  calculate \(\delta=\|\boldsymbol\mu_r\|/\sigma\) and the corresponding
+  noncentrality parameter.
+\item
+  \textbf{Approximate the squared-distance distribution.} The radial
+  quantity is related to a noncentral chi-squared distribution. A
+  moment-matching or Wilson--Hilferty-type normal transformation
+  converts it to an approximately Gaussian variable \(T\).
+\item
+  \textbf{Evaluate the error-function probability.} For a transformed
+  collision threshold \(T_0\), Chan's approximate result has the form
+\end{enumerate}
+
+\[
+P_{c,i}\approx
+\frac12\left[
+1+\operatorname{erf}\left(\frac{T_0}{\sqrt2}\right)
+\right].
+\tag{1}
+\]
+
+The result is very fast because it requires only covariance
+transformation and a single error-function evaluation. It assumes
+Gaussian uncertainty and is most accurate when covariance anisotropy is
+mild. Accuracy deteriorates for strongly elongated covariance
+ellipsoids, large noncentrality, or nonlinear uncertainty that
+invalidates the moment-matching approximation.
+
+\textbf{Assumptions:} Gaussian relative-position uncertainty and
+adequate isotropic or mildly anisotropic covariance scaling.
+
+\textbf{Advantages:} Closed-form evaluation, very low computational
+cost, and suitability for repeated operational conjunction screening.
+
+\textbf{Limitations:} Accuracy decreases when covariance is strongly
+anisotropic or the encounter is highly noncentral. In these cases,
+Method B or numerical integration is preferable.
+
+\subsubsection{Method B: Rician series
+formulation}\label{method-b-rician-series-formulation}
+
+Chan's second method retains more covariance information. It first
+rotates the encounter-plane coordinates so that the covariance is
+diagonal and scales the coordinates by the principal standard
+deviations. The Gaussian distribution becomes spherical, but the
+original circular hard-body region becomes an ellipse. The ellipse is
+represented by an equivalent circle or transformed effective region,
+after which the integral is evaluated in Rician, noncentral-Rayleigh, or
+equivalent series form.
+
+In the isotropic limit, the integral is related to the CDF of a Rician
+or noncentral chi-distributed radial variable. A series form can be
+written conceptually as
+
+\[
+P_{c,i}
+=
+1-
+\exp\left(-\frac{R'^2}{2}\right)
+\sum_{k=0}^{\infty}
+\frac{1}{k!\,\Gamma(k+1)}
+\left(\frac{R'^2}{4}\right)^k,
+\tag{2}
+\]
+
+where \(R'\) is the effective radius in scaled coordinates and the exact
+coefficients depend on the adopted coordinate transformation. The series
+is accumulated until a convergence criterion or truncation bound is
+satisfied.
+
+The algorithmic steps are:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Propagate the state and covariance to \(t\).
+\item
+  Rotate and scale to principal coordinates.
+\item
+  Construct the effective collision radius or equivalent circle.
+\item
+  Evaluate the Rician or equivalent series terms.
+\item
+  Sum terms until the change or truncation error is below the required
+  tolerance.
+\end{enumerate}
+
+\textbf{Advantages:} Method B can retain anisotropic covariance
+information more effectively than Method A and can avoid a
+two-dimensional grid.
+
+\textbf{Limitations:} It is slower and may require many terms for large
+noncentrality or poor scaling. It also inherits all Gaussian-model
+assumptions and requires care to avoid cancellation or convergence
+problems.
+
+\subsection{Surrogate and mixture
+formulations}\label{surrogate-and-mixture-formulations}
+
+When Gaussian assumptions or weakly nonlinear dynamics are inadequate,
+instantaneous probability can be evaluated using a surrogate
+representation of the uncertainty.
+
+\subsubsection{Jones and Doostan: polynomial-chaos
+expansion}\label{jones-and-doostan-polynomial-chaos-expansion}
+
+Jones and Doostan {[}3{]} use a non-intrusive polynomial-chaos expansion
+(PCE) to reduce the number of expensive trajectory propagations. A later
+sparse PCE formulation was developed for postmaneuver collision
+probability estimation {[}4{]}.
+
+Let \(\boldsymbol\xi\) denote independent random variables representing
+uncertain initial states or parameters. The relative position at time
+\(t\) is expanded as
+
+\[
+\mathbf r(t,\boldsymbol\xi)
+\approx
+\sum_{j=0}^{M}\mathbf r_j(t)\Psi_j(\boldsymbol\xi),
+\tag{3}
+\]
+
+where \(\Psi_j\) are basis polynomials and \(\mathbf r_j(t)\) are
+coefficients. The surrogate can instead be constructed directly for the
+miss distance \(d=\|\mathbf r\|\) or for another scalar collision
+quantity.
+
+The PCE coefficients can be obtained from propagated training samples
+using least-squares regression or orthogonal projection. Once the
+surrogate is constructed, a large number of virtual realizations can be
+generated cheaply:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Identify uncertain inputs and specify their distributions.
+\item
+  Choose a basis and polynomial order.
+\item
+  Generate a limited set of training samples and propagate them.
+\item
+  Fit the PCE coefficients for the relative state or miss distance.
+\item
+  Draw surrogate samples \(\{\boldsymbol\xi^{(j)}\}\).
+\item
+  Evaluate \(\mathbf r(t,\boldsymbol\xi^{(j)})\) or
+  \(d(t,\boldsymbol\xi^{(j)})\).
+\item
+  Estimate the probability by counting realizations inside the collision
+  region.
+\end{enumerate}
+
+\textbf{Advantages:} PCE captures non-Gaussian uncertainty and nonlinear
+propagation effects that are not described by a first-order covariance.
+It provides a smooth surrogate from which many inexpensive samples can
+be generated. It is particularly useful when repeated evaluation would
+otherwise require repeated numerical propagation.
+
+\textbf{Limitations:} Accuracy depends on polynomial order, basis
+choice, coefficient-fitting method, and training-sample quality.
+High-dimensional problems require many coefficients and training
+trajectories. Rare collision events may remain poorly resolved if the
+surrogate does not represent the relevant tail accurately. Importance
+sampling or adaptive refinement may then be required.
+
+\subsubsection{Adurthi and Singla: conjugate unscented
+transform}\label{adurthi-and-singla-conjugate-unscented-transform}
+
+Adurthi and Singla {[}5{]} use the conjugate unscented transform (CUT)
+to represent uncertainty with a small set of sigma points. CUT4 sigma
+points are chosen to match moments of the relative state, potentially
+including fourth-order moments. The points are propagated through
+nonlinear dynamics and used to reconstruct the miss-distance
+distribution.
+
+For a set of sigma points \(\{\mathbf r_k\}\) with weights \(\{w_k\}\),
+
+\[
+d_k=\|\mathbf r_k(t)\|,
+\qquad
+\widehat d=\sum_k w_kd_k.
+\tag{4}
+\]
+
+The propagated points determine moments of \(d\), after which the
+principle of maximum entropy is applied to construct a smooth radial PDF
+\(p_d(d)\) consistent with those moments. The collision probability is
+
+\[
+P_{c,i}
+=
+\int_0^R p_d(d)\,dd.
+\tag{5}
+\]
+
+The algorithm is:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Obtain the mean and covariance of the relative state.
+\item
+  Generate CUT sigma points and weights.
+\item
+  Propagate or transform the points to time \(t\).
+\item
+  Compute miss distances \(d_k\).
+\item
+  Reconstruct \(p_d(d)\) using maximum entropy.
+\item
+  Integrate \(p_d(d)\) over \([0,R]\).
+\end{enumerate}
+
+\textbf{Advantages:} CUT captures selected non-Gaussian and nonlinear
+effects with substantially fewer points than direct Monte Carlo. It does
+not require a full covariance-only Gaussian assumption and is useful
+when nonlinear propagation is too expensive for dense sampling.
+
+\textbf{Limitations:} Accuracy depends on moment calculation and the
+maximum-entropy density fit. The required optimization adds
+computational cost. A multimodal distribution or a distribution with
+moments not represented by the selected formulation can produce biased
+probabilities.
+
+\subsubsection{Zhang and co-workers: Gaussian mixture and equivalent
+cuboid}\label{zhang-and-co-workers-gaussian-mixture-and-equivalent-cuboid}
+
+Zhang \emph{et al.} {[}6{]} approximate the relative-position PDF by a
+weighted Gaussian mixture:
+
+\[
+p(\mathbf r;t)
+\approx
+\sum_{k=1}^{K}
+w_k\mathcal N(\mathbf r;\boldsymbol\mu_k,\mathbf C_k),
+\qquad
+\sum_{k=1}^{K}w_k=1.
+\tag{6}
+\]
+
+The components can be obtained by splitting an initial covariance along
+a principal axis or fitting a mixture to a propagated sample
+distribution. Each component represents a displaced or deformed portion
+of the uncertainty distribution.
+
+The collision sphere is then replaced by an equivalent rectangular
+region. In the encounter plane, the collision circle is replaced by an
+equivalent square or rectangle. For component \(k\), the probability is
+
+\[
+P_k
+=
+\int_{-L_x/2}^{L_x/2}
+\int_{-L_y/2}^{L_y/2}
+\mathcal N
+\left(
+\begin{bmatrix}x\\y\end{bmatrix};
+\boldsymbol\mu_k,\mathbf C_{k,xy}
+\right)
+\,dx\,dy,
+\tag{7}
+\]
+
+and the complete probability is
+
+\[
+P_{c,i}\approx\sum_{k=1}^{K}w_kP_k.
+\tag{8}
+\]
+
+\textbf{Advantages:} The mixture can capture non-Gaussian shapes, while
+component integration remains analytic or semi-analytic after
+principal-axis transformation. The method avoids direct Monte Carlo and
+can be faster than repeated numerical propagation.
+
+\textbf{Limitations:} The splitting rule and number of components are
+heuristic. The equivalent cuboid replaces a sphere or circle and
+introduces geometric bias. The method therefore requires validation
+against direct integration or Monte Carlo, particularly for small miss
+distances and strongly anisotropic covariances.
+
+\subsection{Numerical sampling}\label{numerical-sampling}
+
+Direct Monte Carlo is conceptually the simplest instantaneous method. At
+time \(t\), independent samples \(\mathbf r^{(j)}\) are drawn from
+\(p_{\mathbf r}(\mathbf r;t)\) and the probability is estimated by
+
+\[
+\widehat P_{c,i}(t)
+=
+\frac{1}{N}\sum_{j=1}^{N}
+\mathbf 1\left(\left\|\mathbf r^{(j)}\right\|\leq R\right).
+\]
+
+For a Gaussian relative-position distribution, the sample covariance and
+mean should be propagated or estimated consistently with the adopted
+dynamical model. Monte Carlo requires no linearization of the collision
+integral, but its standard error is approximately \(\sqrt{P(1-P)/N}\)
+for independent samples. Relative uncertainty therefore becomes large
+when \(P\) is small. Estimating \(P_{c,i}=10^{-6}\) with an ordinary
+count-based estimator requires approximately \(P^{-1}\)-scale or larger
+sample counts to obtain a stable result.
+
+Importance sampling, subset simulation, and surrogate-based sampling can
+reduce the required sample count. However, these techniques require a
+proposal distribution or partitioning strategy that preferentially
+explores the collision region. They must be designed to avoid
+overestimating or underestimating the event probability and must be
+validated against an independent benchmark.
+
+\textbf{Advantages:} Direct Monte Carlo makes no analytical assumption
+about the collision boundary and can accept Gaussian, Gaussian-mixture,
+or arbitrary empirical distributions. It is therefore useful as a
+reference against which analytical and surrogate methods are checked.
+
+\textbf{Limitations:} It is computationally expensive for low
+probabilities, sensitive to the quality of the uncertainty model, and
+statistically noisy if the number of samples inside the collision region
+is small.
+
+\subsection{Method selection}\label{method-selection}
+
+The selection of an instantaneous collision probability method should
+follow the characteristics of the encounter and the required accuracy.
+
+\includegraphics[width=12.56in,height=16.47in]{index_files/figure-latex/mermaid-figure-1.png}
+
+\textsubscript{Source:
+\href{https://R16-srihari.github.io/Collision-probability-review/index.qmd.html}{Article
+Notebook}}
+
+For routine Gaussian short-term conjunctions, analytical or
+one-dimensional numerical formulations offer a favorable tradeoff
+between speed and accuracy. Series and quadrature methods are preferable
+when covariance anisotropy or geometric accuracy is important. Surrogate
+and mixture methods become useful when the relative-position
+distribution is non-Gaussian or nonlinear dynamics cannot be represented
+adequately by a fixed covariance. Monte Carlo remains the reference
+approach for generality, especially as a validation baseline or when
+rare-event sampling techniques are available.
+
+No method removes the uncertainty in the underlying orbital state. The
+probability estimate is conditional on the covariance, coordinate frame,
+propagation model, hard-body dimensions, and assumed probability
+density. These assumptions must therefore be documented alongside the
+reported value.
+
+\section{Short-Term Encounters and the Encounter-Plane
+Formulation}\label{sec-short-term}
+
+\subsection{The Core Physical and Kinematic
+Assumptions}\label{the-core-physical-and-kinematic-assumptions}
+
+To reduce the dimensionality of the problem, the short encounter model
+relies on three fundamental assumptions regarding the encounter physics:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Rectilinear (Straight-Line) Relative Motion:} Because the
+  objects pass each other at high speed over a brief window, the
+  relative trajectory is assumed to be linear with constant relative
+  velocity \(\vec{v}_0\). Under this linear motion assumption, a sphere
+  of radius \(R\) (representing the combined hardbody radii of both
+  objects) swept along the relative path traces out a straight, infinite
+  cylinder known as the \textbf{collision tube}. Only trajectories
+  originating inside this tube can lead to a collision.
+\item
+  \textbf{Zero / Negligible Velocity Uncertainty:} The uncertainty in
+  relative position is assumed to dwarf any initial uncertainty in
+  relative velocity (\(v_{\text{err}} \approx 0\)) over the short
+  encounter duration. As a result, all perturbed relative trajectories
+  are treated as perfectly parallel, maintaining identical, constant
+  relative speeds.
+\item
+  \textbf{Stationary Positional Covariance:} Because the encounter takes
+  place in a fraction of a second, the positional uncertainty
+  distributions of both objects do not have time to grow, deform, or
+  follow non-linear orbital dynamics. The combined 3D position
+  covariance matrix \(\mathbf{A}_0\) is assumed to remain
+  \textbf{constant in time} and is evaluated strictly at the Time of
+  Closest Approach (TCA).
+\end{enumerate}
+
+\subsection{The Mathematical Reduction: From 3D Time Integral to 2D Area
+Integral}\label{the-mathematical-reduction-from-3d-time-integral-to-2d-area-integral}
+
+The primary mathematical benefit of the short encounter assumption is
+that it \textbf{completely decouples the time component from the spatial
+probability distribution}.
+
+\subsubsection{Step 1: Aligning the Coordinate Frame and creating the
+encounter
+plane}\label{step-1-aligning-the-coordinate-frame-and-creating-the-encounter-plane}
+
+To exploit the rectilinear geometry, an orthonormal coordinate frame
+\((\hat{i}, \hat{j}, \hat{k})\) centered on the primary object is
+defined at TCA (\(t=0\)):
+
+\begin{itemize}
+\item
+  \textbf{\(\hat{i}\)-axis:} Aligned with the nominal relative position
+  vector \[
+  \hat{i} = \frac{\mathbf{\rho}_0}{\rho_0}
+  \]
+\item
+  \textbf{\(\hat{j}\)-axis:} Completes the right-handed orthonormal
+  basis with \(\hat{i}\) and \(\hat{k}\): \[
+  \hat{j} = \hat{k} \times \hat{i}
+  \]
+\item
+  \textbf{\(\hat{k}\)-axis:} Aligned with the relative velocity vector:
+  \[
+  \hat{k} = \frac{\mathbf{v}_r}{v_r}
+  \]
+\end{itemize}
+
+The \textbf{encounter plane} (also called the conjunction plane) is
+defined as the \(x\text{-}y\) plane spanned by \((\hat{i}, \hat{j})\),
+perpendicular to the relative velocity vector \(\hat{k}\).
+
+By definition of TCA, the nominal miss-vector along the relative
+velocity direction is zero (\(\mu_{z0} = 0\)), meaning the mean relative
+position vector at TCA lies entirely within the encounter plane: \[
+\boldsymbol{\mu}_{r0} = \begin{bmatrix} \mu_{x0} \\ \mu_{y0} \\ 0 \end{bmatrix} = \begin{bmatrix} \boldsymbol{\mu}_{\zeta 0} \\ 0 \end{bmatrix}, \quad \text{where } \boldsymbol{\zeta} = \begin{bmatrix} x \\ y \end{bmatrix}
+\]
+
+Under the short-term encounter model, the combined 3D position
+uncertainty covariance matrix \(\mathbf{A}_0\) at TCA (formed by adding
+the primary and secondary position covariance matrices) is rotated into
+this frame. The matrix \(\mathbf{A}_0\) is partitioned into block form
+to isolate the \(z\)-axis relative velocity component from the
+\(2 \times 2\) encounter plane submatrix: \[
+\mathbf{A}_0 = \begin{bmatrix} \mathbf{P}_c & \mathbf{w} \\ \mathbf{w}^T & \eta^2 \end{bmatrix}
+\]
+
+Where: * \(\eta^2\) is the scalar position variance along the relative
+velocity axis (\(z\)-axis). * \(\mathbf{w}\) is a \(2 \times 1\)
+cross-covariance vector containing the correlations between the
+\((x, y)\) encounter plane and the \(z\)-axis. * \(\mathbf{P}_c\) is the
+\(2 \times 2\) projected position covariance matrix in the encounter
+plane.
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-important-color!10!white, colframe=quarto-callout-important-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Important}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+A subtle but important distinction in conventional short-term collision
+probability computation is the difference between the origin of the
+encounter-plane coordinate system and the centre of the Gaussian
+uncertainty distribution.
+
+The encounter plane is conventionally defined in relative-position
+coordinates, with its origin representing zero relative separation. The
+nominal relative position at TCA, however, is generally nonzero and
+represents the centre of the uncertainty distribution.
+
+\end{tcolorbox}
+
+\subsubsection{Step 2: Factorizing the 3D Probability Density
+Function}\label{step-2-factorizing-the-3d-probability-density-function}
+
+The 3D normal spatial probability density function (PDF)
+\(N_3(\mathbf{r}, \boldsymbol{\mu}_r, \mathbf{A}_0)\) represents the
+relative position error distribution centered at the mean relative
+position \(\boldsymbol{\mu}_r = (\boldsymbol{\mu}_{\zeta 0}, \mu_z)^T\).
+
+As derived by Akella and Alfriend, as well as Coppola, \(N_3\) can be
+factorized without loss of precision into the product of a 1D
+conditional Gaussian distribution along the velocity axis and a 2D
+marginal Gaussian distribution in the encounter plane: \[
+N_3(\mathbf{r}, \boldsymbol{\mu}_r, \mathbf{A}_0) = N_1\left(z - \mathbf{b}^T \boldsymbol{\zeta}, \, \mu_z - \mathbf{b}^T \boldsymbol{\mu}_{\zeta 0}, \, \sigma_\nu^2\right) \cdot N_2\left(\boldsymbol{\zeta}, \, \boldsymbol{\mu}_{\zeta 0}, \, \mathbf{P}_c\right)
+\]
+
+Where: * \textbf{The 2D Marginal PDF (\(N_2\)):} Represents the
+probability density projected into the encounter plane. It depends
+exclusively on the \(2 \times 2\) projected covariance matrix
+\(\mathbf{P}_c\) and the projected miss-distance vector
+\(\boldsymbol{\mu}_{\zeta 0}\) at TCA: \[
+  N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{P}_c) = \frac{1}{2\pi \sqrt{\det \mathbf{P}_c}} \exp\left[ -\frac{1}{2} (\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0})^T \mathbf{P}_c^{-1} (\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0}) \right]
+  \]
+
+\begin{itemize}
+\item
+  \textbf{The Projection Regression Vector (\(\mathbf{b}^T\)):} Defined
+  as \(\mathbf{b}^T = \mathbf{w}^T \mathbf{P}_c^{-1}\), which accounts
+  for the linear regression shift of the \(z\)-coordinate given an
+  encounter plane position \(\boldsymbol{\zeta}\).
+\item
+  \textbf{The Conditional Variance (\(\sigma_\nu^2\)):} Defined as
+  \(\sigma_\nu^2 = \eta^2 - \mathbf{b}^T \mathbf{w}\), which represents
+  the residual variance perpendicular to the encounter plane after
+  accounting for cross-correlations.
+\end{itemize}
+
+Crucially, the 2D marginal distribution
+\(N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{P}_c)\)
+contains \textbf{no time dependence}---it is a static distribution
+dictated by the spatial geometry at TCA.
+
+\subsubsection{Step 3: Integrating Out
+Time}\label{step-3-integrating-out-time}
+
+The cumulative collision probability \(P_I\) over an encounter window
+\([t_0, t_0 + T]\) represents the integral of the probability flux
+passing through the combined hardbody sphere of radius
+\(R = r_1 + r_2\).
+
+Under rectilinear relative motion (\(\mu_z(t) = v_0 t\), with
+\(\mu_{z0} = 0\) at TCA) and constant covariance over the encounter, the
+3D dynamic probability flux integral is written as:
+\[P_I = \iint_{|\boldsymbol{\zeta}| \le R} N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{P}_c) \left[ \int_{t_0}^{t_0+T} N_1\left(z - \mathbf{b}^T \boldsymbol{\zeta}, \, v_0 t - \mathbf{b}^T \boldsymbol{\mu}_{\zeta 0}, \, \sigma_\nu^2\right) v_0 \, dt \right] dx \, dy\]
+
+Evaluating the inner time integral
+\(P_\nu(\boldsymbol{\zeta}) = \int_{t_0}^{t_0+T} N_1 v_0 \, dt\): 1.
+Applying the change of variable
+\(\chi(t) = v_0 t + \mathbf{b}^T(\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0}) + \sqrt{R^2 - \boldsymbol{\zeta} \cdot \boldsymbol{\zeta}}\),
+we obtain \(d\chi = v_0 \, dt\). 2. Because relative velocity \(v_0\) is
+high and the passage occurs quickly, the limits of integration over time
+can be extended from \(t_0 \to -\infty\) to \(t_0 + T \to +\infty\)
+without introducing measurable error. 3. The inner time integral reduces
+to the definite integral of a normalized 1D Gaussian distribution over
+its entire domain: \[
+   P_\nu(\boldsymbol{\zeta}) = \int_{-\infty}^{+\infty} N_1(\chi, 0, \sigma_\nu^2) \, d\chi = 1
+   \]
+
+\subsubsection{Step 4: The 2D Encounter Plane
+Formula}\label{step-4-the-2d-encounter-plane-formula}
+
+With the time integral evaluating to 1, the 3D volumetric integral
+simplifies directly to a static \textbf{2D double integral over a
+circular disk of combined hardbody radius \(R\)} in the encounter plane:
+
+\[
+P_c = \iint_{x^2 + y^2 \le R^2} N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{P}_c) \, dx \, dy
+\]
+
+\[
+P_c = \frac{1}{2\pi \sqrt{\det \mathbf{P}_c}} \iint_{x^2 + y^2 \le R^2} \exp\left[ -\frac{1}{2} \begin{bmatrix} x - \mu_{x0} \\ y - \mu_{y0} \end{bmatrix}^T \mathbf{P}_c^{-1} \begin{bmatrix} x - \mu_{x0} \\ y - \mu_{y0} \end{bmatrix} \right] dx \, dy
+\]
+
+This mathematical reduction converts a 3D time-dependent orbital flux
+integration into a 2D surface integration over the projected covariance
+ellipse, enabling microsecond numerical solutions via algorithms such as
+Alfano's modified Simpson's rule or Patera's line contour method.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Short-Term Collision Probability Computation
+Methods}\label{sec-short-term-methods}
+
+Short-term methods can be classified into two broad categories:
+
+\begin{itemize}
+\tightlist
+\item
+  Numerical integration methods.
+\item
+  Analytical and series-based methods.
+\end{itemize}
+
+Most classical methods assume Gaussian position uncertainty and use the
+two-dimensional encounter-plane formulation.
+
+\subsection{Foster--Estes method}\label{fosterestes-method}
+
+\subsubsection{Principle}\label{principle}
+
+Foster and Estes {[}8{]} developed a numerical approach that directly
+evaluates the two-dimensional Gaussian integral over the circular
+hard-body region.
+
+The integral is transformed into polar coordinates:
+
+\[
+x=r\cos\theta,\qquad y=r\sin\theta
+\]
+
+with
+
+\[
+0\leq r\leq R,\qquad
+0\leq\theta\leq2\pi
+\]
+
+The Jacobian of the transformation is
+
+\[
+dx\,dy=r\,dr\,d\theta
+\]
+
+Consequently,
+
+\[
+P_c=
+\frac{1}{2\pi\sigma_x\sigma_y}
+\int_0^R\int_0^{2\pi}
+\exp\left[
+-\frac12
+\left(
+\frac{(r\cos\theta-x_m)^2}{\sigma_x^2}
++
+\frac{(r\sin\theta-y_m)^2}{\sigma_y^2}
+\right)
+\right]
+r\,d\theta\,dr
+\]
+
+Equivalently, one may use a double integral in Cartesian coordinates:
+\(\int_{x=-R}^R \int_{y=-\sqrt{R^2-x^2}}^{\sqrt{R^2-x^2}} f(x,y)\,dy\,dx\).
+
+\subsubsection{Computational algorithm}\label{computational-algorithm}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Calculate the nominal miss position and projected covariance.
+\item
+  Rotate the covariance into its principal axes.
+\item
+  Define the circular hard-body integration domain.
+\item
+  Discretize the radial coordinate and angular coordinate.
+\item
+  Evaluate the Gaussian PDF at each integration point.
+\item
+  Numerically integrate over the collision circle.
+\item
+  Refine the integration grid and verify convergence.
+\end{enumerate}
+
+\subsubsection{Advantages and
+limitations}\label{advantages-and-limitations}
+
+Advantages:
+
+\begin{itemize}
+\tightlist
+\item
+  Directly evaluates the required probability integral.
+\item
+  Handles anisotropic projected Gaussian distributions.
+\item
+  Provides a useful numerical reference for other methods.
+\end{itemize}
+
+Limitations:
+
+\begin{itemize}
+\tightlist
+\item
+  Computational effort depends on the radial and angular step sizes.
+\item
+  Coarse discretization can introduce significant numerical error.
+\item
+  It is generally slower than efficient analytical approximations.
+\end{itemize}
+
+\subsection{Alfano's error-function
+method}\label{alfanos-error-function-method}
+
+\subsubsection{Principle}\label{principle-1}
+
+Salvatore Alfano {[}9{]} reduces the two-dimensional probability
+integral to a one-dimensional integral by analytically integrating along
+one coordinate.
+
+For a circular collision region,
+
+\[
+x^2+y^2\leq R^2
+\]
+
+the upper and lower limits of the \(y\)-coordinate are
+
+\[
+y_{\pm}=\pm\sqrt{R^2-x^2}
+\]
+
+Define
+
+\[
+y_k=\sqrt{R^2-x^2}
+\]
+
+Hence:
+
+\[
+P_c 
+= \frac{1}{2\pi\sigma_x\sigma_y}\int_{x=-R}^{R} 
+\exp\!\Bigl[-\tfrac{(x-x_m)^2}{2\sigma_x^2}\Bigr] 
+\Bigl[\int_{y=-y_k}^{y_k} \exp\!\Bigl(-\tfrac{(y-y_m)^2}{2\sigma_y^2}\Bigr)\,dy\Bigr]\;dx.
+\]
+
+The inner \(y\)-integral is Gaussian and yields the difference of error
+functions. Specifically, using
+\(\int_{a}^{b}\frac{1}{\sqrt{2\pi}\sigma}e^{-(y-y_m)^2/(2\sigma^2)}dy = \frac{1}{2}\bigl[\mathrm{erf}((b-y_m)/(\sqrt2\sigma)) - \mathrm{erf}((a-y_m)/(\sqrt2\sigma))\bigr]\),
+one obtains:
+
+\marginnote{\begin{footnotesize}
+
+Here, \(\operatorname{erf}(z)=\frac{2}{\sqrt\pi}\int_0^z e^{-u^2}\,du\)
+
+\end{footnotesize}}
+
+\[
+\boxed{
+P_c=
+\frac{1}{2\sqrt{2\pi}\sigma_x}
+\int_{-R}^{R}
+\exp\left[
+-\frac12
+\left(\frac{x-x_m}{\sigma_x}\right)^2
+\right]
+\left[
+\operatorname{erf}
+\left(
+\frac{y_m+y_k}{\sqrt{2}\sigma_y}
+\right)
+-
+\operatorname{erf}
+\left(
+\frac{y_m-y_k}{\sqrt{2}\sigma_y}
+\right)
+\right]dx
+}
+\]
+
+The remaining integral can be evaluated numerically using Simpson's
+one-third rule.
+
+\subsubsection{Simpson's one-third rule}\label{simpsons-one-third-rule}
+
+For an integration interval divided into an even number of subintervals,
+
+\[
+I\approx
+\frac{h}{3}
+\left[
+f_0+f_n
++4\sum_{\mathrm{odd}\ i}f_i
++2\sum_{\mathrm{even}\ i}f_i
+\right]
+\]
+
+where \(h\) is the integration step.
+
+\subsubsection{Computational algorithm}\label{computational-algorithm-1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Calculate the two-dimensional projected Gaussian distribution.
+\item
+  Diagonalize the covariance matrix.
+\item
+  Express the collision circle using the integration limits.
+\item
+  Integrate analytically along the second coordinate using the error
+  function.
+\item
+  Evaluate the remaining one-dimensional integral numerically.
+\item
+  Increase the integration resolution until the result converges.
+\end{enumerate}
+
+\subsubsection{Advantages and
+limitations}\label{advantages-and-limitations-1}
+
+Advantages:
+
+\begin{itemize}
+\tightlist
+\item
+  Reduces two-dimensional integration to one dimension.
+\item
+  Computationally efficient.
+\item
+  The error bound of Simpson's rule is \(O(h^4 f^{(4)})\), and Alfano
+  demonstrated good accuracy across encounter geometries.
+\item
+  Useful for highly anisotropic distributions and cases where some
+  analytical series methods become unreliable.
+\end{itemize}
+
+Limitations:
+
+\begin{itemize}
+\item
+  Numerical integration is still required.
+\item
+  Accuracy depends on the quadrature resolution and numerical treatment
+  of the tails (since \(\mathrm{erf}(+\infty)=1\) and
+  \(\mathrm{erf}(-\infty)=-1\)); in code one often implements \[
+  E(x) = \mathrm{erf}\Bigl(\frac{y_k + y_m}{\sqrt{2}\sigma_y}\Bigr) - \mathrm{erf}\Bigl(\frac{-y_k + y_m}{\sqrt{2}\sigma_y}\Bigr)
+  \]
+
+  as \(E = \mathrm{erf}(u)-\mathrm{erf}(v)\). If \(u,v\) are large, one
+  can use the relation
+  \(\mathrm{erf}(u)-\mathrm{erf}(v) = \mathrm{erf}(u) - [2-\mathrm{erf}(-v)]\)
+  when \(v=-w\) to express differences in terms of \(\mathrm{erfc}(v)\)
+  and avoid catastrophic cancellation.
+\item
+  Stable evaluation of differences between nearly equal error-function
+  values is important.
+\end{itemize}
+
+\subsection{Patera's contour integration
+method}\label{pateras-contour-integration-method}
+
+\textbf{Patera's Contour Integration Method} (developed by Russell
+Patera {[}10{]}) provides a mathematical reduction of this 2D area
+integral into a \textbf{1D line integral around the boundary contour of
+the hard-body region}.
+
+\subsubsection{Principle}\label{principle-2}
+
+To compute the probability over a 2D surface, standard numerical methods
+(such as Foster's method) discretize the internal area into a 2D grid.
+Patera recognized that if the 2D Gaussian PDF can be transformed into a
+\textbf{radially symmetric (isotropic) distribution}, the integration
+along the radial direction \(\int \exp(-\alpha r^2) r \, dr\) can be
+solved \textbf{analytically}.
+
+\marginnote{\begin{footnotesize}
+
+An \textbf{isotropic Gaussian} is a multivariate normal distribution
+whose covariance matrix is proportional to the identity matrix. In two
+dimensions, this means that the covariance matrix is diagonal with equal
+entries:
+
+\[ \boxed{ \mathbf P=\sigma^2\mathbf I = \begin{bmatrix} \sigma^2&0\\\ 0&\sigma^2 \end{bmatrix} } \]
+
+Therefore,
+
+\[ \sigma_x=\sigma_y=\sigma \]
+
+The uncertainty is identical along both encounter-plane axes and its
+probability density depends only on the distance from the mean and is
+\emph{radially symmetric}.
+
+\end{footnotesize}}
+
+Because the radial interior is integrated analytically, only the angular
+boundary remains to be integrated numerically. Instead of summing
+probability across the interior area, one simply travels around the
+perimeter of the shape.
+
+\subsubsection{Mathematical Derivation \&
+Transformations}\label{mathematical-derivation-transformations}
+
+\paragraph{Step A: Initial 2D Area Integral
+Formulation}\label{step-a-initial-2d-area-integral-formulation}
+
+In the encounter plane \((x, y)\) perpendicular to the relative velocity
+vector, the combined position uncertainty is modeled by a 2D Gaussian
+PDF \(h(x, y)\): \[
+h(x, y) = \frac{\sqrt{e f - g^2 / 4}}{2\pi \sigma_x \sigma_y \sigma_z \sqrt{a}} \exp\left[ -(e x^2 + f y^2 + g x y) \right]
+\]
+
+The collision probability is the integral of \(h(x, y)\) over a step
+function \(u(\mathbf{x} - \mathbf{q})\) defining a hard-body circle of
+radius \(s = r_1 + r_2\) centered at the nominal miss vector
+\(\mathbf{q}\): \[
+P_c = \iint h(\mathbf{x}) u(\mathbf{x} - \mathbf{q}) \, dx \, dy
+\]
+
+\paragraph{Step B: Rotation to Eliminate
+Cross-Terms}\label{step-b-rotation-to-eliminate-cross-terms}
+
+A coordinate rotation by an angle \(\phi\) is performed to eliminate the
+cross-term \(g x y\) in the PDF exponent. The rotation angle \(\phi\) is
+determined by solving: \[
+(f - e) \sin(\phi) \cos(\phi) + g \left(\cos^2(\phi) - \sin^2(\phi)\right) = 0
+\]
+
+This rotation reorients the coordinate axes to align with the principal
+axes of the covariance ellipse. The hard-body circle remains circular,
+but its center moves to a rotated displacement position
+\(\mathbf{q}_r\).
+
+\paragraph{Step C: Scaling Transformation to Achieve Radial
+Symmetry}\label{step-c-scaling-transformation-to-achieve-radial-symmetry}
+
+Next, a scaling transformation is applied to one of the coordinate axes
+(e.g., \(y' = y \cdot \sqrt{\alpha/\beta}\)). This scaling changes the
+PDF contours from ellipses into concentric circles, making the
+probability distribution \textbf{radially symmetric}: \[
+h(r) \propto \exp(-\alpha r^2)
+\]
+
+However, scaling the coordinate system distorts the geometry of the
+space objects: * The original \textbf{circular hard-body} of radius
+\(s\) is transformed into a \textbf{scaled ellipse}: \[
+  \left(\frac{x}{s}\right)^2 + \left(\frac{y}{s}\right)^2 \left(\frac{\alpha}{\beta}\right) = 1
+  \]
+
+\begin{itemize}
+\tightlist
+\item
+  The center of the hard-body ellipse shifts to a scaled position vector
+  \(\mathbf{q}_{rs}\).
+\end{itemize}
+
+\subsubsection{Reduction to the 1D Line Contour
+Formula}\label{reduction-to-the-1d-line-contour-formula}
+
+Converting the 2D integral to polar coordinates \((r, \theta)\) relative
+to the origin of the symmetric PDF allows the radial component to be
+integrated analytically: \[
+\int \exp(-\alpha r^2) r \, dr = -\frac{1}{2\alpha} \exp(-\alpha r^2)
+\]
+
+This reduces the area integral over the hard-body ellipse to a
+closed-path line integral along its perimeter:
+
+\paragraph{Case 1: PDF Origin Lies OUTSIDE the Hard-Body Ellipse (DCA
+\textgreater{} Hard-Body
+Size)}\label{case-1-pdf-origin-lies-outside-the-hard-body-ellipse-dca-hard-body-size}
+
+When the origin of the probability distribution lies outside the
+hard-body ellipse, the cumulative probability is given by: \[
+P_c = \frac{1}{2\pi} \oint_{\text{ellipse}} \exp(-\alpha r^2) \, d\theta
+\]
+
+\paragraph{\texorpdfstring{Case 2: PDF Origin Lies INSIDE the Hard-Body
+Ellipse (DCA \(\le\) Hard-Body
+Size)}{Case 2: PDF Origin Lies INSIDE the Hard-Body Ellipse (DCA \textbackslash le Hard-Body Size)}}\label{case-2-pdf-origin-lies-inside-the-hard-body-ellipse-dca-le-hard-body-size}
+
+If the nominal miss distance is small enough that the PDF origin falls
+within the hard-body perimeter, an infinitesimal loop around the origin
+contributes a \(2\pi\) term to the line integral: \[
+P_c = 1 - \frac{1}{2\pi} \oint_{\text{ellipse}} \exp(-\alpha r^2) \, d\theta
+\]
+
+Here, \(r(\theta)\) represents the polar distance from the PDF origin to
+the perimeter of the hard-body ellipse at angle \(\theta\).
+
+\subsubsection{Step-by-Step Numerical Implementation
+Algorithm}\label{step-by-step-numerical-implementation-algorithm}
+
+To compute the contour integral efficiently on a computer, Patera
+developed an algorithm based on vector rotations around a unit circle:
+
+\includegraphics[width=2.88in,height=7.4in]{index_files/figure-latex/mermaid-figure-4.png}
+
+\textsubscript{Source:
+\href{https://R16-srihari.github.io/Collision-probability-review/index.qmd.html}{Article
+Notebook}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Parametrization via Unit Vector:} Define a starting point
+  vector \(\mathbf{X} = (1, 0)^T\) on a unit circle.
+\item
+  \textbf{Angular Rotation Step:} Generate a neighboring point
+  \(\mathbf{X}'\) using an infinitesimal 2D rotation matrix \(R\) with
+  step angle \(\epsilon\): \[
+  \mathbf{X}' = R \mathbf{X} = \begin{bmatrix} \cos(\epsilon) & -\sin(\epsilon) \\ \sin(\epsilon) & \cos(\epsilon) \end{bmatrix} \begin{bmatrix} X_1 \\ X_2 \end{bmatrix}
+  \]
+\item
+  \textbf{Scaling to Hard-Body Ellipse:} Multiply \(\mathbf{X}\) and
+  \(\mathbf{X}'\) by a diagonal scaling matrix \(M\) to obtain boundary
+  points on the hard-body ellipse: \[
+  \mathbf{X}_m = M \mathbf{X}, \quad \mathbf{X}'_m = M \mathbf{X}', \quad \text{where } M = \begin{bmatrix} s & 0 \\ 0 & s\sqrt{\beta/\alpha} \end{bmatrix}
+  \]
+\item
+  \textbf{Positioning Relative to PDF Origin:} Add the scaled
+  displacement vector \(\mathbf{q}_{rs}\) to reference the ellipse
+  points to the PDF center:
+\end{enumerate}
+
+\[
+  \mathbf{X}_e = \mathbf{X}_m + \mathbf{q}_{rs}, \quad \mathbf{X}'_e = \mathbf{X}'_m + \mathbf{q}_{rs}
+  \]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\item
+  \textbf{Differential Angle Calculation (\(d\theta\)):} Compute the
+  angular step \(d\theta\) between vectors \(\mathbf{X}_e\) and
+  \(\mathbf{X}'_e\) using their vector cross product: \[
+    d\theta = \arcsin\left( \frac{\mathbf{X}_e \times \mathbf{X}'_e}{|\mathbf{X}_e| |\mathbf{X}'_e|} \right)
+    \]
+\item
+  \textbf{Midpoint Integrand Evaluation:} Evaluate the exponential PDF
+  value at the midpoint of the two vectors:
+\end{enumerate}
+
+\[
+  \text{int} = \exp\left( -\alpha \left| \frac{\mathbf{X}_e + \mathbf{X}'_e}{2} \right|^2 \right)
+  \]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{6}
+\item
+  \textbf{Numerical Summation:} Traverse the full perimeter
+  (\(2\pi / \epsilon\) steps), updating
+  \(\mathbf{X} \leftarrow R \mathbf{X}\) and accumulating the sum: \[
+  \text{Sum} = \sum (\text{int}) \cdot d\theta
+  \]
+\item
+  \textbf{Final Probability:} Divide the sum by \(2\pi\) (and subtract
+  from 1 if the PDF origin is inside the ellipse).
+\end{enumerate}
+
+\subsubsection{Key Advantages}\label{key-advantages}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Modeling Non-Spherical \& Asymmetric Spacecraft:} Unlike
+  traditional error-function methods that require assuming spherically
+  symmetric space objects, Patera's formulation readily accommodates
+  \textbf{irregularly shaped space objects} (such as launch vehicles or
+  satellites with large rectangular solar arrays).
+\item
+  \textbf{Enhanced Computational Speed vs.~2D Area Integrals:} By
+  integrating around the perimeter rather than across the interior area,
+  the integrand uses a simple exponential scalar function. This
+  drastically reduces the number of function evaluations, making it
+  roughly \textbf{20 times faster} than traditional 2D numerical area
+  integration operational codes (according to {[}10{]}).
+\item
+  \textbf{Reduction of Operational Conservatism:} Evaluating actual
+  asymmetric spacecraft geometries instead of oversized bounding spheres
+  yields lower, more realistic collision probabilities. This helps
+  mission operators avoid unnecessary collision avoidance maneuvers and
+  prevents costly launch holds.
+\item
+  \textbf{General 2D Geometry:} The formulation does not require
+  artificial spatial simplifications or approximations regarding the
+  orientation of the covariance ellipse relative to the hard-body
+  boundary.
+\end{itemize}
+
+\subsubsection{Key Limitations}\label{key-limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Numerical Instability Near Boundary Threshold
+  (\(\text{DCA} \approx r_c\)):} Patera's method experiences a sharp
+  spike in relative error when the Distance of Closest Approach
+  (\(\text{DCA}\)) is approximately equal to the combined hard-body
+  radius (\(r_c\)). This occurs because the formulation switches between
+  two distinct mathematical expressions depending on whether the
+  probability distribution origin lies inside or outside the hard-body
+  boundary.
+\item
+  \textbf{Less Efficient Than Purely Analytical Methods:} Although
+  faster than 2D surface grid integrations, Patera's numerical contour
+  method is generally \textbf{less computationally efficient} than 1D
+  analytical series expansions (such as Chan's or Bai's methods) or
+  Alfano's optimized 1D error-function quadrature.
+\item
+  \textbf{Scaling with Geometric Complexity:} If a spacecraft is modeled
+  with highly intricate 3D geometry consisting of numerous polygonal
+  surfaces, line integrals must be evaluated around the projected
+  perimeter of each individual polygon, increasing the computational
+  workload.
+\item
+  \textbf{Underlying Short-Term \& Gaussian Constraints:} The basic 2D
+  formulation relies on standard short-term encounter
+  assumptions---namely, linear relative velocity, Gaussian position
+  uncertainty distributions, and a position covariance that remains
+  constant over the brief encounter window.
+\end{itemize}
+
+\subsection{Chan's analytical method}\label{chans-analytical-method}
+
+\subsubsection{Principle}\label{principle-3}
+
+Chan{[}2{]} developed analytical formulations based on the Gaussian
+encounter-plane model.
+
+\subsubsection{\texorpdfstring{The Isotropic Case
+(\(\sigma_x = \sigma_y = \sigma\))}{The Isotropic Case (\textbackslash sigma\_x = \textbackslash sigma\_y = \textbackslash sigma)}}\label{the-isotropic-case-sigma_x-sigma_y-sigma}
+
+Chan's primary mathematical contribution begins by examining the
+\textbf{isotropic scenario}, where position uncertainty in the encounter
+plane is equal in all directions (\(\sigma_x = \sigma_y = \sigma\)).
+
+\paragraph{\texorpdfstring{\textbf{Step A: Rician Probability Density
+Function
+Formulation}}{Step A: Rician Probability Density Function Formulation}}\label{step-a-rician-probability-density-function-formulation}
+
+When \(\sigma_x = \sigma_y = \sigma\), the 2D Gaussian PDF centered at a
+nominal distance of closest approach \(d_{\text{tca}}\) in the encounter
+plane is written as:
+
+\[P_c = \frac{1}{2\pi \sigma^2} \iint_{\text{circle}} \exp\left[ -\frac{(x - d_{\text{tca}})^2 + y^2}{2\sigma^2} \right] dx \, dy\]
+
+Chan showed that converting the 2D Cartesian Gaussian PDF from
+\((x, y)\) coordinates to polar coordinates \((r, \theta)\) allows the
+angular dimension to be integrated analytically. This transforms the 2D
+surface integral into a 1D radial integral of the \textbf{Rician PDF}
+over the combined hardbody radius \(r_c\):
+\[P_c = \int_0^{r_c} f(x) \, dx\]
+
+where the integrand \(f(x)\) is the Rician PDF:
+
+\[f(x) = \frac{x}{\sigma^2} \exp\left[ -\frac{x^2 + d_{\text{tca}}^2}{2\sigma^2} \right] I_0\left( \frac{x \cdot d_{\text{tca}}}{\sigma^2} \right)\]
+
+In this expression, \(I_0(\cdot)\) represents the \textbf{modified
+Bessel function of the first kind of order zero}.
+
+\paragraph{\texorpdfstring{\textbf{Step B: Analytical Infinite Series
+Solution}}{Step B: Analytical Infinite Series Solution}}\label{step-b-analytical-infinite-series-solution}
+
+By integrating the Rician PDF analytically over the circular domain
+\([0, r_c]\), Chan derived an exact \textbf{convergent infinite series
+expansion} for the collision probability:
+
+\[P_c = 1 - e^{-(u+v)/2} \sum_{m=0}^\infty \frac{v^m}{2^m m!} \sum_{k=0}^m \frac{u^k}{2^k k!}\]
+
+This expression is parameterized by two dimensionless variables:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Dimensionless Combined Hardbody Size (\(u\)):}
+  \(u \equiv \left(\frac{r_c}{\sigma}\right)^2\)
+\item
+  \textbf{Dimensionless Miss Distance (\(v\)):}
+  \(v \equiv \left(\frac{d_{\text{tca}}}{\sigma}\right)^2\)
+\end{itemize}
+
+\paragraph{\texorpdfstring{\textbf{Step C: Truncated Closed-Form
+Approximations}}{Step C: Truncated Closed-Form Approximations}}\label{step-c-truncated-closed-form-approximations}
+
+To enable near-instantaneous computation, Chan provided truncated
+analytical expressions by evaluating the leading terms of the infinite
+series:
+
+\begin{itemize}
+\item
+  \textbf{1-Term Truncated Approximation:}
+  \[P_c \approx e^{-v/2} \left( 1 - e^{-u/2} \right)\]
+\item
+  \textbf{2-Term Truncated Approximation:}
+  \[P_c \approx e^{-v/2} \left( 1 - e^{-u/2} \right) + \frac{v}{2} \left[ 1 - \left(1 + \frac{u}{2}\right) e^{-u/2} \right]\]
+\end{itemize}
+
+In the isotropic regime, evaluating additional higher-order terms allows
+one to reach \textbf{arbitrary numerical precision}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{\texorpdfstring{The Anisotropic Case
+(\(\sigma_x \neq \sigma_y\)): Equivalent Area
+Approximation}{The Anisotropic Case (\textbackslash sigma\_x \textbackslash neq \textbackslash sigma\_y): Equivalent Area Approximation}}\label{the-anisotropic-case-sigma_x-neq-sigma_y-equivalent-area-approximation}
+
+In real-world operational conjunctions, the 2D position covariance in
+the encounter plane is rarely isotropic (\(\sigma_x \neq \sigma_y\)). To
+apply his isotropic series formulation to general anisotropic
+covariances, Chan devised a two-step geometric transformation:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Coordinate Scaling Transformation:} The encounter plane
+  coordinates are scaled along the principal axes to convert the
+  anisotropic Gaussian distribution into an isotropic (circularly
+  symmetric) Gaussian distribution.
+\item
+  \textbf{Hardbody Ellipse Distortion:} While coordinate scaling makes
+  the probability distribution isotropic, it distorts the original
+  circular hardbody boundary of radius \(r_c\) into an \textbf{ellipse}.
+\item
+  \textbf{Equivalent Circle Approximation:} To avoid having to perform
+  numerical integration over an elliptical boundary, Chan
+  \textbf{approximates the scaled ellipse with a circular region of
+  equivalent surface area} sharing the same center.
+\item
+  \textbf{Series Evaluation:} Having replaced the transformed ellipse
+  with an equivalent circle, the isotropic infinite series formulas (Eq.
+  24--26) are applied directly.
+\end{enumerate}
+
+\subsubsection{Advantages and
+limitations}\label{advantages-and-limitations-2}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Feature
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Primary Advantage} & \textbf{Analytical Efficiency:} Replaces 2D
+numerical quadrature with simple algebraic evaluations, yielding
+exceptionally high computational speed. \\
+\textbf{Parametric Insight} & \textbf{Dimensionless Ratios:} Expresses
+\(P_c\) directly as a function of normalized parameters \(u\) and \(v\),
+offering clear physical insights into how miss distance and object size
+scale with uncertainty. \\
+\textbf{Main Limitation} & \textbf{Anisotropic Approximation Error:}
+Substituting an equivalent circular region for the scaled ellipse
+introduces systematic approximation errors when positional uncertainty
+is highly anisotropic (\(\sigma_x \ll \sigma_y\)). \\
+\textbf{Operational Scope} & Bound to standard \textbf{short-term
+encounter and Gaussian uncertainty assumptions}. \\
+\end{longtable}
+}
+
+\subsection{Bai's analytical method}\label{bais-analytical-method}
+
+\subsubsection{Principle}\label{principle-4}
+
+Bai and Chen (2008--09) proposed a related analytical method using a
+\textbf{space-compression transform} and series expansion. They assume
+w.l.o.g.~\(\sigma_x \le \sigma_y\), and define a scaled coordinate
+\(u = x\) and \(v = y\,(\sigma_x/\sigma_y)\). This ``compresses'' the
+\(y\)-axis to make the covariance isotropic in \((u,v)\). Then the
+collision domain (originally \(x^2+y^2\le R^2\)) becomes an ellipse in
+\((u,v)\)-space. Bai derives an exact integral in the compressed space
+and expands the result in a series.
+
+\subsubsection{General procedure}\label{general-procedure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Transform the encounter-plane coordinates using a linear
+  transformation that diagonalizes the covariance matrix (principal axes
+  transformation) and scales the axes to achieve isotropy.
+\item
+  Express the collision region in the transformed coordinates.
+\item
+  Derive the corresponding probability integral.
+\item
+  Expand the transformed expression as a series. The final formula takes
+  a similar form to Chan's series but has all terms positive (no
+  alternating signs), which improves convergence. In essence, Bai
+  obtains:
+\end{enumerate}
+
+\[
+  P_c = \exp\Bigl(-\frac{x_m^2}{2\sigma_x^2}\Bigr)\sum_{n=0}^\infty
+  \frac{R^{2n}}{2^n n!}\sum_{m=0}^n \binom{n}{m}\frac{(\sigma_x/\sigma_y)^{2m}x_m^{2m} \, \exp(-y_m^2/(2\sigma_y^2))\, H_{2n-2m}\Bigl(\frac{y_m}{\sqrt{2}\sigma_y}\Bigr)}{(2\sigma_y)^{2n-2m}\,(2n-2m)!},
+  \]
+
+where \(H_k(\cdot)\) are Hermite polynomials. One then truncates the
+series at some \(N\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\item
+  Evaluate the series to the required numerical accuracy. For \(n=0\) to
+  \(N\):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Compute
+    \(\sum_{m=0}^n \binom{n}{m}\bigl(\tfrac{x_m}{\sigma_x}\bigr)^{2m}H_{2n-2m}\bigl(\tfrac{y_m}{\sigma_y\sqrt2}\bigr)\).
+  \item
+    Multiply by \(\exp(-x_m^2/(2\sigma_x^2) - y_m^2/(2\sigma_y^2))\) and
+    \((R/2)^{2n}/(n!)^2\).\\
+  \item
+    Add to total.
+  \end{itemize}
+\end{enumerate}
+
+Stop when the last terms are below tolerance.
+
+\subsubsection{Advantages and
+limitations}\label{advantages-and-limitations-3}
+
+Advantages:
+
+\begin{itemize}
+\tightlist
+\item
+  Very fast computational evaluation.
+\item
+  Suitable for large numbers of conjunction calculations.
+\item
+  Avoids direct two-dimensional numerical quadrature.
+\end{itemize}
+
+Limitations:
+
+\begin{itemize}
+\tightlist
+\item
+  Accuracy can deteriorate for strongly anisotropic distributions.
+\item
+  The validity of the transformations and series approximation must be
+  checked.
+\end{itemize}
+
+\subsection{Xu and Xiong's method}\label{xu-and-xiongs-method}
+
+In near-circular orbits (which account for the vast majority of
+operational satellite conjunctions below 2,000 km), the direction cosine
+angle between the orbital radial vector and the cross-section plane is
+approximately \(90^\circ\). Because these two directions are
+perpendicular, Xu and Xiong {[}11{]} show that a collision occurs if and
+only if two independent physical conditions are met simultaneously:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Radial Altitude Condition:} The difference in orbital altitude
+  (\(\Delta h\)) when the objects reach the intersection of their
+  orbital planes is smaller than their combined radial hardbody radius.
+\item
+  \textbf{Cross-Section Arrival Time Condition:} The difference in
+  arrival time or spatial offset (\(\rho_{\min}\)) at the Closest Point
+  of Approach (CPA) in the cross-section plane is smaller than their
+  combined cross-sectional hardbody radius.
+\end{enumerate}
+
+By treating these two physical processes as statistically independent,
+the \textbf{net collision probability (\(P_c\))} is computed simply as
+the product of the radial probability (\(P_R\)) and the cross-sectional
+probability (\(P_T\)):
+
+\[P_c = P_R \cdot P_T\]
+
+\subsubsection{Mathematical Formulation \& Explicit
+Steps}\label{mathematical-formulation-explicit-steps}
+
+\paragraph{\texorpdfstring{\textbf{A. Radial Collision Probability
+(\(P_R\))}}{A. Radial Collision Probability (P\_R)}}\label{a.-radial-collision-probability-p_r}
+
+The relative position error in the radial direction is governed by a 1D
+Gaussian distribution centered at the altitude difference \(\Delta h\),
+with relative radial standard deviation
+\(\sigma_r = \sqrt{\sigma_{1r}^2 + \sigma_{2r}^2}\).
+
+To avoid evaluating the Gaussian cumulative distribution function (CDF)
+numerically, Xu and Xiong approximate the 1D Gaussian CDF using an
+explicit \textbf{logistic (sigmoidal) function}:
+
+\[F(r) \approx \frac{\exp\left(a(r - \Delta h)\right)}{1 + \exp\left(a(r - \Delta h)\right)}, \quad \text{where } a = \frac{4}{\sqrt{2\pi}\sigma_r}\]
+
+This sigmoidal approximation introduces a maximum relative error of less
+than 2\% compared to exact Gaussian integration. Evaluating \(F(r)\)
+over the combined radial hardbody size \(r_a\) gives the explicit
+expression for the radial probability \(P_R\):
+
+\[
+P_R = \frac{\exp\left(\frac{4(r_a - \Delta h)}{\sqrt{2\pi}\sigma_r}\right)}{1 + \exp\left(\frac{4(r_a - \Delta h)}{\sqrt{2\pi}\sigma_r}\right)} - \frac{\exp\left(\frac{4(-r_a - \Delta h)}{\sqrt{2\pi}\sigma_r}\right)}{1 + \exp\left(\frac{4(-r_a - \Delta h)}{\sqrt{2\pi}\sigma_r}\right)}
+\]
+
+\paragraph{\texorpdfstring{\textbf{B. Cross-Sectional Collision
+Probability
+(\(P_T\))}}{B. Cross-Sectional Collision Probability (P\_T)}}\label{b.-cross-sectional-collision-probability-p_t}
+
+In the cross-section plane, the minimum position vector offset at CPA
+(\(\rho_{\min}\)) and the combined cross-sectional position error
+\(\sigma_t\) are evaluated. Using an analogous formulation with combined
+cross-sectional hardbody radius \(r_t\), the cross-sectional probability
+\(P_T\) is given by:
+
+\[
+P_T = \frac{\exp\left(\frac{4(r_t - \rho_{\min})}{\sqrt{2\pi}\sigma_t}\right)}{1 + \exp\left(\frac{4(r_t - \rho_{\min})}{\sqrt{2\pi}\sigma_t}\right)} - \frac{\exp\left(\frac{4(-r_t - \rho_{\min})}{\sqrt{2\pi}\sigma_t}\right)}{1 + \exp\left(\frac{4(-r_t - \rho_{\min})}{\sqrt{2\pi}\sigma_t}\right)}
+\]
+
+\paragraph{\texorpdfstring{\textbf{C. Total Net Collision Probability
+(\(P_c\))}}{C. Total Net Collision Probability (P\_c)}}\label{c.-total-net-collision-probability-p_c}
+
+Multiplying \(P_R\) and \(P_T\) together yields the complete explicit
+formula for the net collision probability:
+
+\[
+P_c = \left[ \frac{\exp\left(\frac{4(r_a - \Delta h)}{\sqrt{2\pi}\sigma_r}\right)}{1 + \exp\left(\frac{4(r_a - \Delta h)}{\sqrt{2\pi}\sigma_r}\right)} - \frac{\exp\left(\frac{4(-r_a - \Delta h)}{\sqrt{2\pi}\sigma_r}\right)}{1 + \exp\left(\frac{4(-r_a - \Delta h)}{\sqrt{2\pi}\sigma_r}\right)} \right] \cdot \left[ \frac{\exp\left(\frac{4(r_t - \rho_{\min})}{\sqrt{2\pi}\sigma_t}\right)}{1 + \exp\left(\frac{4(r_t - \rho_{\min})}{\sqrt{2\pi}\sigma_t}\right)} - \frac{\exp\left(\frac{4(-r_t - \rho_{\min})}{\sqrt{2\pi}\sigma_t}\right)}{1 + \exp\left(\frac{4(-r_t - \rho_{\min})}{\sqrt{2\pi}\sigma_t}\right)} \right]
+\]
+
+\subsubsection{Key Advantages}\label{key-advantages-1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Fully Explicit Analytical Calculation:} Unlike numerical
+  quadrature (e.g., Alfano's Simpson rule) or infinite series expansions
+  (e.g., Chan's or Bai's methods), Xu and Xiong's expression evaluates
+  instantly without numerical loops, series truncation errors, or
+  convergence issues.
+\item
+  \textbf{Direct Physical Insight:} Because physical parameters
+  (\(\Delta h\), \(\rho_{\min}\), \(r_a\), \(r_t\), \(\sigma_r\),
+  \(\sigma_t\)) enter the formula directly, operators can easily perform
+  sensitivity analysis to determine whether altitude uncertainty or
+  arrival time error dominates the collision risk.
+\item
+  \textbf{Asymmetric/Irregular Spacecraft Shapes:} Standard short-term
+  encounter methods assume a single combined spherical hardbody radius
+  \(R\). Xu and Xiong's method decouples the radial dimension (\(r_a\))
+  from the cross-sectional dimension (\(r_t\)), allowing operators to
+  model irregularly shaped spacecraft (such as winged shuttles or
+  satellites with large solar panels) with much higher accuracy.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Limitations}\label{limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Near-Circular Orbit Constraint:} The underlying assumption of
+  orthogonality (\(90^\circ\) direction cosine angle between the radial
+  axis and cross-section plane) holds strictly for near-circular orbits.
+  The method is not applicable to highly eccentric orbits (e.g., Molniya
+  or GTO transfers) away from perigee, where non-orthogonal flight path
+  angles corrupt the geometric decoupling.
+\end{itemize}
+
+\subsection{Serra et al.'s analytical
+method}\label{serra-et-al.s-analytical-method}
+
+\textbf{Serra et al.} {[}12{]} introduced an exact, fast, and rigorous
+analytical series expansion for calculating orbital collision
+probability (\(P_c\)) during short-term satellite encounters. Their
+approach solves a long-standing trade-off in space situational
+awareness: numerical integration schemes (such as Foster's, Patera's,
+and Alfano's methods) require balancing precision against execution
+time, whereas traditional analytical formulas (such as Chan's method)
+introduce geometric approximations when handling anisotropic covariance
+ellipses.
+
+\subsubsection{Mathematical Formulation}\label{mathematical-formulation}
+
+Serra's method evaluates this 2D anisotropic Gaussian integral
+analytically using three main mathematical techniques:
+
+\paragraph{A. Laplace Transform
+Integration}\label{a.-laplace-transform-integration}
+
+Instead of evaluating the integral directly over spatial coordinates,
+Serra et al.~parameterize the integral as a function \(g(\xi)\) of the
+squared hardbody radius \(\xi = R^2\). They compute the \textbf{Laplace
+transform \(\mathcal{L}\{g\}\) in closed form} and expand it into a
+Laurent series. Applying the inverse Laplace transform term-by-term
+yields an exact power series in terms of \(R^2\).
+
+\paragraph{B. D-Finite Functions \& Linear
+Recurrence}\label{b.-d-finite-functions-linear-recurrence}
+
+Using the theory of \textbf{D-finite functions} (functions that satisfy
+linear ordinary differential equations with polynomial coefficients),
+Serra et al.~proved that the coefficients of the power series obey an
+explicit \textbf{positive linear recurrence relation}:
+
+\[P_c = \exp\left(-\frac{R^2}{2\sigma_y^2}\right) \sum_{k=0}^{\infty} \beta_k (R^2)^k\]
+
+Because every term in the sequence \((\beta_k)_{k \ge 0}\) is strictly
+positive, partial sums of the truncated series are monotonically
+increasing and provide a \textbf{guaranteed numerical lower bound} for
+the exact value of \(P_c\) without suffering from numerical cancellation
+errors.
+
+\paragraph{C. Exact Analytical Truncation Error
+Bounds}\label{c.-exact-analytical-truncation-error-bounds}
+
+A key feature of Serra's method is the provision of closed-form upper
+(\(u_n\)) and lower (\(l_n\)) analytical bounds on the truncation error
+when approximating \(P_c\) with \(n\) terms:
+
+\[l_n \le P_c - \tilde{P}_c(R^2) \le u_n\]
+
+These bounds allow operators to pre-calculate the exact number of series
+terms \(N\) required to achieve a user-specified error tolerance
+\(\delta\) (e.g., guaranteeing accuracy down to \(10^{-3}\) or
+\(10^{-4}\) for operational maneuver decisions) before running the
+calculation.
+
+\subsubsection{Algorithm}\label{algorithm}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Transform the projected covariance into principal-axis coordinates.
+\item
+  Form the analytical series coefficients.
+\item
+  Evaluate the series.
+\item
+  Check convergence and numerical stability.
+\end{enumerate}
+
+\subsubsection{Algorithmic Efficiency \& Operational
+Performance}\label{algorithmic-efficiency-operational-performance}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Computational Complexity:} Evaluating the truncated series
+  requires only \textbf{two exponential function evaluations} and
+  \(O(N)\) basic arithmetic operations, where \(N\) is the number of
+  terms.
+\item
+  \textbf{Execution Speed:} In benchmark implementations, computing
+  \(P_c\) takes a few milliseconds in C and less than 1 second in
+  MATLAB. In cases where the initial bounds \(l_0\) and \(u_0\) are
+  sufficient to satisfy the tolerance threshold \(\delta\), the response
+  is virtually instantaneous (\(\sim 10^{-5}\text{ seconds}\)).
+\item
+  \textbf{Guaranteed Convergence:} The positive series structure ensures
+  uniform numerical stability across a wide range of miss distances,
+  object radii, and covariance aspect ratios.
+\end{itemize}
+
+\subsection{García-Pelayo's method}\label{garcuxeda-pelayos-method}
+
+García-Pelayo and Hernando-Ayuso developed a series expansion {[}13{]}
+that can be applied to general relative-position PDFs in the encounter
+plane.
+
+Let \(\rho(x,y)\) denote the relative-position probability density
+evaluated in the encounter plane.
+
+The collision probability can be expressed as
+
+\[
+\boxed{
+P_c=
+\sum_{i=0}^{\infty}
+\frac{(R/2)^{2i+2}4\pi}
+{(i+1)(i!)^2}
+\sum_{j=0}^{i}
+\binom{i}{j}
+\frac{\partial^{2i}\rho}
+{\partial x^{2(i-j)}\partial y^{2j}}
+\bigg|_{\mathbf x=\mathbf x_m}
+}
+\]
+
+For a Gaussian distribution, the derivatives can be expressed using
+Hermite polynomials.
+
+This is particularly useful because the formulation is not restricted to
+Gaussian PDFs at the level of its general expansion.
+
+\textbf{Algorithm}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Obtain the relative-position PDF in the encounter plane.
+\item
+  Evaluate the required derivatives of the PDF at the nominal relative
+  position.
+\item
+  Construct the series terms.
+\item
+  Sum the series until the required convergence criterion is satisfied.
+\end{enumerate}
+
+\textbf{Assumptions:} Short-encounter geometry; the PDF must possess the
+derivatives required by the expansion.
+
+\textbf{Limitation:} However, the practical convergence of the series
+must be examined before using it in an operational implementation.
+
+\subsection{Comparison of short-term
+methods}\label{comparison-of-short-term-methods}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Classification
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Principal advantage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Main limitation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Foster--Estes & Numerical 2D integration & Direct and robust & Step-size
+sensitivity \\
+Alfano & Numerical 1D integration & Efficient error-function reduction &
+Quadrature accuracy \\
+Patera & Contour integration & Flexible collision geometry & Numerical
+integration cost \\
+Chan & Analytical / series & Fast evaluation & Anisotropy sensitivity \\
+Bai & Analytical / series & Very high speed & Approximation
+limitations \\
+Xu--Xiong & Analytical / specialized & Includes object geometry &
+Restricted orbital applicability \\
+Serra & Analytical / quadrature & Fast and accurate in many cases &
+Convergence issues \\
+García-Pelayo & Analytical series & General PDF formulation & Series
+convergence \\
+\end{longtable}
+}
+
+\subsubsection{Short-term method-selection
+considerations}\label{short-term-method-selection-considerations}
+
+The choice of algorithm should depend on:
+
+\begin{itemize}
+\tightlist
+\item
+  Covariance aspect ratio.
+\item
+  Hard-body radius relative to the uncertainty dimensions.
+\item
+  Nominal miss distance.
+\item
+  Required numerical precision.
+\item
+  Computational cost.
+\item
+  Whether the selected method remains valid in the particular
+  probability range.
+\end{itemize}
+
+A useful practical strategy is to use a fast analytical method for
+routine calculations and validate difficult or borderline cases against
+a converged numerical integration method.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Long-Term Encounters and the Failure of the Short-Term
+Approximation}\label{sec-long-term}
+
+\subsection{Physical characteristics of long-term
+encounters}\label{physical-characteristics-of-long-term-encounters}
+
+Long-term encounters occur when relative motion is sufficiently slow
+that the objects remain within the relevant encounter region for an
+extended period.
+
+Examples include:
+
+\begin{itemize}
+\tightlist
+\item
+  Satellite formation flying.
+\item
+  Rendezvous and proximity operations.
+\item
+  Spacecraft docking.
+\item
+  Slowly drifting objects in similar orbits.
+\item
+  Near-co-orbital and certain GEO encounter configurations.
+\end{itemize}
+
+Unlike a high-speed crossing, these encounters cannot generally be
+represented by a single straight-line relative trajectory.
+
+The relative motion is influenced by orbital dynamics and gravitational
+perturbations over a much longer time interval.
+
+Consequently, the relative trajectory is curved:
+
+\[
+\boxed{
+\ddot{\mathbf r}
+=
+\mathbf a_s-\mathbf a_p
+}
+\]
+
+where the accelerations depend on the dynamical models and the evolving
+orbital states.
+
+The relative velocity is no longer constant:
+
+\[
+\mathbf v_r(t)=
+\dot{\mathbf r}(t)
+\]
+
+and the position covariance also changes with time.
+
+\subsection{Why the encounter-plane formulation becomes
+inadequate}\label{why-the-encounter-plane-formulation-becomes-inadequate}
+
+The standard two-dimensional encounter-plane formulation relies on the
+approximation
+
+\[
+\mathbf r(t)=
+\mathbf r_0+\mathbf v_0(t-t_{\mathrm{TCA}})
+\]
+
+For a sufficiently long encounter, this approximation may no longer
+describe the actual relative trajectory.
+
+Several effects become important:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The relative velocity changes with time.
+\item
+  The relative trajectory curves.
+\item
+  Position uncertainty evolves through position--velocity coupling.
+\item
+  Covariance orientation and magnitude change during propagation.
+\item
+  The propagated probability distribution may become non-Gaussian.
+\item
+  A single fixed encounter plane may not adequately describe the
+  complete collision geometry.
+\end{enumerate}
+
+Thus, the two-dimensional probability integral evaluated at TCA may no
+longer represent the probability of collision over the full assessment
+interval.
+
+\subsection{Time-dependent covariance
+propagation}\label{time-dependent-covariance-propagation}
+
+Consider the relative state
+
+\[
+\mathbf X_r=
+\begin{bmatrix}
+\mathbf r_r\\
+\mathbf v_r
+\end{bmatrix}
+\]
+
+Under linearized uncertainty propagation, its covariance evolves
+according to
+
+\[
+\boxed{
+\mathbf P(t)=
+\boldsymbol\Phi(t,t_0)
+\mathbf P(t_0)
+\boldsymbol\Phi^T(t,t_0)
+}
+\]
+
+where \(\boldsymbol\Phi\) is the state transition matrix.
+
+If process noise is included,
+
+\[
+\boxed{
+\mathbf P(t)=
+\boldsymbol\Phi
+\mathbf P(t_0)
+\boldsymbol\Phi^T+
+\mathbf Q_d(t,t_0)
+}
+\]
+
+where \(\mathbf Q_d\) represents the accumulated process-noise
+covariance.
+
+The time-dependent position covariance is extracted from the upper-left
+block:
+
+\[
+\mathbf C_r(t)=\mathbf P_{rr}(t)
+\]
+
+The state transition matrix couples position and velocity uncertainty.
+
+In particular, uncertainty in initial velocity contributes to position
+uncertainty as propagation time increases.
+
+For a linear constant-velocity approximation,
+
+\[
+\delta\mathbf r(t)=
+\delta\mathbf r_0+
+(t-t_0)\delta\mathbf v_0
+\]
+
+which demonstrates how even small initial velocity errors can produce
+increasingly large position errors over longer intervals.
+
+For nonlinear orbital dynamics, the propagated uncertainty may become
+non-Gaussian even if the initial distribution is Gaussian.
+
+\subsection{Short-term versus long-term
+encounters}\label{short-term-versus-long-term-encounters}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Characteristic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Short-term encounter
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Long-term encounter
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Relative velocity & Generally high & Generally low or varying \\
+Relative trajectory & Approximately straight & Curved and nonlinear \\
+Encounter duration & Fractions of a second to seconds in typical
+high-speed cases & Minutes, hours, or multiple orbital periods \\
+Relative acceleration & Neglected locally & Must be considered \\
+Velocity uncertainty & Often negligible locally & Can be important \\
+Position covariance & Approximately constant & Time-dependent \\
+Probability distribution & Often approximated as Gaussian & May become
+non-Gaussian \\
+Collision geometry & Fixed encounter plane & Time-dependent
+three-dimensional geometry \\
+Typical methods & 2D numerical or analytical integration & Monte Carlo,
+probability flux, GMM, nonlinear numerical methods \\
+\end{longtable}
+}
+
+The distinction is fundamentally based on model validity, not on a
+universal velocity threshold.
+
+A high relative speed is generally favorable for the short-term
+approximation, but it is necessary to verify that the relative
+trajectory and covariance remain sufficiently stable over the complete
+probability-bearing interval.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Encounter Duration and the Validity of the Short-Term
+Assumption}\label{sec-encounter-duration}
+
+\subsection{Characteristic encounter
+time}\label{characteristic-encounter-time}
+
+The probability-bearing encounter interval depends on both relative
+velocity and the uncertainty projected along the relative-motion
+direction.
+
+Let
+
+\[
+\sigma_\parallel
+\]
+
+denote the standard deviation of relative position along the
+relative-velocity direction.
+
+A useful characteristic timescale is
+
+\[
+\boxed{
+\Delta t_{\mathrm{char}}
+\sim
+\frac{\sigma_\parallel}{\|\mathbf v_0\|}
+}
+\]
+
+A broader interval can be considered using a coverage multiplier \(k\):
+
+\[
+\boxed{
+T_{\mathrm{screen}}
+\sim
+\frac{k\sigma_\parallel}{\|\mathbf v_0\|}
+}
+\]
+
+This is a preliminary screening estimate rather than a complete validity
+test.
+
+As relative velocity decreases or along-track uncertainty increases, the
+interval that must be examined becomes longer.
+
+\subsection{Coppola's short-encounter validity
+assessment}\label{coppolas-short-encounter-validity-assessment}
+
+Coppola investigated the validity of the short-encounter assumption by
+examining the actual probability-bearing interval rather than relying
+only on nominal TCA.
+
+The important idea is that the interval during which collision
+probability accumulates may extend significantly before or after nominal
+closest approach.
+
+The assessment therefore involves:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Determining the probability-bearing encounter start time.
+\item
+  Determining the probability-bearing encounter end time.
+\item
+  Evaluating their duration and their separation from TCA.
+\item
+  Comparing the encounter behaviour with the assumptions of the
+  conventional short-term formulation.
+\item
+  Determining whether the approximation introduces an acceptable error
+  for the intended application.
+\end{enumerate}
+
+This is important because position--velocity correlations can shift the
+probability-bearing interval away from nominal TCA.
+
+The result is a tolerance-based validity assessment, rather than a
+universal speed threshold.
+
+For implementation, the short-term approximation should be checked
+against a more complete trajectory and uncertainty propagation model
+whenever the estimated validity interval becomes significant.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Long-Term Collision Probability Computation
+Methods}\label{sec-long-term-methods}
+
+Long-term collision probability methods must account for the changing
+relative trajectory and evolving uncertainty.
+
+The review classifies these methods into numerical approaches and
+analytical approaches.
+
+Most general long-term formulations are numerical because arbitrary
+nonlinear orbital motion makes a closed-form solution difficult.
+
+\subsection{Brute-force Monte Carlo
+simulation}\label{brute-force-monte-carlo-simulation}
+
+\subsubsection{Principle}\label{principle-5}
+
+Monte Carlo simulation is a general numerical approach that estimates
+collision probability by generating random realizations of the uncertain
+initial orbital states.
+
+Unlike short-term analytical methods, it does not require a fixed
+encounter plane or a Gaussian probability integral.
+
+For each trial, a pair of possible initial states is sampled and
+propagated through the entire assessment interval.
+
+The collision condition is checked along the resulting relative
+trajectory.
+
+\subsubsection{Mathematical
+formulation}\label{mathematical-formulation-1}
+
+Let the sampled initial states be
+
+\[
+\mathbf X_p^{(i)}(t_0),\qquad
+\mathbf X_s^{(i)}(t_0)
+\]
+
+The corresponding relative trajectory is
+
+\[
+\mathbf r^{(i)}(t)=
+\mathbf r_s^{(i)}(t)-\mathbf r_p^{(i)}(t)
+\]
+
+Define the collision indicator
+
+\[
+I_i=
+\begin{cases}
+1,&
+\displaystyle
+\min_{t\in[t_1,t_2]}
+\|\mathbf r^{(i)}(t)\|\leq R\\
+0,&\text{otherwise}
+\end{cases}
+\]
+
+For \(N\) independent trials, the estimated cumulative collision
+probability is
+
+\[
+\boxed{
+\hat P_c=
+\frac{1}{N}\sum_{i=1}^{N}I_i
+}
+\]
+
+The approximate standard error is
+
+\[
+\boxed{
+\sigma_{\hat P_c}
+=
+\sqrt{
+\frac{\hat P_c(1-\hat P_c)}{N}
+}
+}
+\]
+
+For very small probabilities or zero observed collisions, a binomial
+confidence interval is preferable to relying on the normal
+approximation.
+
+\subsubsection{Computational algorithm}\label{computational-algorithm-2}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Specify the assessment interval and combined hard-body radius.
+\item
+  Obtain the initial state means and covariance matrices.
+\item
+  Generate random initial state samples for both objects.
+\item
+  Preserve position--velocity correlations within each sampled state.
+\item
+  Preserve relevant cross-correlations between objects.
+\item
+  Propagate each pair using the selected nonlinear dynamical model.
+\item
+  Detect the minimum separation over the complete interval.
+\item
+  Record whether the sampled pair experiences a collision.
+\item
+  Repeat for the required number of samples.
+\item
+  Estimate collision probability and its statistical confidence.
+\end{enumerate}
+
+\subsubsection{Important numerical
+consideration}\label{important-numerical-consideration}
+
+The trajectory must be checked continuously enough to detect possible
+collisions between integration time steps.
+
+A collision may occur between two sampled output epochs even when
+neither sampled separation is below the hard-body radius.
+
+Therefore, event detection, a validated closest-approach search between
+integration steps, or a demonstrated time-step convergence study is
+necessary.
+
+\subsubsection{Advantages and
+limitations}\label{advantages-and-limitations-4}
+
+Advantages:
+
+\begin{itemize}
+\tightlist
+\item
+  Applicable to short-term and long-term encounters.
+\item
+  Can accommodate nonlinear dynamical models.
+\item
+  Can represent non-Gaussian initial uncertainty.
+\item
+  Useful as a reference method for validating other approaches.
+\end{itemize}
+
+Limitations:
+
+\begin{itemize}
+\tightlist
+\item
+  Computationally expensive for rare events.
+\item
+  Requires a large number of samples.
+\item
+  Statistical accuracy depends on sample size.
+\item
+  Sampling and propagation must preserve the correct joint uncertainty
+  structure.
+\end{itemize}
+
+For rare collision events, importance sampling and adaptive splitting
+can improve efficiency.
+
+\subsection{Patera's nonlinear relative-motion
+method}\label{pateras-nonlinear-relative-motion-method}
+
+\subsubsection{Principle}\label{principle-6}
+
+Patera extended contour integration concepts to encounters involving
+nonlinear relative motion.
+
+Unlike the short-term formulation, the collision probability parameters
+are allowed to change with time.
+
+The method transforms the problem into a scaled coordinate frame in
+which the covariance structure is simplified.
+
+One coordinate direction is aligned with the relative velocity, while
+the other directions describe the transverse collision geometry.
+
+This allows the time dependence of the relative-motion geometry to be
+included.
+
+\subsubsection{Mathematical
+formulation}\label{mathematical-formulation-2}
+
+The method evaluates a collision probability increment rate:
+
+\[
+P_{cR}(t)
+\]
+
+The cumulative probability is then obtained through integration over the
+encounter duration:
+
+\[
+\boxed{
+P_c=
+\int_{t_1}^{t_2}
+P_{cR}(t)\,dt
+}
+\]
+
+Here, \(P_{cR}(t)\) is a probability accumulation rate, not the
+instantaneous probability of overlap.
+
+The formulation therefore differs from simply integrating the
+instantaneous overlap probability.
+
+\subsubsection{Computational algorithm}\label{computational-algorithm-3}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Propagate the nominal relative trajectory.
+\item
+  Propagate the relative covariance over the assessment interval.
+\item
+  Calculate the time-dependent relative velocity and encounter geometry.
+\item
+  Transform the covariance and collision boundary into the scaled frame.
+\item
+  Evaluate the probability increment rate at successive times.
+\item
+  Integrate the rate over the complete encounter interval.
+\item
+  Verify temporal and contour-integration convergence.
+\end{enumerate}
+
+\subsubsection{Advantages and
+limitations}\label{advantages-and-limitations-5}
+
+Advantages:
+
+\begin{itemize}
+\tightlist
+\item
+  Accounts for nonlinear relative motion.
+\item
+  Allows the encounter geometry to vary with time.
+\item
+  More appropriate than a fixed short-term encounter-plane model when
+  relative velocity changes significantly.
+\end{itemize}
+
+Limitations:
+
+\begin{itemize}
+\tightlist
+\item
+  Relies on Gaussian uncertainty assumptions in the reviewed
+  formulation.
+\item
+  Requires numerical integration.
+\item
+  Accuracy depends on the representation of the evolving covariance and
+  relative trajectory.
+\end{itemize}
+
+\subsection{Coppola's position--velocity probability-flux
+method}\label{coppolas-positionvelocity-probability-flux-method}
+
+\subsubsection{Principle}\label{principle-7}
+
+A particularly important extension for long-term encounters is the
+inclusion of velocity uncertainty directly in the collision probability
+calculation.
+
+Coppola's method considers the joint probability distribution of
+relative position and relative velocity.
+
+Instead of calculating only the probability that the relative position
+lies inside the hard-body sphere, it examines the probability flux of
+trajectories crossing the collision boundary.
+
+The key physical idea is that a collision occurs when a possible
+relative trajectory enters the combined hard-body sphere.
+
+Therefore, the probability of collision is associated with the inward
+flow of probability through the sphere's surface.
+
+\subsubsection{Mathematical
+formulation}\label{mathematical-formulation-3}
+
+Let the joint relative state be
+
+\[
+\mathbf X_r=
+\begin{bmatrix}
+\mathbf r\\
+\mathbf v
+\end{bmatrix}
+\]
+
+with joint probability density
+
+\[
+f(\mathbf r,\mathbf v,t)
+\]
+
+The hard-body boundary is
+
+\[
+S_R=\{\mathbf r:\|\mathbf r\|=R\}
+\]
+
+Let \(\mathbf n\) be the outward unit normal to the sphere:
+
+\[
+\mathbf n=\frac{\mathbf r}{R}
+\]
+
+A trajectory enters the collision sphere when
+
+\[
+\mathbf v\cdot\mathbf n<0
+\]
+
+The inward probability-flux rate is
+
+\[
+\boxed{
+\dot P_{\mathrm{in}}(t)=
+\int_{S_R}
+\int_{\mathbb R^3}
+\max(0,-\mathbf v\cdot\mathbf n)
+f(\mathbf r,\mathbf v,t)
+\,d\mathbf v\,dS
+}
+\]
+
+The factor
+
+\[
+\max(0,-\mathbf v\cdot\mathbf n)
+\]
+
+selects inward-moving trajectories and weights them by their normal
+velocity.
+
+If initial overlap is included and trajectories are counted only on
+their first entry, the cumulative probability can be represented
+conceptually as
+
+\[
+\boxed{
+P_c=
+P(\|\mathbf r(t_1)\|\leq R)
++
+\int_{t_1}^{t_2}
+\dot P_{\mathrm{first}}(t)\,dt
+}
+\]
+
+where \(\dot P_{\mathrm{first}}\) is the first-entry probability rate.
+
+The distinction between first-entry flux and unrestricted inward flux is
+important.
+
+If a trajectory enters the sphere, exits, and later re-enters,
+unrestricted inward-flux integration counts multiple entries. It
+therefore does not automatically equal the probability that the
+trajectory experiences at least one collision.
+
+A first-contact or overlap-corrected treatment is necessary when
+repeated crossings are possible.
+
+\subsubsection{Computational algorithm}\label{computational-algorithm-4}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Construct the joint relative position--velocity distribution.
+\item
+  Propagate the nominal relative state and the uncertainty description.
+\item
+  Parameterize the combined hard-body sphere.
+\item
+  Evaluate the joint probability density over the sphere's surface.
+\item
+  Calculate the inward normal velocity at each surface point.
+\item
+  Integrate the inward probability flux over the sphere.
+\item
+  Integrate the probability rate over time.
+\item
+  Account for initial overlap and repeated-contact effects.
+\item
+  Refine surface and temporal quadrature until convergence.
+\end{enumerate}
+
+\subsubsection{Advantages and
+limitations}\label{advantages-and-limitations-6}
+
+Advantages:
+
+\begin{itemize}
+\tightlist
+\item
+  Explicitly includes velocity uncertainty.
+\item
+  Does not require the general derivation to assume short-duration
+  rectilinear motion.
+\item
+  Provides a physical interpretation of collision probability through
+  boundary crossing.
+\end{itemize}
+
+Limitations:
+
+\begin{itemize}
+\tightlist
+\item
+  Requires joint position--velocity probability information.
+\item
+  The numerical surface and time integrations can be expensive.
+\item
+  Simplified implementations rely on assumptions about repeat contacts
+  and probability distributions.
+\item
+  The validity of those assumptions must be checked for the encounter
+  under investigation.
+\end{itemize}
+
+\subsection{Gaussian mixture model
+methods}\label{gaussian-mixture-model-methods}
+
+\subsubsection{Principle}\label{principle-8}
+
+A single Gaussian distribution may not adequately describe uncertainty
+after nonlinear orbital propagation.
+
+An initially Gaussian state distribution can become curved, skewed, or
+multimodal.
+
+A Gaussian mixture model (GMM) provides a way to approximate such
+distributions using a weighted sum of Gaussian components.
+
+The probability density is represented as
+
+\[
+\boxed{
+p(\mathbf x)=
+\sum_{k=1}^{K}
+w_k\,
+\mathcal N(\mathbf x;
+\boldsymbol\mu_k,\mathbf P_k)
+}
+\]
+
+subject to
+
+\[
+w_k\geq0,\qquad
+\sum_{k=1}^{K}w_k=1
+\]
+
+Each component represents a local Gaussian approximation to part of the
+overall probability distribution.
+
+\subsubsection{Long-term propagation}\label{long-term-propagation}
+
+The initial uncertainty distribution is decomposed into Gaussian
+components.
+
+Each component is propagated using an appropriate Gaussian uncertainty
+propagation technique.
+
+The resulting distribution is reconstructed as a time-dependent mixture:
+
+\[
+p(\mathbf x,t)=
+\sum_{k=1}^{K}
+w_k\,
+\mathcal N(
+\mathbf x;
+\boldsymbol\mu_k(t),
+\mathbf P_k(t)
+)
+\]
+
+The weights describe the relative probability represented by the
+components.
+
+If each component represents a consistent part of the same trajectory
+distribution, the total collision probability can be obtained as
+
+\[
+\boxed{
+P_c=\sum_{k=1}^{K}w_kP_{c,k}
+}
+\]
+
+where \(P_{c,k}\) is the collision probability associated with the
+\(k\)-th component.
+
+\subsubsection{DeMars' GMM approach}\label{demars-gmm-approach}
+
+DeMars and colleagues extended Coppola's collision probability methods
+using Gaussian mixture representations.
+
+The approach consists of:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Representing the initial non-Gaussian uncertainty using a GMM.
+\item
+  Propagating each Gaussian component.
+\item
+  Reconstructing the time-dependent relative-state distribution.
+\item
+  Evaluating the collision probability numerically.
+\end{enumerate}
+
+This enables nonlinear and non-Gaussian uncertainty to be incorporated
+while retaining Gaussian propagation techniques at the component level.
+
+\subsubsection{Vittaldev's multidirectional
+GMM}\label{vittaldevs-multidirectional-gmm}
+
+Vittaldev and Russell introduced a multidirectional GMM approach.
+
+Rather than splitting uncertainty along only one direction, the
+distribution can be decomposed along multiple selected directions.
+
+This allows a more flexible representation of non-Gaussian uncertainty.
+
+\subsubsection{Advantages and
+limitations}\label{advantages-and-limitations-7}
+
+Advantages:
+
+\begin{itemize}
+\tightlist
+\item
+  Can approximate multimodal and non-Gaussian distributions.
+\item
+  Allows established Gaussian propagation methods to be reused.
+\item
+  Provides a systematic way to represent nonlinear uncertainty
+  evolution.
+\end{itemize}
+
+Limitations:
+
+\begin{itemize}
+\tightlist
+\item
+  The number of mixture components affects accuracy and computational
+  cost.
+\item
+  Poor splitting directions may produce an inefficient representation.
+\item
+  Component propagation and probability integration remain
+  computationally demanding.
+\end{itemize}
+
+\subsection{Shelton's adaptive local-Gaussian
+approach}\label{sheltons-adaptive-local-gaussian-approach}
+
+Shelton and Junkins developed an adaptive collision-risk assessment
+approach for cases involving:
+
+\begin{itemize}
+\tightlist
+\item
+  Non-Gaussian uncertainty.
+\item
+  Long encounter durations.
+\item
+  Significant nonlinear effects.
+\item
+  Model uncertainty.
+\end{itemize}
+
+The central idea is to approximate the propagated non-Gaussian
+probability distribution through local Gaussian representations.
+
+Instead of requiring a fixed number of mixture components, an adaptive
+nonlinearity index is used to determine the required approximation
+resolution.
+
+The algorithm adjusts the number of Gaussian components or their spacing
+according to the local degree of nonlinearity.
+
+The collision probability is then evaluated using an extension of
+Coppola's formulation.
+
+\subsubsection{Advantages}\label{advantages}
+
+\begin{itemize}
+\tightlist
+\item
+  Can represent nonlinear and non-Gaussian uncertainty.
+\item
+  Adaptive approximation can reduce unnecessary computational effort.
+\item
+  Can be faster than brute-force Monte Carlo for some strongly nonlinear
+  problems.
+\end{itemize}
+
+\subsubsection{Limitations}\label{limitations-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Requires a suitable nonlinearity indicator.
+\item
+  Accuracy depends on the local Gaussian representation.
+\item
+  Model uncertainty must be incorporated consistently.
+\end{itemize}
+
+\subsection{Chan's analytical long-term
+method}\label{chans-analytical-long-term-method}
+
+\subsubsection{Principle}\label{principle-9}
+
+Chan also developed an analytical approach for certain long-term
+encounters.
+
+The principal difficulty is the time-varying covariance matrix.
+
+Chan addressed this by transforming the coordinate system into a common
+reference frame in which the probability distribution becomes constant
+and isotropic.
+
+The coordinate transformation consists of rotation and scaling
+operations.
+
+The physical combined hard-body sphere is transformed into a derived
+ellipsoid.
+
+The motion of this ellipsoid can then be approximated using the
+Clohessy--Wiltshire equations.
+
+The collision probability is obtained by integrating the isotropic
+Gaussian PDF over the volume swept by the transformed ellipsoid.
+
+\subsubsection{Mathematical
+representation}\label{mathematical-representation}
+
+In the transformed coordinate system,
+
+\[
+\mathbf z=\mathbf A(t)\mathbf r
+\]
+
+the transformed collision region becomes
+
+\[
+\mathcal V_z(t)=
+\{\mathbf z:
+\mathbf r\in\mathcal V_R\}
+\]
+
+The probability is represented by
+
+\[
+P_c=
+\iiint_{\mathcal V_{\mathrm{swept}}}
+p_z(\mathbf z)\,dV_z
+\]
+
+where the transformed PDF is isotropic and the integration region is the
+volume swept by the derived ellipsoid.
+
+\subsubsection{Advantages and
+limitations}\label{advantages-and-limitations-8}
+
+Advantages:
+
+\begin{itemize}
+\tightlist
+\item
+  Eliminates the need for direct numerical evaluation of the collision
+  integral in the applicable cases.
+\item
+  Provides an analytical framework for selected long-term encounter
+  geometries.
+\end{itemize}
+
+Limitations:
+
+\begin{itemize}
+\tightlist
+\item
+  Relies on Gaussian uncertainty.
+\item
+  The required transformations are difficult to construct for general
+  nonlinear orbital motion.
+\item
+  The analytical solution is restricted to particular geometries,
+  including an elliptical-torus integration volume.
+\end{itemize}
+
+It should therefore not be considered a general analytical solution for
+arbitrary long-term encounters.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Repeated Encounters and Cumulative
+Risk}\label{repeated-encounters-and-cumulative-risk}
+
+Long-term conjunction assessments may involve multiple close approaches
+during a single assessment interval.
+
+For example, two objects in similar orbits may approach one another
+repeatedly.
+
+Let the collision events at two different encounters be \(\mathcal E_1\)
+and \(\mathcal E_2\).
+
+The probability of at least one collision is
+
+\[
+P(\mathcal E_1\cup\mathcal E_2)
+=
+P(\mathcal E_1)+P(\mathcal E_2)
+-
+P(\mathcal E_1\cap\mathcal E_2)
+\]
+
+For multiple encounters, the same union-probability principle applies.
+
+It is incorrect to simply add the individual encounter probabilities
+unless the dependence between events is appropriately accounted for.
+
+Similarly, the expression
+
+\[
+P_c=1-\prod_i(1-P_{c,i})
+\]
+
+is valid only when the corresponding collision events are statistically
+independent.
+
+A robust Monte Carlo approach is to propagate each sampled trajectory
+over the complete assessment interval and count it once if it
+experiences a collision anywhere during that interval.
+
+This avoids double-counting the same trajectory across multiple
+approaches.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Computational Workflows and Method
+Selection}\label{computational-workflows-and-method-selection}
+
+\subsection{Overall collision probability computation
+workflow}\label{overall-collision-probability-computation-workflow}
+
+The complete process can be represented as follows:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Obtain the estimated states and covariances of both RSOs.
+\item
+  Propagate the nominal trajectories and uncertainty to the relevant
+  encounter interval.
+\item
+  Construct the relative state and relative covariance.
+\item
+  Calculate the nominal TCA and DCA.
+\item
+  Determine the combined hard-body radius.
+\item
+  Evaluate the relative velocity and the probability-bearing encounter
+  duration.
+\item
+  Determine whether the short-term assumptions are valid.
+\item
+  Select the appropriate collision probability formulation.
+\item
+  Compute collision probability.
+\item
+  Verify numerical convergence and sensitivity to modelling assumptions.
+\end{enumerate}
+
+\subsection{Short-term method-selection
+workflow}\label{short-term-method-selection-workflow}
+
+\includegraphics[width=9.27in,height=16.4in]{index_files/figure-latex/mermaid-figure-3.png}
+
+\textsubscript{Source:
+\href{https://R16-srihari.github.io/Collision-probability-review/index.qmd.html}{Article
+Notebook}}
+
+The selection should be based on the actual numerical characteristics of
+the encounter rather than on computational speed alone.
+
+\subsection{Long-term method-selection
+workflow}\label{long-term-method-selection-workflow}
+
+\includegraphics[width=9.14in,height=20.56in]{index_files/figure-latex/mermaid-figure-2.png}
+
+\textsubscript{Source:
+\href{https://R16-srihari.github.io/Collision-probability-review/index.qmd.html}{Article
+Notebook}}
+
+\subsection{Practical method-selection
+considerations}\label{practical-method-selection-considerations}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Encounter or computational requirement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Suitable approach
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Conventional high-speed Gaussian conjunction & Foster--Estes, Alfano or
+an applicable analytical method \\
+High computational throughput & Bai or another validated analytical
+approximation \\
+Highly anisotropic uncertainty & Validated numerical integration or an
+applicable anisotropy-capable method \\
+Non-spherical object geometry & Suitable Patera contour formulation \\
+Nonlinear relative motion with Gaussian uncertainty & Patera's long-term
+formulation \\
+Significant position--velocity uncertainty & Coppola probability flux \\
+Strongly non-Gaussian uncertainty & Monte Carlo or GMM-based
+approaches \\
+Adaptive approximation of nonlinear uncertainty & Shelton's
+local-Gaussian approach \\
+Special long-term geometry with an analytical solution & Chan's
+method \\
+Reference solution for method validation & Monte Carlo simulation \\
+\end{longtable}
+}
+
+The table identifies possible approaches, not universal prescriptions.
+Their assumptions must be verified for each particular encounter.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Numerical Accuracy, Model Limitations and Practical
+Considerations}\label{numerical-accuracy-model-limitations-and-practical-considerations}
+
+\subsection{Computational accuracy versus physical model
+accuracy}\label{computational-accuracy-versus-physical-model-accuracy}
+
+A numerical integral may converge to a very precise value while the
+assumed uncertainty distribution or trajectory model remains inaccurate.
+
+Therefore, two different types of accuracy must be distinguished:
+
+\textbf{Numerical accuracy}
+
+\begin{itemize}
+\tightlist
+\item
+  Integration step size.
+\item
+  Quadrature convergence.
+\item
+  Monte Carlo sample size.
+\item
+  Numerical precision.
+\item
+  Event detection resolution.
+\end{itemize}
+
+\textbf{Model accuracy}
+
+\begin{itemize}
+\tightlist
+\item
+  Quality of the estimated initial state.
+\item
+  Realism of the covariance.
+\item
+  Correct treatment of position--velocity correlations.
+\item
+  Accuracy of the dynamical model.
+\item
+  Validity of the Gaussian assumption.
+\item
+  Accuracy of the hard-body dimensions.
+\end{itemize}
+
+A converged calculation does not guarantee a physically reliable
+collision probability.
+
+\subsection{Monte Carlo sample-size
+considerations}\label{monte-carlo-sample-size-considerations}
+
+The number of Monte Carlo samples required depends strongly on the true
+collision probability.
+
+For an approximate relative error \(\epsilon\), a large number of
+samples may be necessary when \(P_c\) is small.
+
+For independent Bernoulli trials,
+
+\[
+\sigma_{\hat P_c}
+\approx
+\sqrt{\frac{P_c(1-P_c)}{N}}
+\]
+
+The approximate relative standard error is
+
+\[
+\frac{\sigma_{\hat P_c}}{P_c}
+\approx
+\sqrt{\frac{1-P_c}{NP_c}}
+\]
+
+For rare events, this becomes approximately
+
+\[
+\frac{\sigma_{\hat P_c}}{P_c}
+\approx
+\frac{1}{\sqrt{NP_c}}
+\]
+
+This explains why brute-force Monte Carlo can be computationally
+prohibitive for very low collision probabilities.
+
+\subsection{Probability dilution}\label{probability-dilution}
+
+An important phenomenon in collision probability calculations is
+probability dilution.
+
+Suppose the nominal miss distance and hard-body radius remain fixed, but
+the assumed positional covariance becomes substantially larger.
+
+The probability distribution spreads over a larger spatial region.
+
+Consequently, the fraction of the probability mass inside the collision
+circle can decrease.
+
+Thus, a lower calculated collision probability does not necessarily
+imply that the orbital state is known more accurately or that the
+physical risk is better characterized.
+
+Maximum-probability analysis can be used to investigate the sensitivity
+of collision probability to the assumed covariance.
+
+However, maximum probability is a model-dependent bound or sensitivity
+measure, not automatically the actual collision probability.
+
+\subsection{Missing covariance
+information}\label{missing-covariance-information}
+
+A complete collision probability calculation requires an uncertainty
+description for both objects, or a defensible model for the missing
+information.
+
+If the covariance of one object is unavailable, setting it to zero and
+treating the remaining covariance as the complete relative covariance
+can produce an unjustifiably optimistic assessment.
+
+For selected high-speed encounter configurations, approximate
+upper-bound methods have been developed when only one object's position
+uncertainty is known.
+
+Such bounds are geometry- and assumption-dependent and should not be
+interpreted as universally valid.
+
+\subsection{Non-Gaussian uncertainty}\label{non-gaussian-uncertainty}
+
+Long-term nonlinear propagation can distort an initially Gaussian
+distribution.
+
+Possible representations include:
+
+\begin{itemize}
+\tightlist
+\item
+  Gaussian mixture models.
+\item
+  Adaptive local-Gaussian approximations.
+\item
+  Monte Carlo samples.
+\item
+  Other numerical representations of the probability density.
+\end{itemize}
+
+The choice depends on the degree of nonlinearity, distributional
+complexity, and computational resources.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Conclusions}\label{conclusions}
+
+Collision probability computation transforms uncertain orbital state
+estimates into a quantitative measure of the probability of physical
+contact between space objects.
+
+The fundamental formulation combines the relative-position probability
+distribution with the physical collision boundary defined by the
+combined hard-body radius.
+
+For high-speed encounters, the relative trajectory is approximately
+linear and the position covariance changes negligibly during the short
+encounter. These assumptions permit the three-dimensional swept
+collision problem to be reduced to a two-dimensional Gaussian integral
+over the encounter plane.
+
+Several numerical and analytical methods have been developed for
+evaluating this integral. Foster--Estes, Alfano and Patera provide
+numerical approaches, while Chan, Bai, Xu, Serra and García-Pelayo
+provide analytical or series-based formulations with different
+applicability conditions and numerical limitations.
+
+For low-relative-velocity and extended-duration encounters, the relative
+trajectory and uncertainty evolve with time. A fixed encounter plane and
+constant covariance are no longer generally adequate. Long-term
+collision probability computation therefore requires methods capable of
+representing nonlinear relative motion and time-dependent uncertainty.
+
+Monte Carlo simulation provides a general numerical approach, while
+Patera's nonlinear-motion method and Coppola's probability-flux
+formulation provide more structured numerical alternatives. Gaussian
+mixture and adaptive local-Gaussian approaches address non-Gaussian
+uncertainty, whereas Chan's analytical long-term formulation is
+applicable to particular geometries.
+
+The central conclusion is that the selection of a collision probability
+algorithm must follow an assessment of encounter geometry,
+relative-motion dynamics, uncertainty evolution, and the required
+computational accuracy. No single method is universally optimal.
+
+A reliable conjunction assessment must therefore distinguish between the
+accuracy of the numerical probability calculation and the credibility of
+the underlying orbital uncertainty and dynamical models.
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{0}{0}
+\bibitem[\citeproctext]{ref-li2022review}
+\CSLLeftMargin{{[}1{]} }%
+\CSLRightInline{J.-S. Li, Z. Yang, and Y.-Z. Luo, {``A review of
+space-object collision probability computation methods,''}
+\emph{Astrodynamics}, vol. 6, no. 2, pp. 95--120, 2022.}
+
+\bibitem[\citeproctext]{ref-chan1997collision}
+\CSLLeftMargin{{[}2{]} }%
+\CSLRightInline{K. Chan, {``Collision probability analysis for earth
+orbiting satellites,''} \emph{Space cooperation into the 21st century},
+pp. 1033--1048, 1997.}
+
+\bibitem[\citeproctext]{ref-jones2013satellite}
+\CSLLeftMargin{{[}3{]} }%
+\CSLRightInline{B. A. Jones and A. Doostan, {``Satellite collision
+probability estimation using polynomial chaos expansions,''}
+\emph{Advances in Space Research}, vol. 52, no. 11, pp. 1860--1875,
+2013, doi:
+\href{https://doi.org/10.1016/j.asr.2013.08.027}{10.1016/j.asr.2013.08.027}.}
+
+\bibitem[\citeproctext]{ref-jones2015postmaneuver}
+\CSLLeftMargin{{[}4{]} }%
+\CSLRightInline{B. A. Jones, N. Parrish, and A. Doostan, {``Postmaneuver
+collision probability estimation using sparse polynomial chaos
+expansions,''} \emph{Journal of Guidance, Control, and Dynamics}, vol.
+38, no. 8, pp. 1425--1437, 2015.}
+
+\bibitem[\citeproctext]{ref-adurthi2015conjugate}
+\CSLLeftMargin{{[}5{]} }%
+\CSLRightInline{N. Adurthi and P. Singla, {``Conjugate unscented
+transformation-based approach for accurate conjunction analysis,''}
+\emph{Journal of Guidance, Control, and Dynamics}, vol. 38, no. 9, pp.
+1642--1658, 2015, doi:
+\href{https://doi.org/10.2514/1.G001027}{10.2514/1.G001027}.}
+
+\bibitem[\citeproctext]{ref-zhang2020satellite}
+\CSLLeftMargin{{[}6{]} }%
+\CSLRightInline{S. Zhang, T. Fu, D. F. Chen, and H. W. Cao, {``Satellite
+instantaneous collision probability computation using equivalent volume
+cuboids,''} \emph{Journal of Guidance, Control, and Dynamics}, vol. 43,
+no. 9, pp. 1757--1763, 2020.}
+
+\bibitem[\citeproctext]{ref-hall2018high}
+\CSLLeftMargin{{[}7{]} }%
+\CSLRightInline{D. T. Hall, S. J. Casali, L. C. Johnson, B. B. Skrehart,
+and L. G. Baars, {``High fidelity collision probabilities estimated
+using brute force monte carlo simulations,''} in \emph{AIAA/AAS
+astrodynamics specialist conference}, 2018.}
+
+\bibitem[\citeproctext]{ref-foster1992parametric}
+\CSLLeftMargin{{[}8{]} }%
+\CSLRightInline{J. L. Foster and H. S. Estes, \emph{A parametric
+analysis of orbital debris collision probability and maneuver rate for
+space vehicles}. NASA, National Aeronautics; Space Administration,
+Lyndon B. Johnson Space~\ldots, 1992.}
+
+\bibitem[\citeproctext]{ref-alfano2005numerical}
+\CSLLeftMargin{{[}9{]} }%
+\CSLRightInline{S. Alfano, {``A numerical implementation of spherical
+object collision probability,''} \emph{The Journal of the Astronautical
+Sciences}, vol. 53, no. 1, pp. 103--109, 2005.}
+
+\bibitem[\citeproctext]{ref-patera2001general}
+\CSLLeftMargin{{[}10{]} }%
+\CSLRightInline{R. P. Patera, {``General method for calculating
+satellite collision probability,''} \emph{Journal of Guidance, Control,
+and Dynamics}, vol. 24, no. 4, pp. 716--722, 2001, doi:
+\href{https://doi.org/10.2514/2.4771}{10.2514/2.4771}.}
+
+\bibitem[\citeproctext]{ref-Xu_2014}
+\CSLLeftMargin{{[}11{]} }%
+\CSLRightInline{X.-L. Xu and Y.-Q. Xiong, {``A method for calculating
+probability of collision between space objects,''} \emph{Research in
+Astronomy and Astrophysics}, vol. 14, no. 5, p. 601, May 2014, doi:
+\href{https://doi.org/10.1088/1674-4527/14/5/009}{10.1088/1674-4527/14/5/009}.}
+
+\bibitem[\citeproctext]{ref-Serra2016FastAA}
+\CSLLeftMargin{{[}12{]} }%
+\CSLRightInline{R. Serra, D. Arzelier, M. Joldes, J.-B. Lasserre, A.
+Rondepierre, and B. Salvy, {``Fast and accurate computation of orbital
+collision probability for short-term encounters,''} \emph{Journal of
+Guidance, Control, and Dynamics}, vol. 39, no. 5, pp. 1009--1021, 2016,
+doi: \href{https://doi.org/10.2514/1.G001353}{10.2514/1.G001353}.}
+
+\bibitem[\citeproctext]{ref-Garcia-Pelayo2016SeriesFC}
+\CSLLeftMargin{{[}13{]} }%
+\CSLRightInline{R. García-Pelayo and J. Hernando-Ayuso, {``Series for
+collision probability in short-encounter model,''} \emph{Journal of
+Guidance, Control, and Dynamics}, vol. 39, no. 8, pp. 1904--1912, 2016,
+doi: \href{https://doi.org/10.2514/1.G001754}{10.2514/1.G001754}.}
+
+\bibitem[\citeproctext]{ref-coppola2012including}
+\CSLLeftMargin{{[}14{]} }%
+\CSLRightInline{{V. T. Coppola \emph{et al.}}, {``Including velocity
+uncertainty in the probability of collision between space objects,''} in
+\emph{AAS/AIAA spaceflight mechanics meeting}, American Astronautical
+Soc. Charleston, SC, 2012, pp. 2159--2178.}
+
+\bibitem[\citeproctext]{ref-Coppola2012EvaluatingTS}
+\CSLLeftMargin{{[}15{]} }%
+\CSLRightInline{V. A. Coppola, {``Evaluating the short encounter
+assumption of the probability of collision formula,''} 2012. Available:
+\url{https://api.semanticscholar.org/CorpusID:123225036}}
+
+\bibitem[\citeproctext]{ref-ghrist2012impact}
+\CSLLeftMargin{{[}16{]} }%
+\CSLRightInline{R. Ghrist and D. Plakalovic, {``Impact of non-gaussian
+error volumes on conjunction assessment risk analysis,''} in
+\emph{AIAA/AAS astrodynamics specialist conference}, 2012, p. 4965.}
+
+\bibitem[\citeproctext]{ref-alfano2005relating}
+\CSLLeftMargin{{[}17{]} }%
+\CSLRightInline{S. Alfano, {``Relating position uncertainty to maximum
+conjunction probability,''} \emph{The Journal of the Astronautical
+Sciences}, vol. 53, no. 2, pp. 193--205, 2005.}
+
+\bibitem[\citeproctext]{ref-Patera2006CollisionPF}
+\CSLLeftMargin{{[}18{]} }%
+\CSLRightInline{R. P. Patera, {``Collision probability for larger bodies
+having nonlinear relative motion,''} \emph{Journal of Guidance, Control,
+and Dynamics}, vol. 29, no. 6, pp. 1468--1472, 2006, doi:
+\href{https://doi.org/10.2514/1.23509}{10.2514/1.23509}.}
+
+\bibitem[\citeproctext]{ref-bai2008research}
+\CSLLeftMargin{{[}19{]} }%
+\CSLRightInline{X. Bai and L. Chen, {``Research on calculational method
+of collision probability between space objects,''} \emph{Journal of
+Astronautics}, vol. 29, no. 4, pp. 1435--1442, 2008.}
+
+\end{CSLReferences}
+
+
+
+
+\end{document}
