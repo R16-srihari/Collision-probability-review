@@ -6,3 +6,5 @@
 /_instantaneous-Pc-section_files
 /_section-append.md
 /_writing-block.md
+/.quarto/
+**/*.quarto_ipynb
