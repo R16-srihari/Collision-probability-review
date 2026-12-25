@@ -5,7 +5,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-    <meta name="dcterms.date" content="2026-12-24">
+    <meta name="dcterms.date" content="2026-12-25">
 
     <title>Collision Probability Computation Methods for Space-Object Conjunction Assessment</title>
     <style>
@@ -157,10 +157,10 @@
 <link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script> 
       <meta name="citation_title" content="Collision Probability Computation Methods for Space-Object Conjunction Assessment">
 <meta name="citation_author" content="Srihari S">
-<meta name="citation_publication_date" content="2026-12-24">
-<meta name="citation_cover_date" content="2026-12-24">
+<meta name="citation_publication_date" content="2026-12-25">
+<meta name="citation_cover_date" content="2026-12-25">
 <meta name="citation_year" content="2026">
-<meta name="citation_online_date" content="2026-12-24">
+<meta name="citation_online_date" content="2026-12-25">
 <meta name="citation_language" content="en">
 <meta name="citation_reference" content="citation_title=A review of space-object collision probability computation methods;,citation_author=Jia-Sheng Li;,citation_author=Zhen Yang;,citation_author=Ya-Zhong Luo;,citation_publication_date=2022;,citation_cover_date=2022;,citation_year=2022;,citation_issue=2;,citation_volume=6;,citation_journal_title=Astrodynamics;,citation_publisher=Springer;">
 <meta name="citation_reference" content="citation_title=Satellite collision probability estimation using polynomial chaos expansions;,citation_author=Brandon A. Jones;,citation_author=Alireza Doostan;,citation_publication_date=2013;,citation_cover_date=2013;,citation_year=2013;,citation_issue=11;,citation_doi=10.1016/j.asr.2013.08.027;,citation_volume=52;,citation_journal_title=Advances in Space Research;">
@@ -200,6 +200,7 @@
 
 ;,citation_issue=4;,citation_doi=10.2514/2.4771;,citation_volume=24;,citation_journal_title=Journal of Guidance, Control, and Dynamics;">
 <meta name="citation_reference" content="citation_title=Collision probability analysis for earth orbiting satellites;,citation_author=Ken Chan;,citation_publication_date=1997;,citation_cover_date=1997;,citation_year=1997;,citation_journal_title=Space cooperation into the 21st century;">
+<meta name="citation_reference" content="citation_title=Spacecraft collision probability;,citation_author=F. K. Chan;,citation_publication_date=2008;,citation_cover_date=2008;,citation_year=2008;,citation_fulltext_html_url=https://books.google.co.in/books?id=c-ceAQAAIAAJ;,citation_doi=10.2514/4.989186;,citation_isbn=9781884989193;,citation_series_title=The aerospace press;">
 <meta name="citation_reference" content="citation_title=Research on calculational method of collision probability between space objects;,citation_author=XZ Bai;,citation_author=Lei Chen;,citation_publication_date=2008;,citation_cover_date=2008;,citation_year=2008;,citation_issue=4;,citation_volume=29;,citation_journal_title=Journal of Astronautics;">
 <meta name="citation_reference" content="citation_title=A method for calculating probability of collision between space objects;,citation_abstract=A method is developed to calculate probability of collision. Based on geometric features of space objects during the encounter, it is reasonable to separate the radial orbital motions from those in the cross section for most encounter events that occur in a near-circular orbit. Therefore, the probability of collision caused by differences in both altitude of the orbit in the radial direction and the probability of collision caused by differences in arrival time in the cross section are calculated. The net probability of collision is expressed as an explicit expression by multiplying the above two components. Numerical cases are applied to test this method by comparing the results with the general method. The results indicate that this method is valid for most encounter events that occur in near-circular orbits.;,citation_author=Xiao-Li Xu;,citation_author=Yong-Qing Xiong;,citation_publication_date=2014-05;,citation_cover_date=2014-05;,citation_year=2014;,citation_fulltext_html_url=https://doi.org/10.1088/1674-4527/14/5/009;,citation_issue=5;,citation_doi=10.1088/1674-4527/14/5/009;,citation_volume=14;,citation_journal_title=Research in Astronomy and Astrophysics;">
 </head>
@@ -242,7 +243,7 @@
                 <div>
             <div class="quarto-title-meta-heading">Published</div>
             <div class="quarto-title-meta-contents">
-              <p class="date">December 24, 2026</p>
+              <p class="date">December 25, 2026</p>
             </div>
           </div>
           
@@ -279,22 +280,20 @@
   </ul></li>
   <li><a href="#sec-instantaneous-methods" id="toc-sec-instantaneous-methods" class="nav-link" data-scroll-target="#sec-instantaneous-methods"><span class="header-section-number">3</span> Instantaneous collision probability computation methods</a>
   <ul class="collapse">
-  <li><a href="#definition-and-computational-objective" id="toc-definition-and-computational-objective" class="nav-link" data-scroll-target="#definition-and-computational-objective"><span class="header-section-number">3.1</span> Definition and computational objective</a></li>
-  <li><a href="#classification-of-instantaneous-methods" id="toc-classification-of-instantaneous-methods" class="nav-link" data-scroll-target="#classification-of-instantaneous-methods"><span class="header-section-number">3.2</span> Classification of instantaneous methods</a></li>
-  <li><a href="#gaussian-short-term-formulations" id="toc-gaussian-short-term-formulations" class="nav-link" data-scroll-target="#gaussian-short-term-formulations"><span class="header-section-number">3.3</span> Gaussian short-term formulations</a></li>
-  <li><a href="#chans-analytical-and-series-methods" id="toc-chans-analytical-and-series-methods" class="nav-link" data-scroll-target="#chans-analytical-and-series-methods"><span class="header-section-number">3.4</span> Chan’s analytical and series methods</a>
+  <li><a href="#classification-of-instantaneous-methods" id="toc-classification-of-instantaneous-methods" class="nav-link" data-scroll-target="#classification-of-instantaneous-methods"><span class="header-section-number">3.1</span> Classification of instantaneous methods</a></li>
+  <li><a href="#chans-analytical-and-series-methods" id="toc-chans-analytical-and-series-methods" class="nav-link" data-scroll-target="#chans-analytical-and-series-methods"><span class="header-section-number">3.2</span> Chan’s analytical and series methods</a>
   <ul class="collapse">
   <li><a href="#method-a-isotropic-analytical-approximation" id="toc-method-a-isotropic-analytical-approximation" class="nav-link" data-scroll-target="#method-a-isotropic-analytical-approximation">Method A: isotropic analytical approximation</a></li>
   <li><a href="#method-b-rician-series-formulation" id="toc-method-b-rician-series-formulation" class="nav-link" data-scroll-target="#method-b-rician-series-formulation">Method B: Rician series formulation</a></li>
   </ul></li>
-  <li><a href="#surrogate-and-mixture-formulations" id="toc-surrogate-and-mixture-formulations" class="nav-link" data-scroll-target="#surrogate-and-mixture-formulations"><span class="header-section-number">3.5</span> Surrogate and mixture formulations</a>
+  <li><a href="#surrogate-and-mixture-formulations" id="toc-surrogate-and-mixture-formulations" class="nav-link" data-scroll-target="#surrogate-and-mixture-formulations"><span class="header-section-number">3.3</span> Surrogate and mixture formulations</a>
   <ul class="collapse">
   <li><a href="#jones-and-doostan-polynomial-chaos-expansion" id="toc-jones-and-doostan-polynomial-chaos-expansion" class="nav-link" data-scroll-target="#jones-and-doostan-polynomial-chaos-expansion">Jones and Doostan: polynomial-chaos expansion</a></li>
   <li><a href="#adurthi-and-singla-conjugate-unscented-transform" id="toc-adurthi-and-singla-conjugate-unscented-transform" class="nav-link" data-scroll-target="#adurthi-and-singla-conjugate-unscented-transform">Adurthi and Singla: conjugate unscented transform</a></li>
   <li><a href="#zhang-and-co-workers-gaussian-mixture-and-equivalent-cuboid" id="toc-zhang-and-co-workers-gaussian-mixture-and-equivalent-cuboid" class="nav-link" data-scroll-target="#zhang-and-co-workers-gaussian-mixture-and-equivalent-cuboid">Zhang and co-workers: Gaussian mixture and equivalent cuboid</a></li>
   </ul></li>
-  <li><a href="#numerical-sampling" id="toc-numerical-sampling" class="nav-link" data-scroll-target="#numerical-sampling"><span class="header-section-number">3.6</span> Numerical sampling</a></li>
-  <li><a href="#method-selection" id="toc-method-selection" class="nav-link" data-scroll-target="#method-selection"><span class="header-section-number">3.7</span> Method selection</a></li>
+  <li><a href="#numerical-sampling" id="toc-numerical-sampling" class="nav-link" data-scroll-target="#numerical-sampling"><span class="header-section-number">3.4</span> Numerical sampling</a></li>
+  <li><a href="#method-selection" id="toc-method-selection" class="nav-link" data-scroll-target="#method-selection"><span class="header-section-number">3.5</span> Method selection</a></li>
   </ul></li>
   <li><a href="#sec-short-term" id="toc-sec-short-term" class="nav-link" data-scroll-target="#sec-short-term"><span class="header-section-number">4</span> Short-Term Encounters and the Encounter-Plane Formulation</a>
   <ul class="collapse">
@@ -652,7 +651,7 @@ p(\mathbf r;t)\,dV
 }
 \]</span></p>
 <p>Substituting the Gaussian PDF gives</p>
-<p><span class="math display">\[
+<p><span id="eq-instantaneous-integral"><span class="math display">\[
 P_{c,i}(t)=
 \iiint_{\|\mathbf r\|\leq R}
 \frac{
@@ -665,7 +664,7 @@ P_{c,i}(t)=
 (2\pi)^{3/2}\sqrt{|\mathbf C_c|}
 }
 \,dV
-\]</span></p>
+\tag{1}\]</span></span></p>
 <p>This is a three-dimensional integration problem.</p>
 <p>The result represents the probability of overlap at the specified instant. It does not, by itself, determine the probability that a collision occurs at any time during the entire encounter.</p>
 <p>Detailed treatments of instantaneous collision probability appear in <a href="#sec-instantaneous-methods" class="quarto-xref">Section&nbsp;3</a>.</p>
@@ -700,39 +699,24 @@ P_c=P(\mathcal E)
 </section>
 <section id="sec-instantaneous-methods" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Instantaneous collision probability computation methods</h1>
-<section id="definition-and-computational-objective" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="definition-and-computational-objective"><span class="header-section-number">3.1</span> Definition and computational objective</h2>
-<p>The instantaneous collision probability <span class="math inline">\(P_{c,i}(t)\)</span> is the probability that the relative position lies inside the combined hard-body region at a specified epoch <span class="math inline">\(t\)</span>. For a relative position <span class="math inline">\(\mathbf r(t)\)</span> with probability density <span class="math inline">\(p_{\mathbf r}(\mathbf r;t)\)</span> and combined hard-body radius <span class="math inline">\(R=r_p+r_s\)</span>, the probability is</p>
-<p><span class="math display">\[
-P_{c,i}(t)
-=
-\iiint_{\|\mathbf r\|\leq R}
-p_{\mathbf r}(\mathbf r;t)\,d^3r .
-\]</span></p>
-<p>When the relative position is Gaussian,</p>
-<p><span class="math display">\[
-P_{c,i}(t)
-=
-\iiint_{\|\mathbf r\|\leq R}
-\frac{\exp\left[-\frac{1}{2}
-(\mathbf r-\boldsymbol\mu_r(t))^T
-\mathbf C_c^{-1}(t)
-(\mathbf r-\boldsymbol\mu_r(t))\right]}
-{(2\pi)^{3/2}\sqrt{\left|\mathbf C_c(t)\right|}}
-\,d^3r .
-\]</span></p>
-<p>This is a single-epoch integral over a spherical collision region. It should not be confused with the cumulative probability of collision over an assessment interval. Instantaneous methods evaluate the overlap probability at one time, most commonly at TCA or at several selected instants, but they do not accumulate first-entry events over the full encounter <span class="citation" data-cites="li2022review"><a href="#ref-li2022review" role="doc-biblioref">[1]</a></span>.</p>
-<p>The main difficulty is the irregular combination of the covariance ellipsoid and the hard-body sphere. Direct evaluation in three dimensions is inconvenient, so methods use coordinate transformations, series expansions, lower-dimensional integration, surrogate representations, or sampling.</p>
-</section>
-<section id="classification-of-instantaneous-methods" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="classification-of-instantaneous-methods"><span class="header-section-number">3.2</span> Classification of instantaneous methods</h2>
-<p>Instantaneous methods can be grouped according to how they represent the uncertainty and evaluate the overlap integral.</p>
+<section id="classification-of-instantaneous-methods" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="classification-of-instantaneous-methods"><span class="header-section-number">3.1</span> Classification of instantaneous methods</h2>
+<p>Because <a href="#eq-instantaneous-integral" class="quarto-xref">Equation&nbsp;1</a> is a 3D Gaussian-integral over a sphere, direct evaluation is nontrivial. A wide range of methods have been proposed. We categorize them as follows <span class="citation" data-cites="li2022review"><a href="#ref-li2022review" role="doc-biblioref">[1]</a></span>:</p>
 <ul>
-<li><strong>Analytical and series methods</strong> replace the integral by a closed-form approximation or a convergent series. Examples include Chan’s analytical and series formulations, Bai’s positive-coefficient series, Xu–Xiong’s explicit expressions, Serra’s series representation, and García-Pelayo’s general series formulation. These methods are generally efficient for Gaussian short-term encounters.</li>
-<li><strong>Numerical integration methods</strong> evaluate the integral over the encounter-plane region or over a related contour. Foster–Estes, Alfano, and Patera are examples of this class. Their accuracy depends on the quadrature or mesh, but they retain more geometric flexibility than some closed-form formulas.</li>
-<li><strong>Surrogate methods</strong> construct an inexpensive approximation to the uncertain state or its derived miss distance, then evaluate the collision event using the approximation. Polynomial-chaos expansions, conjugate unscented transformations, and Gaussian-mixture models are examples.</li>
-<li><strong>Sampling methods</strong> estimate the probability as the fraction of samples that satisfy the collision condition. Direct Monte Carlo sampling is general but inefficient for rare conjunctions because the number of samples required grows as the probability estimate becomes smaller.</li>
+<li><strong>Analytical methods (closed-form or series)</strong> – derive exact or approximate formulas for the integral.<br>
+</li>
+<li><strong>Semi-analytical / Surrogate methods</strong> – transform the problem or use a surrogate model (polynomial chaos, sigma-point transforms, mixture models) to reduce the dimensionality or complexity, then integrate.<br>
+</li>
+<li><strong>Numerical sampling methods</strong> – e.g.&nbsp;Monte Carlo in the position space at the instant. (These are straightforward but often expensive for very low probabilities.)</li>
 </ul>
+<!--
+Instantaneous methods can be grouped according to how they represent the uncertainty and evaluate the overlap integral.
+
+- **Analytical and series methods** replace the integral by a closed-form approximation or a convergent series. Examples include Chan's analytical and series formulations, Bai's positive-coefficient series, Xu--Xiong's explicit expressions, Serra's series representation, and García-Pelayo's general series formulation. These methods are generally efficient for Gaussian short-term encounters.
+- **Numerical integration methods** evaluate the integral over the encounter-plane region or over a related contour. Foster--Estes, Alfano, and Patera are examples of this class. Their accuracy depends on the quadrature or mesh, but they retain more geometric flexibility than some closed-form formulas.
+- **Surrogate methods** construct an inexpensive approximation to the uncertain state or its derived miss distance, then evaluate the collision event using the approximation. Polynomial-chaos expansions, conjugate unscented transformations, and Gaussian-mixture models are examples.
+- **Sampling methods** estimate the probability as the fraction of samples that satisfy the collision condition. Direct Monte Carlo sampling is general but inefficient for rare conjunctions because the number of samples required grows as the probability estimate becomes smaller.
+-->
 <p>The relationship among these approaches is summarized in <a href="#tbl-instantaneous-methods" class="quarto-xref">Table&nbsp;1</a>.</p>
 <div id="tbl-instantaneous-methods" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -759,14 +743,14 @@ Table&nbsp;1: Comparison of representative instantaneous collision probability m
 </thead>
 <tbody>
 <tr class="odd">
-<td>Chan analytical approximation <span class="citation" data-cites="chan1997collision"><a href="#ref-chan1997collision" role="doc-biblioref">[2]</a></span></td>
+<td>Chan analytical approximation <span class="citation" data-cites="chan2008spacecraft"><a href="#ref-chan2008spacecraft" role="doc-biblioref">[2]</a></span></td>
 <td>Analytical approximation</td>
 <td>Transform covariance to approximately isotropic coordinates and apply a moment-matched chi-squared or error-function approximation</td>
 <td>Very fast closed-form evaluation</td>
 <td>Accuracy decreases for strongly anisotropic covariance or large noncentrality</td>
 </tr>
 <tr class="even">
-<td>Chan series formulation <span class="citation" data-cites="chan1997collision"><a href="#ref-chan1997collision" role="doc-biblioref">[2]</a></span></td>
+<td>Chan series formulation <span class="citation" data-cites="chan2008spacecraft"><a href="#ref-chan2008spacecraft" role="doc-biblioref">[2]</a></span></td>
 <td>Semi-analytical series</td>
 <td>Rotate and scale to principal axes, map the collision ellipse or related region, and evaluate a Rician or series integral</td>
 <td>More accurate for anisotropic covariance than a fully isotropic approximation</td>
@@ -794,7 +778,7 @@ Table&nbsp;1: Comparison of representative instantaneous collision probability m
 <td>Splitting and cuboid approximations introduce assumptions and possible bias</td>
 </tr>
 <tr class="even">
-<td>Direct Monte Carlo <span class="citation" data-cites="hall2018high"><a href="#ref-hall2018high" role="doc-biblioref">[7]</a></span></td>
+<td>Direct Monte Carlo (baseline)</td>
 <td>Numerical sampling</td>
 <td>Draw relative-position samples at time <span class="math inline">\(t\)</span> and count points inside the hard-body sphere</td>
 <td>General, transparent, and readily convergent</td>
@@ -805,12 +789,14 @@ Table&nbsp;1: Comparison of representative instantaneous collision probability m
 </div>
 </figure>
 </div>
-</section>
-<section id="gaussian-short-term-formulations" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="gaussian-short-term-formulations"><span class="header-section-number">3.3</span> Gaussian short-term formulations</h2>
-<p>For a high-relative-velocity, short-duration encounter, the relative motion is commonly approximated as rectilinear and the relative-position covariance is treated as constant over the collision interval. These assumptions reduce the time-dependent three-dimensional problem to a two-dimensional integral over the encounter plane.</p>
-<p>Let <span class="math inline">\(\boldsymbol\mu_r=(\mu_x,\mu_y)^T\)</span> and <span class="math inline">\(\mathbf C_{xy}\)</span> denote the projected relative-position mean and covariance in that plane. Then</p>
-<p><span class="math display">\[
+<!--
+## Gaussian short-term formulations
+
+For a high-relative-velocity, short-duration encounter, the relative motion is commonly approximated as rectilinear and the relative-position covariance is treated as constant over the collision interval. These assumptions reduce the time-dependent three-dimensional problem to a two-dimensional integral over the encounter plane.
+
+Let $\boldsymbol\mu_r=(\mu_x,\mu_y)^T$ and $\mathbf C_{xy}$ denote the projected relative-position mean and covariance in that plane. Then
+
+$$
 P_{c,i}
 \approx
 \iint_{\{(x,y):x^2+y^2\leq R^2\}}
@@ -820,13 +806,16 @@ P_{c,i}
 (\mathbf r-\boldsymbol\mu_r)\right]}
 {2\pi\sqrt{\left|\mathbf C_{xy}\right|}}
 \,dx\,dy .
-\]</span></p>
-<p>For an isotropic covariance, <span class="math inline">\(\mathbf C_{xy}=\sigma^2\mathbf I\)</span>. In polar coordinates, the angular integral can be performed analytically, leaving a one-dimensional integral involving a Rician distribution. Chan’s series uses this result in either isotropic coordinates or after an anisotropic covariance is transformed and the collision ellipse is approximated by an equivalent circle. Other methods evaluate the two-dimensional integral directly, integrate around the boundary, or expand the Gaussian integral as a series.</p>
-<p>The short-term reduction is efficient when the covariance can reasonably be held constant and velocity uncertainty is negligible over the encounter. It is not valid in cases with strong relative-motion curvature, large covariance growth, or significant velocity uncertainty.</p>
+$$
+
+For an isotropic covariance, $\mathbf C_{xy}=\sigma^2\mathbf I$. In polar coordinates, the angular integral can be performed analytically, leaving a one-dimensional integral involving a Rician distribution. Chan's series uses this result in either isotropic coordinates or after an anisotropic covariance is transformed and the collision ellipse is approximated by an equivalent circle. Other methods evaluate the two-dimensional integral directly, integrate around the boundary, or expand the Gaussian integral as a series.
+
+The short-term reduction is efficient when the covariance can reasonably be held constant and velocity uncertainty is negligible over the encounter. It is not valid in cases with strong relative-motion curvature, large covariance growth, or significant velocity uncertainty.
+-->
 </section>
-<section id="chans-analytical-and-series-methods" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="chans-analytical-and-series-methods"><span class="header-section-number">3.4</span> Chan’s analytical and series methods</h2>
-<p>Chan <span class="citation" data-cites="chan1997collision"><a href="#ref-chan1997collision" role="doc-biblioref">[2]</a></span> developed both a fast analytical approximation and a more general semi-analytical series. The two formulations illustrate the tradeoff between computational speed and covariance accuracy.</p>
+<section id="chans-analytical-and-series-methods" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="chans-analytical-and-series-methods"><span class="header-section-number">3.2</span> Chan’s analytical and series methods</h2>
+<p>Chan <span class="citation" data-cites="chan2008spacecraft"><a href="#ref-chan2008spacecraft" role="doc-biblioref">[2]</a></span> developed both a fast analytical approximation and a more general semi-analytical series. The two formulations illustrate the tradeoff between computational speed and covariance accuracy.</p>
 <section id="method-a-isotropic-analytical-approximation" class="level3">
 <h3 class="anchored" data-anchor-id="method-a-isotropic-analytical-approximation">Method A: isotropic analytical approximation</h3>
 <p>In Method A, the covariance is transformed to principal or isotropic coordinates. The key steps are:</p>
@@ -877,8 +866,8 @@ P_{c,i}
 <p><strong>Limitations:</strong> It is slower and may require many terms for large noncentrality or poor scaling. It also inherits all Gaussian-model assumptions and requires care to avoid cancellation or convergence problems.</p>
 </section>
 </section>
-<section id="surrogate-and-mixture-formulations" class="level2" data-number="3.5">
-<h2 data-number="3.5" class="anchored" data-anchor-id="surrogate-and-mixture-formulations"><span class="header-section-number">3.5</span> Surrogate and mixture formulations</h2>
+<section id="surrogate-and-mixture-formulations" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="surrogate-and-mixture-formulations"><span class="header-section-number">3.3</span> Surrogate and mixture formulations</h2>
 <p>When Gaussian assumptions or weakly nonlinear dynamics are inadequate, instantaneous probability can be evaluated using a surrogate representation of the uncertainty.</p>
 <section id="jones-and-doostan-polynomial-chaos-expansion" class="level3">
 <h3 class="anchored" data-anchor-id="jones-and-doostan-polynomial-chaos-expansion">Jones and Doostan: polynomial-chaos expansion</h3>
@@ -969,8 +958,8 @@ P_{c,i}\approx\sum_{k=1}^{K}w_kP_k.
 <p><strong>Limitations:</strong> The splitting rule and number of components are heuristic. The equivalent cuboid replaces a sphere or circle and introduces geometric bias. The method therefore requires validation against direct integration or Monte Carlo, particularly for small miss distances and strongly anisotropic covariances.</p>
 </section>
 </section>
-<section id="numerical-sampling" class="level2" data-number="3.6">
-<h2 data-number="3.6" class="anchored" data-anchor-id="numerical-sampling"><span class="header-section-number">3.6</span> Numerical sampling</h2>
+<section id="numerical-sampling" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="numerical-sampling"><span class="header-section-number">3.4</span> Numerical sampling</h2>
 <p>Direct Monte Carlo is conceptually the simplest instantaneous method. At time <span class="math inline">\(t\)</span>, independent samples <span class="math inline">\(\mathbf r^{(j)}\)</span> are drawn from <span class="math inline">\(p_{\mathbf r}(\mathbf r;t)\)</span> and the probability is estimated by</p>
 <p><span class="math display">\[
 \widehat P_{c,i}(t)
@@ -983,8 +972,8 @@ P_{c,i}\approx\sum_{k=1}^{K}w_kP_k.
 <p><strong>Advantages:</strong> Direct Monte Carlo makes no analytical assumption about the collision boundary and can accept Gaussian, Gaussian-mixture, or arbitrary empirical distributions. It is therefore useful as a reference against which analytical and surrogate methods are checked.</p>
 <p><strong>Limitations:</strong> It is computationally expensive for low probabilities, sensitive to the quality of the uncertainty model, and statistically noisy if the number of samples inside the collision region is small.</p>
 </section>
-<section id="method-selection" class="level2" data-number="3.7">
-<h2 data-number="3.7" class="anchored" data-anchor-id="method-selection"><span class="header-section-number">3.7</span> Method selection</h2>
+<section id="method-selection" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="method-selection"><span class="header-section-number">3.5</span> Method selection</h2>
 <p>The selection of an instantaneous collision probability method should follow the characteristics of the encounter and the required accuracy.</p>
 <div class="cell-container"><div class="cell-decorator"><pre>In [1]:</pre></div><div class="cell" data-layout-align="default">
 <div class="cell-output-display">
@@ -1116,7 +1105,7 @@ P_c = \frac{1}{2\pi \sqrt{\det \mathbf{P}_c}} \iint_{x^2 + y^2 \le R^2} \exp\lef
 <h2 data-number="5.1" class="anchored" data-anchor-id="fosterestes-method"><span class="header-section-number">5.1</span> Foster–Estes method</h2>
 <section id="principle" class="level3">
 <h3 class="anchored" data-anchor-id="principle">Principle</h3>
-<p>Foster and Estes <span class="citation" data-cites="foster1992parametric"><a href="#ref-foster1992parametric" role="doc-biblioref">[8]</a></span> developed a numerical approach that directly evaluates the two-dimensional Gaussian integral over the circular hard-body region.</p>
+<p>Foster and Estes <span class="citation" data-cites="foster1992parametric"><a href="#ref-foster1992parametric" role="doc-biblioref">[7]</a></span> developed a numerical approach that directly evaluates the two-dimensional Gaussian integral over the circular hard-body region.</p>
 <p>The integral is transformed into polar coordinates:</p>
 <p><span class="math display">\[
 x=r\cos\theta,\qquad y=r\sin\theta
@@ -1179,7 +1168,7 @@ r\,d\theta\,dr
 <h2 data-number="5.2" class="anchored" data-anchor-id="alfanos-error-function-method"><span class="header-section-number">5.2</span> Alfano’s error-function method</h2>
 <section id="principle-1" class="level3">
 <h3 class="anchored" data-anchor-id="principle-1">Principle</h3>
-<p>Salvatore Alfano <span class="citation" data-cites="alfano2005numerical"><a href="#ref-alfano2005numerical" role="doc-biblioref">[9]</a></span> reduces the two-dimensional probability integral to a one-dimensional integral by analytically integrating along one coordinate.</p>
+<p>Salvatore Alfano <span class="citation" data-cites="alfano2005numerical"><a href="#ref-alfano2005numerical" role="doc-biblioref">[8]</a></span> reduces the two-dimensional probability integral to a one-dimensional integral by analytically integrating along one coordinate.</p>
 <p>For a circular collision region,</p>
 <p><span class="math display">\[
 x^2+y^2\leq R^2
@@ -1274,7 +1263,7 @@ E(x) = \mathrm{erf}\Bigl(\frac{y_k + y_m}{\sqrt{2}\sigma_y}\Bigr) - \mathrm{erf}
 </section>
 <section id="pateras-contour-integration-method" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="pateras-contour-integration-method"><span class="header-section-number">5.3</span> Patera’s contour integration method</h2>
-<p><strong>Patera’s Contour Integration Method</strong> (developed by Russell Patera <span class="citation" data-cites="patera2001general"><a href="#ref-patera2001general" role="doc-biblioref">[10]</a></span>) provides a mathematical reduction of this 2D area integral into a <strong>1D line integral around the boundary contour of the hard-body region</strong>.</p>
+<p><strong>Patera’s Contour Integration Method</strong> (developed by Russell Patera <span class="citation" data-cites="patera2001general"><a href="#ref-patera2001general" role="doc-biblioref">[9]</a></span>) provides a mathematical reduction of this 2D area integral into a <strong>1D line integral around the boundary contour of the hard-body region</strong>.</p>
 <section id="principle-2" class="level3">
 <h3 class="anchored" data-anchor-id="principle-2">Principle</h3>
 <p>To compute the probability over a 2D surface, standard numerical methods (such as Foster’s method) discretize the internal area into a 2D grid. Patera recognized that if the 2D Gaussian PDF can be transformed into a <strong>radially symmetric (isotropic) distribution</strong>, the integration along the radial direction <span class="math inline">\(\int \exp(-\alpha r^2) r \, dr\)</span> can be solved <strong>analytically</strong>.</p>
@@ -1391,7 +1380,7 @@ P_c = 1 - \frac{1}{2\pi} \oint_{\text{ellipse}} \exp(-\alpha r^2) \, d\theta
 <h3 class="anchored" data-anchor-id="key-advantages">Key Advantages</h3>
 <ul>
 <li><strong>Modeling Non-Spherical &amp; Asymmetric Spacecraft:</strong> Unlike traditional error-function methods that require assuming spherically symmetric space objects, Patera’s formulation readily accommodates <strong>irregularly shaped space objects</strong> (such as launch vehicles or satellites with large rectangular solar arrays).</li>
-<li><strong>Enhanced Computational Speed vs.&nbsp;2D Area Integrals:</strong> By integrating around the perimeter rather than across the interior area, the integrand uses a simple exponential scalar function. This drastically reduces the number of function evaluations, making it roughly <strong>20 times faster</strong> than traditional 2D numerical area integration operational codes (according to <span class="citation" data-cites="patera2001general"><a href="#ref-patera2001general" role="doc-biblioref">[10]</a></span>).</li>
+<li><strong>Enhanced Computational Speed vs.&nbsp;2D Area Integrals:</strong> By integrating around the perimeter rather than across the interior area, the integrand uses a simple exponential scalar function. This drastically reduces the number of function evaluations, making it roughly <strong>20 times faster</strong> than traditional 2D numerical area integration operational codes (according to <span class="citation" data-cites="patera2001general"><a href="#ref-patera2001general" role="doc-biblioref">[9]</a></span>).</li>
 <li><strong>Reduction of Operational Conservatism:</strong> Evaluating actual asymmetric spacecraft geometries instead of oversized bounding spheres yields lower, more realistic collision probabilities. This helps mission operators avoid unnecessary collision avoidance maneuvers and prevents costly launch holds.</li>
 <li><strong>General 2D Geometry:</strong> The formulation does not require artificial spatial simplifications or approximations regarding the orientation of the covariance ellipse relative to the hard-body boundary.</li>
 </ul>
@@ -1410,7 +1399,7 @@ P_c = 1 - \frac{1}{2\pi} \oint_{\text{ellipse}} \exp(-\alpha r^2) \, d\theta
 <h2 data-number="5.4" class="anchored" data-anchor-id="chans-analytical-method"><span class="header-section-number">5.4</span> Chan’s analytical method</h2>
 <section id="principle-3" class="level3">
 <h3 class="anchored" data-anchor-id="principle-3">Principle</h3>
-<p>Chan<span class="citation" data-cites="chan1997collision"><a href="#ref-chan1997collision" role="doc-biblioref">[2]</a></span> developed analytical formulations based on the Gaussian encounter-plane model.</p>
+<p>Chan<span class="citation" data-cites="chan1997collision"><a href="#ref-chan1997collision" role="doc-biblioref">[10]</a></span> developed analytical formulations based on the Gaussian encounter-plane model.</p>
 </section>
 <section id="the-isotropic-case-sigma_x-sigma_y-sigma" class="level3">
 <h3 class="anchored" data-anchor-id="the-isotropic-case-sigma_x-sigma_y-sigma">The Isotropic Case (<span class="math inline">\(\sigma_x = \sigma_y = \sigma\)</span>)</h3>
@@ -2635,8 +2624,8 @@ P_c=1-\prod_i(1-P_{c,i})
 <div id="ref-li2022review" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[1] </div><div class="csl-right-inline">J.-S. Li, Z. Yang, and Y.-Z. Luo, <span>“A review of space-object collision probability computation methods,”</span> <em>Astrodynamics</em>, vol. 6, no. 2, pp. 95–120, 2022.</div>
 </div>
-<div id="ref-chan1997collision" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">K. Chan, <span>“Collision probability analysis for earth orbiting satellites,”</span> <em>Space cooperation into the 21st century</em>, pp. 1033–1048, 1997.</div>
+<div id="ref-chan2008spacecraft" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">F. K. Chan, <em>Spacecraft collision probability</em>. in The aerospace press. Aerospace Press, 2008. doi: <a href="https://doi.org/10.2514/4.989186">10.2514/4.989186</a>.</div>
 </div>
 <div id="ref-jones2013satellite" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div><div class="csl-right-inline">B. A. Jones and A. Doostan, <span>“Satellite collision probability estimation using polynomial chaos expansions,”</span> <em>Advances in Space Research</em>, vol. 52, no. 11, pp. 1860–1875, 2013, doi: <a href="https://doi.org/10.1016/j.asr.2013.08.027">10.1016/j.asr.2013.08.027</a>.</div>
@@ -2650,17 +2639,17 @@ P_c=1-\prod_i(1-P_{c,i})
 <div id="ref-zhang2020satellite" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[6] </div><div class="csl-right-inline">S. Zhang, T. Fu, D. F. Chen, and H. W. Cao, <span>“Satellite instantaneous collision probability computation using equivalent volume cuboids,”</span> <em>Journal of Guidance, Control, and Dynamics</em>, vol. 43, no. 9, pp. 1757–1763, 2020.</div>
 </div>
-<div id="ref-hall2018high" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div><div class="csl-right-inline">D. T. Hall, S. J. Casali, L. C. Johnson, B. B. Skrehart, and L. G. Baars, <span>“High fidelity collision probabilities estimated using brute force monte carlo simulations,”</span> in <em>AIAA/AAS astrodynamics specialist conference</em>, 2018.</div>
-</div>
 <div id="ref-foster1992parametric" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div><div class="csl-right-inline">J. L. Foster and H. S. Estes, <em>A parametric analysis of orbital debris collision probability and maneuver rate for space vehicles</em>. NASA, National Aeronautics; Space Administration, Lyndon B. Johnson Space&nbsp;…, 1992.</div>
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">J. L. Foster and H. S. Estes, <em>A parametric analysis of orbital debris collision probability and maneuver rate for space vehicles</em>. NASA, National Aeronautics; Space Administration, Lyndon B. Johnson Space&nbsp;…, 1992.</div>
 </div>
 <div id="ref-alfano2005numerical" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div><div class="csl-right-inline">S. Alfano, <span>“A numerical implementation of spherical object collision probability,”</span> <em>The Journal of the Astronautical Sciences</em>, vol. 53, no. 1, pp. 103–109, 2005.</div>
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">S. Alfano, <span>“A numerical implementation of spherical object collision probability,”</span> <em>The Journal of the Astronautical Sciences</em>, vol. 53, no. 1, pp. 103–109, 2005.</div>
 </div>
 <div id="ref-patera2001general" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div><div class="csl-right-inline">R. P. Patera, <span>“General method for calculating satellite collision probability,”</span> <em>Journal of Guidance, Control, and Dynamics</em>, vol. 24, no. 4, pp. 716–722, 2001, doi: <a href="https://doi.org/10.2514/2.4771">10.2514/2.4771</a>.</div>
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">R. P. Patera, <span>“General method for calculating satellite collision probability,”</span> <em>Journal of Guidance, Control, and Dynamics</em>, vol. 24, no. 4, pp. 716–722, 2001, doi: <a href="https://doi.org/10.2514/2.4771">10.2514/2.4771</a>.</div>
+</div>
+<div id="ref-chan1997collision" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div><div class="csl-right-inline">K. Chan, <span>“Collision probability analysis for earth orbiting satellites,”</span> <em>Space cooperation into the 21st century</em>, pp. 1033–1048, 1997.</div>
 </div>
 <div id="ref-Xu_2014" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[11] </div><div class="csl-right-inline">X.-L. Xu and Y.-Q. Xiong, <span>“A method for calculating probability of collision between space objects,”</span> <em>Research in Astronomy and Astrophysics</em>, vol. 14, no. 5, p. 601, May 2014, doi: <a href="https://doi.org/10.1088/1674-4527/14/5/009">10.1088/1674-4527/14/5/009</a>.</div>
@@ -2677,17 +2666,20 @@ P_c=1-\prod_i(1-P_{c,i})
 <div id="ref-Coppola2012EvaluatingTS" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[15] </div><div class="csl-right-inline">V. A. Coppola, <span>“Evaluating the short encounter assumption of the probability of collision formula,”</span> 2012. Available: <a href="https://api.semanticscholar.org/CorpusID:123225036">https://api.semanticscholar.org/CorpusID:123225036</a></div>
 </div>
+<div id="ref-hall2018high" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[16] </div><div class="csl-right-inline">D. T. Hall, S. J. Casali, L. C. Johnson, B. B. Skrehart, and L. G. Baars, <span>“High fidelity collision probabilities estimated using brute force monte carlo simulations,”</span> in <em>AIAA/AAS astrodynamics specialist conference</em>, 2018.</div>
+</div>
 <div id="ref-ghrist2012impact" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[16] </div><div class="csl-right-inline">R. Ghrist and D. Plakalovic, <span>“Impact of non-gaussian error volumes on conjunction assessment risk analysis,”</span> in <em>AIAA/AAS astrodynamics specialist conference</em>, 2012, p. 4965.</div>
+<div class="csl-left-margin">[17] </div><div class="csl-right-inline">R. Ghrist and D. Plakalovic, <span>“Impact of non-gaussian error volumes on conjunction assessment risk analysis,”</span> in <em>AIAA/AAS astrodynamics specialist conference</em>, 2012, p. 4965.</div>
 </div>
 <div id="ref-alfano2005relating" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[17] </div><div class="csl-right-inline">S. Alfano, <span>“Relating position uncertainty to maximum conjunction probability,”</span> <em>The Journal of the Astronautical Sciences</em>, vol. 53, no. 2, pp. 193–205, 2005.</div>
+<div class="csl-left-margin">[18] </div><div class="csl-right-inline">S. Alfano, <span>“Relating position uncertainty to maximum conjunction probability,”</span> <em>The Journal of the Astronautical Sciences</em>, vol. 53, no. 2, pp. 193–205, 2005.</div>
 </div>
 <div id="ref-Patera2006CollisionPF" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[18] </div><div class="csl-right-inline">R. P. Patera, <span>“Collision probability for larger bodies having nonlinear relative motion,”</span> <em>Journal of Guidance, Control, and Dynamics</em>, vol. 29, no. 6, pp. 1468–1472, 2006, doi: <a href="https://doi.org/10.2514/1.23509">10.2514/1.23509</a>.</div>
+<div class="csl-left-margin">[19] </div><div class="csl-right-inline">R. P. Patera, <span>“Collision probability for larger bodies having nonlinear relative motion,”</span> <em>Journal of Guidance, Control, and Dynamics</em>, vol. 29, no. 6, pp. 1468–1472, 2006, doi: <a href="https://doi.org/10.2514/1.23509">10.2514/1.23509</a>.</div>
 </div>
 <div id="ref-bai2008research" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[19] </div><div class="csl-right-inline">X. Bai and L. Chen, <span>“Research on calculational method of collision probability between space objects,”</span> <em>Journal of Astronautics</em>, vol. 29, no. 4, pp. 1435–1442, 2008.</div>
+<div class="csl-left-margin">[20] </div><div class="csl-right-inline">X. Bai and L. Chen, <span>“Research on calculational method of collision probability between space objects,”</span> <em>Journal of Astronautics</em>, vol. 29, no. 4, pp. 1435–1442, 2008.</div>
 </div>
 </div>
 </section>

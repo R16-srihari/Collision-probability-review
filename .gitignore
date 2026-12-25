@@ -8,3 +8,5 @@
 /_writing-block.md
 /.quarto/
 **/*.quarto_ipynb
+/source/*
+/_instantaneous-Pc-gemini-review.qmd

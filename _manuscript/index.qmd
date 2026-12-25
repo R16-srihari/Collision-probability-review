@@ -304,7 +304,7 @@ P_{c,i}(t)=
 (2\pi)^{3/2}\sqrt{|\mathbf C_c|}
 }
 \,dV
-$$
+$${#eq-instantaneous-integral}
 
 This is a three-dimensional integration problem.
 
@@ -350,57 +350,34 @@ Detailed treatments appear in @sec-short-term (short-term), @sec-short-term-meth
 
 # Instantaneous collision probability computation methods {#sec-instantaneous-methods}
 
-## Definition and computational objective
-
-The instantaneous collision probability $P_{c,i}(t)$ is the probability that the relative position lies inside the combined hard-body region at a specified epoch $t$. For a relative position $\mathbf r(t)$ with probability density $p_{\mathbf r}(\mathbf r;t)$ and combined hard-body radius $R=r_p+r_s$, the probability is
-
-$$
-P_{c,i}(t)
-=
-\iiint_{\|\mathbf r\|\leq R}
-p_{\mathbf r}(\mathbf r;t)\,d^3r .
-$$
-
-When the relative position is Gaussian,
-
-$$
-P_{c,i}(t)
-=
-\iiint_{\|\mathbf r\|\leq R}
-\frac{\exp\left[-\frac{1}{2}
-(\mathbf r-\boldsymbol\mu_r(t))^T
-\mathbf C_c^{-1}(t)
-(\mathbf r-\boldsymbol\mu_r(t))\right]}
-{(2\pi)^{3/2}\sqrt{\left|\mathbf C_c(t)\right|}}
-\,d^3r .
-$$
-
-This is a single-epoch integral over a spherical collision region. It should not be confused with the cumulative probability of collision over an assessment interval. Instantaneous methods evaluate the overlap probability at one time, most commonly at TCA or at several selected instants, but they do not accumulate first-entry events over the full encounter [@li2022review].
-
-The main difficulty is the irregular combination of the covariance ellipsoid and the hard-body sphere. Direct evaluation in three dimensions is inconvenient, so methods use coordinate transformations, series expansions, lower-dimensional integration, surrogate representations, or sampling.
-
 ## Classification of instantaneous methods
+Because @eq-instantaneous-integral is a 3D Gaussian-integral over a sphere, direct evaluation is nontrivial.  A wide range of methods have been proposed. We categorize them as follows [@li2022review]:  
 
+- **Analytical methods (closed-form or series)** – derive exact or approximate formulas for the integral.  
+- **Semi-analytical / Surrogate methods** – transform the problem or use a surrogate model (polynomial chaos, sigma-point transforms, mixture models) to reduce the dimensionality or complexity, then integrate.  
+- **Numerical sampling methods** – e.g. Monte Carlo in the position space at the instant. (These are straightforward but often expensive for very low probabilities.)  
+
+<!--
 Instantaneous methods can be grouped according to how they represent the uncertainty and evaluate the overlap integral.
 
 - **Analytical and series methods** replace the integral by a closed-form approximation or a convergent series. Examples include Chan's analytical and series formulations, Bai's positive-coefficient series, Xu--Xiong's explicit expressions, Serra's series representation, and García-Pelayo's general series formulation. These methods are generally efficient for Gaussian short-term encounters.
 - **Numerical integration methods** evaluate the integral over the encounter-plane region or over a related contour. Foster--Estes, Alfano, and Patera are examples of this class. Their accuracy depends on the quadrature or mesh, but they retain more geometric flexibility than some closed-form formulas.
 - **Surrogate methods** construct an inexpensive approximation to the uncertain state or its derived miss distance, then evaluate the collision event using the approximation. Polynomial-chaos expansions, conjugate unscented transformations, and Gaussian-mixture models are examples.
 - **Sampling methods** estimate the probability as the fraction of samples that satisfy the collision condition. Direct Monte Carlo sampling is general but inefficient for rare conjunctions because the number of samples required grows as the probability estimate becomes smaller.
-
+-->
 The relationship among these approaches is summarized in @tbl-instantaneous-methods.
 
 | Method (original reference) | Classification | Key idea and assumptions | Principal advantage | Main limitation |
 |---|---|---|---|---|
-| Chan analytical approximation [@chan1997collision] | Analytical approximation | Transform covariance to approximately isotropic coordinates and apply a moment-matched chi-squared or error-function approximation | Very fast closed-form evaluation | Accuracy decreases for strongly anisotropic covariance or large noncentrality |
-| Chan series formulation [@chan1997collision] | Semi-analytical series | Rotate and scale to principal axes, map the collision ellipse or related region, and evaluate a Rician or series integral | More accurate for anisotropic covariance than a fully isotropic approximation | Requires series terms and convergence control |
+| Chan analytical approximation [@chan2008spacecraft] | Analytical approximation | Transform covariance to approximately isotropic coordinates and apply a moment-matched chi-squared or error-function approximation | Very fast closed-form evaluation | Accuracy decreases for strongly anisotropic covariance or large noncentrality |
+| Chan series formulation [@chan2008spacecraft] | Semi-analytical series | Rotate and scale to principal axes, map the collision ellipse or related region, and evaluate a Rician or series integral | More accurate for anisotropic covariance than a fully isotropic approximation | Requires series terms and convergence control |
 | Polynomial-chaos expansion [@jones2013satellite;@jones2015postmaneuver] | PCE surrogate plus sampling | Expand the relative state or miss distance in a polynomial basis and generate surrogate realizations | Captures non-Gaussian uncertainty and reduces expensive propagations | Accuracy depends on polynomial order, basis, and training samples |
 | Conjugate unscented transform [@adurthi2015conjugate] | Sigma-point and maximum-entropy surrogate | Match moments with conjugate sigma points and reconstruct the miss-distance PDF | Captures nonlinear moments with few points | Depends on moment accuracy and the maximum-entropy fit |
 | Gaussian mixture plus cuboid [@zhang2020satellite] | Gaussian-mixture surrogate | Represent the relative-position PDF by mixture components and replace the collision region by an equivalent rectangle or cuboid | Captures non-Gaussian shapes and permits component-wise integration | Splitting and cuboid approximations introduce assumptions and possible bias |
-| Direct Monte Carlo [@hall2018high] | Numerical sampling | Draw relative-position samples at time $t$ and count points inside the hard-body sphere | General, transparent, and readily convergent | Requires many samples for low collision probabilities |
-
+| Direct Monte Carlo (baseline) | Numerical sampling | Draw relative-position samples at time $t$ and count points inside the hard-body sphere | General, transparent, and readily convergent | Requires many samples for low collision probabilities |
 : Comparison of representative instantaneous collision probability methods {#tbl-instantaneous-methods}
 
+<!--
 ## Gaussian short-term formulations
 
 For a high-relative-velocity, short-duration encounter, the relative motion is commonly approximated as rectilinear and the relative-position covariance is treated as constant over the collision interval. These assumptions reduce the time-dependent three-dimensional problem to a two-dimensional integral over the encounter plane.
@@ -422,10 +399,10 @@ $$
 For an isotropic covariance, $\mathbf C_{xy}=\sigma^2\mathbf I$. In polar coordinates, the angular integral can be performed analytically, leaving a one-dimensional integral involving a Rician distribution. Chan's series uses this result in either isotropic coordinates or after an anisotropic covariance is transformed and the collision ellipse is approximated by an equivalent circle. Other methods evaluate the two-dimensional integral directly, integrate around the boundary, or expand the Gaussian integral as a series.
 
 The short-term reduction is efficient when the covariance can reasonably be held constant and velocity uncertainty is negligible over the encounter. It is not valid in cases with strong relative-motion curvature, large covariance growth, or significant velocity uncertainty.
-
+-->
 ## Chan's analytical and series methods
 
-Chan [-@chan1997collision] developed both a fast analytical approximation and a more general semi-analytical series. The two formulations illustrate the tradeoff between computational speed and covariance accuracy.
+Chan [@chan2008spacecraft] developed both a fast analytical approximation and a more general semi-analytical series. The two formulations illustrate the tradeoff between computational speed and covariance accuracy.
 
 ### Method A: isotropic analytical approximation
 
@@ -555,7 +532,7 @@ The algorithm is:
 
 ### Zhang and co-workers: Gaussian mixture and equivalent cuboid
 
-Zhang *et al.* [-@zhang2020satellite] approximate the relative-position PDF by a weighted Gaussian mixture:
+Zhang *et al.* [@zhang2020satellite] approximate the relative-position PDF by a weighted Gaussian mixture:
 
 $$
 p(\mathbf r;t)
