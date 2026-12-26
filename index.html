@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-12-25">
+<meta name="dcterms.date" content="2026-12-26">
 
 <title>Collision Probability Computation Methods for Space-Object Conjunction Assessment</title>
 <style>
@@ -100,10 +100,10 @@ window.Quarto = {
 
 <meta name="citation_title" content="Collision Probability Computation Methods for Space-Object Conjunction Assessment">
 <meta name="citation_author" content="Srihari S">
-<meta name="citation_publication_date" content="2026-12-25">
-<meta name="citation_cover_date" content="2026-12-25">
+<meta name="citation_publication_date" content="2026-12-26">
+<meta name="citation_cover_date" content="2026-12-26">
 <meta name="citation_year" content="2026">
-<meta name="citation_online_date" content="2026-12-25">
+<meta name="citation_online_date" content="2026-12-26">
 <meta name="citation_language" content="en">
 <meta name="citation_reference" content="citation_title=A review of space-object collision probability computation methods;,citation_author=Jia-Sheng Li;,citation_author=Zhen Yang;,citation_author=Ya-Zhong Luo;,citation_publication_date=2022;,citation_cover_date=2022;,citation_year=2022;,citation_issue=2;,citation_volume=6;,citation_journal_title=Astrodynamics;,citation_publisher=Springer;">
 <meta name="citation_reference" content="citation_title=Satellite collision probability estimation using polynomial chaos expansions;,citation_author=Brandon A. Jones;,citation_author=Alireza Doostan;,citation_publication_date=2013;,citation_cover_date=2013;,citation_year=2013;,citation_issue=11;,citation_doi=10.1016/j.asr.2013.08.027;,citation_volume=52;,citation_journal_title=Advances in Space Research;">
@@ -179,7 +179,7 @@ window.Quarto = {
                 <div>
             <div class="quarto-title-meta-heading">Published</div>
             <div class="quarto-title-meta-contents">
-              <p class="date">December 25, 2026</p>
+              <p class="date">December 26, 2026</p>
             </div>
           </div>
           
@@ -206,7 +206,7 @@ window.Quarto = {
   <li><a href="#the-need-for-probabilistic-conjunction-assessment" id="toc-the-need-for-probabilistic-conjunction-assessment" class="nav-link" data-scroll-target="#the-need-for-probabilistic-conjunction-assessment"><span class="header-section-number">1.1</span> The need for probabilistic conjunction assessment</a></li>
   <li><a href="#physical-representation-of-the-collision-region" id="toc-physical-representation-of-the-collision-region" class="nav-link" data-scroll-target="#physical-representation-of-the-collision-region"><span class="header-section-number">1.2</span> Physical representation of the collision region</a></li>
   <li><a href="#positional-uncertainty-and-probability-distributions" id="toc-positional-uncertainty-and-probability-distributions" class="nav-link" data-scroll-target="#positional-uncertainty-and-probability-distributions"><span class="header-section-number">1.3</span> Positional uncertainty and probability distributions</a></li>
-  <li><a href="#construction-of-relative-position-uncertainty" id="toc-construction-of-relative-position-uncertainty" class="nav-link" data-scroll-target="#construction-of-relative-position-uncertainty"><span class="header-section-number">1.4</span> Construction of relative-position uncertainty</a></li>
+  <li><a href="#sec-relative-position-uncertainty" id="toc-sec-relative-position-uncertainty" class="nav-link" data-scroll-target="#sec-relative-position-uncertainty"><span class="header-section-number">1.4</span> Construction of relative-position uncertainty</a></li>
   <li><a href="#the-role-of-the-n-sigma-uncertainty-ellipsoid" id="toc-the-role-of-the-n-sigma-uncertainty-ellipsoid" class="nav-link" data-scroll-target="#the-role-of-the-n-sigma-uncertainty-ellipsoid"><span class="header-section-number">1.5</span> The role of the n-sigma uncertainty ellipsoid</a></li>
   </ul></li>
   <li><a href="#mathematical-formulation-of-collision-probability" id="toc-mathematical-formulation-of-collision-probability" class="nav-link" data-scroll-target="#mathematical-formulation-of-collision-probability"><span class="header-section-number">2</span> Mathematical Formulation of Collision Probability</a>
@@ -515,11 +515,16 @@ p(\mathbf r)=
 <p>The covariance matrix determines the size, orientation, and spatial correlations of the uncertainty ellipsoid.</p>
 <p>It is important to recognize that covariance information does not, by itself, establish that the underlying probability distribution is Gaussian. Gaussianity is a modelling assumption that must be evaluated separately.</p>
 </section>
-<section id="construction-of-relative-position-uncertainty" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="construction-of-relative-position-uncertainty"><span class="header-section-number">1.4</span> Construction of relative-position uncertainty</h2>
+<section id="sec-relative-position-uncertainty" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-relative-position-uncertainty"><span class="header-section-number">1.4</span> Construction of relative-position uncertainty</h2>
 <p>The relative position is</p>
 <p><span class="math display">\[
 \mathbf r=\mathbf r_s-\mathbf r_p
+\]</span></p>
+<p>Assuming the uncertainty in the two position vectors is Gaussian, the relative position uncertainty is also Gaussian.</p>
+<p>The mean of the relative position is</p>
+<p><span class="math display">\[
+\boldsymbol\mu_r= \boldsymbol\mu_s-\boldsymbol\mu_p
 \]</span></p>
 <p>The relative-position covariance is obtained by applying the covariance transformation to the difference between the two random position vectors.</p>
 <p>In the general case,</p>
@@ -584,15 +589,15 @@ P(\chi_3^2\leq n^2)
 \mathcal N(\boldsymbol\mu_r(t),\mathbf C_c(t))
 \]</span></p>
 <p>The instantaneous collision probability is obtained by integrating the relative-position PDF over the combined hard-body sphere:</p>
-<p><span class="math display">\[
+<p><span id="eq-instantaneous-integral"><span class="math display">\[
 \boxed{
 P_{c,i}(t)=
 \iiint_{\|\mathbf r\|\leq R}
 p(\mathbf r;t)\,dV
 }
-\]</span></p>
+\tag{1}\]</span></span></p>
 <p>Substituting the Gaussian PDF gives</p>
-<p><span id="eq-instantaneous-integral"><span class="math display">\[
+<p><span id="eq-instantaneous-integral-Gaussian"><span class="math display">\[
 P_{c,i}(t)=
 \iiint_{\|\mathbf r\|\leq R}
 \frac{
@@ -605,7 +610,7 @@ P_{c,i}(t)=
 (2\pi)^{3/2}\sqrt{|\mathbf C_c|}
 }
 \,dV
-\tag{1}\]</span></span></p>
+\tag{2}\]</span></span></p>
 <p>This is a three-dimensional integration problem.</p>
 <p>The result represents the probability of overlap at the specified instant. It does not, by itself, determine the probability that a collision occurs at any time during the entire encounter.</p>
 <p>Detailed treatments of instantaneous collision probability appear in <a href="#sec-instantaneous-methods" class="quarto-xref">Section&nbsp;3</a>.</p>
@@ -629,8 +634,13 @@ P_c=P(\mathcal E)
 \]</span></p>
 <p>This is the most useful interpretation of collision probability for conjunction assessment.</p>
 <p>In general, cumulative collision probability cannot be obtained by simply adding instantaneous probabilities at successive time steps. The collision events at different times are statistically dependent because they are generated by the same uncertain initial orbital states.</p>
-<p>In general, cumulative collision probability cannot be obtained by simply adding instantaneous probabilities at successive time steps. The collision events at different times are statistically dependent because they are generated by the same uncertain initial orbital states.</p>
-<p>Computing <span class="math inline">\(P_c\)</span> hinges on how the relative position <span class="math inline">\(\mathbf{r}(t)\)</span> and its covariance evolve over <span class="math inline">\([t_1, t_2]\)</span>. Two limiting regimes emerge:</p>
+<p>Computing <span class="math inline">\(P_c\)</span> hinges on how the relative position <span class="math inline">\(\mathbf{r}(t)\)</span> and its covariance evolve over <span class="math inline">\([t_1, t_2]\)</span>.</p>
+<p>Theoretically, the cumulative collision probability Pc can be obtained by integrating the instantaneous collision probability over the encounter duration [t1, t2] as</p>
+<p><span id="eq-cumulative-integral"><span class="math display">\[
+P_c = \int_{t_1}^{t_2} P_{c,i}(t) \, dt
+\tag{3}\]</span></span></p>
+<p>where <span class="math inline">\(P_{c,i}(t)\)</span> is the instantaneous collision probability at time <span class="math inline">\(t\)</span> (<a href="#eq-instantaneous-integral" class="quarto-xref">Equation&nbsp;1</a>).</p>
+<p>Two regimes emerge from the encounter duration and the relative motion:</p>
 <ul>
 <li><p><strong>Short-term encounters</strong>: the pass is brief and fast, the relative trajectory is nearly linear with constant velocity, and the covariance is effectively frozen at TCA. Under these assumptions the 3D time-integral collapses to a 2D area integral over the encounter plane.</p></li>
 <li><p><strong>Long-term encounters</strong>: nonlinear orbital motion, time-dependent covariance growth, or multiple possible collision entries invalidate the frozen-covariance approximation; the full time-history must be propagated and integrated.</p></li>
@@ -642,7 +652,7 @@ P_c=P(\mathcal E)
 <h1 data-number="3"><span class="header-section-number">3</span> Instantaneous collision probability computation methods</h1>
 <section id="classification-of-instantaneous-methods" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="classification-of-instantaneous-methods"><span class="header-section-number">3.1</span> Classification of instantaneous methods</h2>
-<p>Because <a href="#eq-instantaneous-integral" class="quarto-xref">Equation&nbsp;1</a> is a 3D Gaussian-integral over a sphere, direct evaluation is nontrivial. A wide range of methods have been proposed. We categorize them as follows <span class="citation" data-cites="li2022review"><a href="#ref-li2022review" role="doc-biblioref">[1]</a></span>:</p>
+<p>Because <a href="#eq-instantaneous-integral-Gaussian" class="quarto-xref">Equation&nbsp;2</a> is a 3D Gaussian-integral over a sphere, direct evaluation is nontrivial. A wide range of methods have been proposed. We categorize them as follows <span class="citation" data-cites="li2022review"><a href="#ref-li2022review" role="doc-biblioref">[1]</a></span>:</p>
 <ul>
 <li><strong>Analytical methods (closed-form or series)</strong> – derive exact or approximate formulas for the integral.<br>
 </li>
@@ -954,12 +964,12 @@ P_{c,i}\approx\sum_{k=1}^{K}w_kP_k.
 <ol type="1">
 <li><strong>Rectilinear (Straight-Line) Relative Motion:</strong> Because the objects pass each other at high speed over a brief window, the relative trajectory is assumed to be linear with constant relative velocity <span class="math inline">\(\vec{v}_0\)</span>. Under this linear motion assumption, a sphere of radius <span class="math inline">\(R\)</span> (representing the combined hardbody radii of both objects) swept along the relative path traces out a straight, infinite cylinder known as the <strong>collision tube</strong>. Only trajectories originating inside this tube can lead to a collision.</li>
 <li><strong>Zero / Negligible Velocity Uncertainty:</strong> The uncertainty in relative position is assumed to dwarf any initial uncertainty in relative velocity (<span class="math inline">\(v_{\text{err}} \approx 0\)</span>) over the short encounter duration. As a result, all perturbed relative trajectories are treated as perfectly parallel, maintaining identical, constant relative speeds.</li>
-<li><strong>Stationary Positional Covariance:</strong> Because the encounter takes place in a fraction of a second, the positional uncertainty distributions of both objects do not have time to grow, deform, or follow non-linear orbital dynamics. The combined 3D position covariance matrix <span class="math inline">\(\mathbf{A}_0\)</span> is assumed to remain <strong>constant in time</strong> and is evaluated strictly at the Time of Closest Approach (TCA).</li>
+<li><strong>Gaussian Positional Uncertainty:</strong> The positional uncertainty of each object is assumed to be Gaussian. The relative position is therefore modeled as a multivariate normal distribution in three dimensions (See <a href="#sec-relative-position-uncertainty" class="quarto-xref">Section&nbsp;1.4</a>). Because the encounter takes place in a fraction of a second, the positional uncertainty distributions of both objects do not have time to grow, deform, or follow non-linear orbital dynamics. The combined 3D position covariance matrix <span class="math inline">\(\mathbf{A}_0\)</span> is assumed to remain <strong>constant in time</strong> and is evaluated strictly at the Time of Closest Approach (TCA).</li>
 </ol>
 </section>
 <section id="the-mathematical-reduction-from-3d-time-integral-to-2d-area-integral" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="the-mathematical-reduction-from-3d-time-integral-to-2d-area-integral"><span class="header-section-number">4.2</span> The Mathematical Reduction: From 3D Time Integral to 2D Area Integral</h2>
-<p>The primary mathematical benefit of the short encounter assumption is that it <strong>completely decouples the time component from the spatial probability distribution</strong>.</p>
+<p>From the perspective of collision probability computation, the short encounter model allows the three-dimensional time integral of <a href="#eq-cumulative-integral" class="quarto-xref">Equation&nbsp;3</a> to be reduced to a two-dimensional area integral over the encounter plane, because the short-term encounter assumption allows us to <strong>decouple the time component from the spatial component of the relative position distribution</strong>.</p>
 <section id="step-1-aligning-the-coordinate-frame-and-creating-the-encounter-plane" class="level3">
 <h3 class="anchored" data-anchor-id="step-1-aligning-the-coordinate-frame-and-creating-the-encounter-plane">Step 1: Aligning the Coordinate Frame and creating the encounter plane</h3>
 <p>To exploit the rectilinear geometry, an orthonormal coordinate frame <span class="math inline">\((\hat{i}, \hat{j}, \hat{k})\)</span> centered on the primary object is defined at TCA (<span class="math inline">\(t=0\)</span>):</p>
@@ -979,9 +989,14 @@ P_{c,i}\approx\sum_{k=1}^{K}w_kP_k.
 \boldsymbol{\mu}_{r0} = \begin{bmatrix} \mu_{x0} \\ \mu_{y0} \\ 0 \end{bmatrix} = \begin{bmatrix} \boldsymbol{\mu}_{\zeta 0} \\ 0 \end{bmatrix}, \quad \text{where } \boldsymbol{\zeta} = \begin{bmatrix} x \\ y \end{bmatrix}
 \]</span></p>
 <p>Under the short-term encounter model, the combined 3D position uncertainty covariance matrix <span class="math inline">\(\mathbf{A}_0\)</span> at TCA (formed by adding the primary and secondary position covariance matrices) is rotated into this frame. The matrix <span class="math inline">\(\mathbf{A}_0\)</span> is partitioned into block form to isolate the <span class="math inline">\(z\)</span>-axis relative velocity component from the <span class="math inline">\(2 \times 2\)</span> encounter plane submatrix: <span class="math display">\[
-\mathbf{A}_0 = \begin{bmatrix} \mathbf{P}_c &amp; \mathbf{w} \\ \mathbf{w}^T &amp; \eta^2 \end{bmatrix}
+\mathbf{A}_0 = \begin{bmatrix} \mathbf{A}_{\text{plane}} &amp; \mathbf{w} \\ \mathbf{w}^T &amp; \eta^2 \end{bmatrix}
 \]</span></p>
-<p>Where: * <span class="math inline">\(\eta^2\)</span> is the scalar position variance along the relative velocity axis (<span class="math inline">\(z\)</span>-axis). * <span class="math inline">\(\mathbf{w}\)</span> is a <span class="math inline">\(2 \times 1\)</span> cross-covariance vector containing the correlations between the <span class="math inline">\((x, y)\)</span> encounter plane and the <span class="math inline">\(z\)</span>-axis. * <span class="math inline">\(\mathbf{P}_c\)</span> is the <span class="math inline">\(2 \times 2\)</span> projected position covariance matrix in the encounter plane.</p>
+<p>Where:</p>
+<ul>
+<li><span class="math inline">\(\eta^2\)</span> is the scalar position variance along the relative velocity axis (<span class="math inline">\(z\)</span>-axis).</li>
+<li><span class="math inline">\(\mathbf{w}\)</span> is a <span class="math inline">\(2 \times 1\)</span> cross-covariance vector containing the correlations between the <span class="math inline">\((x, y)\)</span> encounter plane and the <span class="math inline">\(z\)</span>-axis.</li>
+<li><span class="math inline">\(\mathbf{A}_{\text{plane}}\)</span> is the <span class="math inline">\(2 \times 2\)</span> projected position covariance matrix in the encounter plane.</li>
+</ul>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1001,21 +1016,21 @@ Important
 <h3 class="anchored" data-anchor-id="step-2-factorizing-the-3d-probability-density-function">Step 2: Factorizing the 3D Probability Density Function</h3>
 <p>The 3D normal spatial probability density function (PDF) <span class="math inline">\(N_3(\mathbf{r}, \boldsymbol{\mu}_r, \mathbf{A}_0)\)</span> represents the relative position error distribution centered at the mean relative position <span class="math inline">\(\boldsymbol{\mu}_r = (\boldsymbol{\mu}_{\zeta 0}, \mu_z)^T\)</span>.</p>
 <p>As derived by Akella and Alfriend, as well as Coppola, <span class="math inline">\(N_3\)</span> can be factorized without loss of precision into the product of a 1D conditional Gaussian distribution along the velocity axis and a 2D marginal Gaussian distribution in the encounter plane: <span class="math display">\[
-N_3(\mathbf{r}, \boldsymbol{\mu}_r, \mathbf{A}_0) = N_1\left(z - \mathbf{b}^T \boldsymbol{\zeta}, \, \mu_z - \mathbf{b}^T \boldsymbol{\mu}_{\zeta 0}, \, \sigma_\nu^2\right) \cdot N_2\left(\boldsymbol{\zeta}, \, \boldsymbol{\mu}_{\zeta 0}, \, \mathbf{P}_c\right)
+N_3(\mathbf{r}, \boldsymbol{\mu}_r, \mathbf{A}_0) = N_1\left(z - \mathbf{b}^T \boldsymbol{\zeta}, \, \mu_z - \mathbf{b}^T \boldsymbol{\mu}_{\zeta 0}, \, \sigma_\nu^2\right) \cdot N_2\left(\boldsymbol{\zeta}, \, \boldsymbol{\mu}_{\zeta 0}, \, \mathbf{A}_{\text{plane}}\right)
 \]</span></p>
-<p>Where: * <strong>The 2D Marginal PDF (<span class="math inline">\(N_2\)</span>):</strong> Represents the probability density projected into the encounter plane. It depends exclusively on the <span class="math inline">\(2 \times 2\)</span> projected covariance matrix <span class="math inline">\(\mathbf{P}_c\)</span> and the projected miss-distance vector <span class="math inline">\(\boldsymbol{\mu}_{\zeta 0}\)</span> at TCA: <span class="math display">\[
-  N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{P}_c) = \frac{1}{2\pi \sqrt{\det \mathbf{P}_c}} \exp\left[ -\frac{1}{2} (\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0})^T \mathbf{P}_c^{-1} (\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0}) \right]
+<p>Where: * <strong>The 2D Marginal PDF (<span class="math inline">\(N_2\)</span>):</strong> Represents the probability density projected into the encounter plane. It depends exclusively on the <span class="math inline">\(2 \times 2\)</span> projected covariance matrix <span class="math inline">\(\mathbf{A}_{\text{plane}}\)</span> and the projected miss-distance vector <span class="math inline">\(\boldsymbol{\mu}_{\zeta 0}\)</span> at TCA: <span class="math display">\[
+  N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{A}_{\text{plane}}) = \frac{1}{2\pi \sqrt{\det \mathbf{A}_{\text{plane}}}} \exp\left[ -\frac{1}{2} (\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0})^T \mathbf{A}_{\text{plane}}^{-1} (\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0}) \right]
   \]</span></p>
 <ul>
-<li><p><strong>The Projection Regression Vector (<span class="math inline">\(\mathbf{b}^T\)</span>):</strong> Defined as <span class="math inline">\(\mathbf{b}^T = \mathbf{w}^T \mathbf{P}_c^{-1}\)</span>, which accounts for the linear regression shift of the <span class="math inline">\(z\)</span>-coordinate given an encounter plane position <span class="math inline">\(\boldsymbol{\zeta}\)</span>.</p></li>
+<li><p><strong>The Projection Regression Vector (<span class="math inline">\(\mathbf{b}^T\)</span>):</strong> Defined as <span class="math inline">\(\mathbf{b}^T = \mathbf{w}^T \mathbf{A}_{\text{plane}}^{-1}\)</span>, which accounts for the linear regression shift of the <span class="math inline">\(z\)</span>-coordinate given an encounter plane position <span class="math inline">\(\boldsymbol{\zeta}\)</span>.</p></li>
 <li><p><strong>The Conditional Variance (<span class="math inline">\(\sigma_\nu^2\)</span>):</strong> Defined as <span class="math inline">\(\sigma_\nu^2 = \eta^2 - \mathbf{b}^T \mathbf{w}\)</span>, which represents the residual variance perpendicular to the encounter plane after accounting for cross-correlations.</p></li>
 </ul>
-<p>Crucially, the 2D marginal distribution <span class="math inline">\(N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{P}_c)\)</span> contains <strong>no time dependence</strong>—it is a static distribution dictated by the spatial geometry at TCA.</p>
+<p>Crucially, the 2D marginal distribution <span class="math inline">\(N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{A}_{\text{plane}})\)</span> contains <strong>no time dependence</strong>—it is a static distribution dictated by the spatial geometry at TCA.</p>
 </section>
 <section id="step-3-integrating-out-time" class="level3">
 <h3 class="anchored" data-anchor-id="step-3-integrating-out-time">Step 3: Integrating Out Time</h3>
 <p>The cumulative collision probability <span class="math inline">\(P_I\)</span> over an encounter window <span class="math inline">\([t_0, t_0 + T]\)</span> represents the integral of the probability flux passing through the combined hardbody sphere of radius <span class="math inline">\(R = r_1 + r_2\)</span>.</p>
-<p>Under rectilinear relative motion (<span class="math inline">\(\mu_z(t) = v_0 t\)</span>, with <span class="math inline">\(\mu_{z0} = 0\)</span> at TCA) and constant covariance over the encounter, the 3D dynamic probability flux integral is written as: <span class="math display">\[P_I = \iint_{|\boldsymbol{\zeta}| \le R} N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{P}_c) \left[ \int_{t_0}^{t_0+T} N_1\left(z - \mathbf{b}^T \boldsymbol{\zeta}, \, v_0 t - \mathbf{b}^T \boldsymbol{\mu}_{\zeta 0}, \, \sigma_\nu^2\right) v_0 \, dt \right] dx \, dy\]</span></p>
+<p>Under rectilinear relative motion (<span class="math inline">\(\mu_z(t) = v_0 t\)</span>, with <span class="math inline">\(\mu_{z0} = 0\)</span> at TCA) and constant covariance over the encounter, the 3D dynamic probability flux integral is written as: <span class="math display">\[P_I = \iint_{|\boldsymbol{\zeta}| \le R} N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{A}_{\text{plane}}) \left[ \int_{t_0}^{t_0+T} N_1\left(z - \mathbf{b}^T \boldsymbol{\zeta}, \, v_0 t - \mathbf{b}^T \boldsymbol{\mu}_{\zeta 0}, \, \sigma_\nu^2\right) v_0 \, dt \right] dx \, dy\]</span></p>
 <p>Evaluating the inner time integral <span class="math inline">\(P_\nu(\boldsymbol{\zeta}) = \int_{t_0}^{t_0+T} N_1 v_0 \, dt\)</span>: 1. Applying the change of variable <span class="math inline">\(\chi(t) = v_0 t + \mathbf{b}^T(\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0}) + \sqrt{R^2 - \boldsymbol{\zeta} \cdot \boldsymbol{\zeta}}\)</span>, we obtain <span class="math inline">\(d\chi = v_0 \, dt\)</span>. 2. Because relative velocity <span class="math inline">\(v_0\)</span> is high and the passage occurs quickly, the limits of integration over time can be extended from <span class="math inline">\(t_0 \to -\infty\)</span> to <span class="math inline">\(t_0 + T \to +\infty\)</span> without introducing measurable error. 3. The inner time integral reduces to the definite integral of a normalized 1D Gaussian distribution over its entire domain: <span class="math display">\[
    P_\nu(\boldsymbol{\zeta}) = \int_{-\infty}^{+\infty} N_1(\chi, 0, \sigma_\nu^2) \, d\chi = 1
    \]</span></p>
@@ -1024,10 +1039,10 @@ N_3(\mathbf{r}, \boldsymbol{\mu}_r, \mathbf{A}_0) = N_1\left(z - \mathbf{b}^T \b
 <h3 class="anchored" data-anchor-id="step-4-the-2d-encounter-plane-formula">Step 4: The 2D Encounter Plane Formula</h3>
 <p>With the time integral evaluating to 1, the 3D volumetric integral simplifies directly to a static <strong>2D double integral over a circular disk of combined hardbody radius <span class="math inline">\(R\)</span></strong> in the encounter plane:</p>
 <p><span class="math display">\[
-P_c = \iint_{x^2 + y^2 \le R^2} N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{P}_c) \, dx \, dy
+P_c = \iint_{x^2 + y^2 \le R^2} N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{A}_{\text{plane}}) \, dx \, dy
 \]</span></p>
 <p><span class="math display">\[
-P_c = \frac{1}{2\pi \sqrt{\det \mathbf{P}_c}} \iint_{x^2 + y^2 \le R^2} \exp\left[ -\frac{1}{2} \begin{bmatrix} x - \mu_{x0} \\ y - \mu_{y0} \end{bmatrix}^T \mathbf{P}_c^{-1} \begin{bmatrix} x - \mu_{x0} \\ y - \mu_{y0} \end{bmatrix} \right] dx \, dy
+P_c = \frac{1}{2\pi \sqrt{\det \mathbf{A}_{\text{plane}}}} \iint_{x^2 + y^2 \le R^2} \exp\left[ -\frac{1}{2} \begin{bmatrix} x - \mu_{x0} \\ y - \mu_{y0} \end{bmatrix}^T \mathbf{A}_{\text{plane}}^{-1} \begin{bmatrix} x - \mu_{x0} \\ y - \mu_{y0} \end{bmatrix} \right] dx \, dy
 \]</span></p>
 <p>This mathematical reduction converts a 3D time-dependent orbital flux integration into a 2D surface integration over the projected covariance ellipse, enabling microsecond numerical solutions via algorithms such as Alfano’s modified Simpson’s rule or Patera’s line contour method.</p>
 <hr>
