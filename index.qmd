@@ -211,7 +211,7 @@ In the general case,
 
 $$
 \boxed{
-\mathbf C_c=
+\mathbf A_0=
 \mathbf C_s+\mathbf C_p
 -\mathbf C_{sp}-\mathbf C_{ps}
 }
@@ -234,7 +234,7 @@ If the position errors are statistically independent,
 
 $$
 \boxed{
-\mathbf C_c=\mathbf C_p+\mathbf C_s
+\mathbf A_0=\mathbf C_p+\mathbf C_s
 }
 $$
 
@@ -284,7 +284,7 @@ Let the relative position be Gaussian:
 
 $$
 \mathbf r(t)\sim
-\mathcal N(\boldsymbol\mu_r(t),\mathbf C_c(t))
+\mathcal N(\boldsymbol\mu_r(t),\mathbf A_0(t))
 $$
 
 The instantaneous collision probability is obtained by integrating the relative-position PDF over the combined hard-body sphere:
@@ -305,11 +305,11 @@ P_{c,i}(t)=
 \frac{
 \exp\left[
 -\frac12(\mathbf r-\boldsymbol\mu_r)^T
-\mathbf C_c^{-1}
+\mathbf A_0^{-1}
 (\mathbf r-\boldsymbol\mu_r)
 \right]
 }{
-(2\pi)^{3/2}\sqrt{|\mathbf C_c|}
+(2\pi)^{3/2}\sqrt{|\mathbf A_0|}
 }
 \,dV
 $${#eq-instantaneous-integral-Gaussian}
@@ -737,9 +737,7 @@ $$
 P_c = \frac{1}{2\pi \sqrt{\det \mathbf{A}_{\text{plane}}}} \iint_{x^2 + y^2 \le R^2} \exp\left[ -\frac{1}{2} \begin{bmatrix} x - \mu_{x0} \\ y - \mu_{y0} \end{bmatrix}^T \mathbf{A}_{\text{plane}}^{-1} \begin{bmatrix} x - \mu_{x0} \\ y - \mu_{y0} \end{bmatrix} \right] dx \, dy
 $$
 
-This mathematical reduction converts a 3D time-dependent orbital flux integration into a 2D surface integration over the projected covariance ellipse, enabling microsecond numerical solutions via algorithms such as Alfano's modified Simpson's rule or Patera's line contour method.
-
-
+This mathematical reduction converts a 3D time-dependent orbital flux integration into a 2D surface integration over the projected covariance ellipse, enabling microsecond numerical solutions via algorithms such as Alfano's modified Simpson's rule or Patera's line contour method, which are discussed in the following section.
 ---
 
 # Short-Term Collision Probability Computation Methods {#sec-short-term-methods}
