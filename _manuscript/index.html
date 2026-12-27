@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-12-26">
+<meta name="dcterms.date" content="2026-12-27">
 
 <title>Collision Probability Computation Methods for Space-Object Conjunction Assessment</title>
 <style>
@@ -100,10 +100,10 @@ window.Quarto = {
 
 <meta name="citation_title" content="Collision Probability Computation Methods for Space-Object Conjunction Assessment">
 <meta name="citation_author" content="Srihari S">
-<meta name="citation_publication_date" content="2026-12-26">
-<meta name="citation_cover_date" content="2026-12-26">
+<meta name="citation_publication_date" content="2026-12-27">
+<meta name="citation_cover_date" content="2026-12-27">
 <meta name="citation_year" content="2026">
-<meta name="citation_online_date" content="2026-12-26">
+<meta name="citation_online_date" content="2026-12-27">
 <meta name="citation_language" content="en">
 <meta name="citation_reference" content="citation_title=A review of space-object collision probability computation methods;,citation_author=Jia-Sheng Li;,citation_author=Zhen Yang;,citation_author=Ya-Zhong Luo;,citation_publication_date=2022;,citation_cover_date=2022;,citation_year=2022;,citation_issue=2;,citation_volume=6;,citation_journal_title=Astrodynamics;,citation_publisher=Springer;">
 <meta name="citation_reference" content="citation_title=Satellite collision probability estimation using polynomial chaos expansions;,citation_author=Brandon A. Jones;,citation_author=Alireza Doostan;,citation_publication_date=2013;,citation_cover_date=2013;,citation_year=2013;,citation_issue=11;,citation_doi=10.1016/j.asr.2013.08.027;,citation_volume=52;,citation_journal_title=Advances in Space Research;">
@@ -179,7 +179,7 @@ window.Quarto = {
                 <div>
             <div class="quarto-title-meta-heading">Published</div>
             <div class="quarto-title-meta-contents">
-              <p class="date">December 26, 2026</p>
+              <p class="date">December 27, 2026</p>
             </div>
           </div>
           
@@ -241,6 +241,7 @@ window.Quarto = {
   <li><a href="#step-3-integrating-out-time" id="toc-step-3-integrating-out-time" class="nav-link" data-scroll-target="#step-3-integrating-out-time">Step 3: Integrating Out Time</a></li>
   <li><a href="#step-4-the-2d-encounter-plane-formula" id="toc-step-4-the-2d-encounter-plane-formula" class="nav-link" data-scroll-target="#step-4-the-2d-encounter-plane-formula">Step 4: The 2D Encounter Plane Formula</a></li>
   </ul></li>
+  <li><a href="#this-mathematical-reduction-converts-a-3d-time-dependent-orbital-flux-integration-into-a-2d-surface-integration-over-the-projected-covariance-ellipse-enabling-microsecond-numerical-solutions-via-algorithms-such-as-alfanos-modified-simpsons-rule-or-pateras-line-contour-method-which-are-discussed-in-the-following-section." id="toc-this-mathematical-reduction-converts-a-3d-time-dependent-orbital-flux-integration-into-a-2d-surface-integration-over-the-projected-covariance-ellipse-enabling-microsecond-numerical-solutions-via-algorithms-such-as-alfanos-modified-simpsons-rule-or-pateras-line-contour-method-which-are-discussed-in-the-following-section." class="nav-link" data-scroll-target="#this-mathematical-reduction-converts-a-3d-time-dependent-orbital-flux-integration-into-a-2d-surface-integration-over-the-projected-covariance-ellipse-enabling-microsecond-numerical-solutions-via-algorithms-such-as-alfanos-modified-simpsons-rule-or-pateras-line-contour-method-which-are-discussed-in-the-following-section."><span class="header-section-number">4.3</span> This mathematical reduction converts a 3D time-dependent orbital flux integration into a 2D surface integration over the projected covariance ellipse, enabling microsecond numerical solutions via algorithms such as Alfano’s modified Simpson’s rule or Patera’s line contour method, which are discussed in the following section.</a></li>
   </ul></li>
   <li><a href="#sec-short-term-methods" id="toc-sec-short-term-methods" class="nav-link" data-scroll-target="#sec-short-term-methods"><span class="header-section-number">5</span> Short-Term Collision Probability Computation Methods</a>
   <ul class="collapse">
@@ -530,7 +531,7 @@ p(\mathbf r)=
 <p>In the general case,</p>
 <p><span class="math display">\[
 \boxed{
-\mathbf C_c=
+\mathbf A_0=
 \mathbf C_s+\mathbf C_p
 -\mathbf C_{sp}-\mathbf C_{ps}
 }
@@ -547,7 +548,7 @@ p(\mathbf r)=
 <p>If the position errors are statistically independent,</p>
 <p><span class="math display">\[
 \boxed{
-\mathbf C_c=\mathbf C_p+\mathbf C_s
+\mathbf A_0=\mathbf C_p+\mathbf C_s
 }
 \]</span></p>
 <p>This is the conventional combined covariance used in many conjunction probability formulations.</p>
@@ -586,7 +587,7 @@ P(\chi_3^2\leq n^2)
 <p>Let the relative position be Gaussian:</p>
 <p><span class="math display">\[
 \mathbf r(t)\sim
-\mathcal N(\boldsymbol\mu_r(t),\mathbf C_c(t))
+\mathcal N(\boldsymbol\mu_r(t),\mathbf A_0(t))
 \]</span></p>
 <p>The instantaneous collision probability is obtained by integrating the relative-position PDF over the combined hard-body sphere:</p>
 <p><span id="eq-instantaneous-integral"><span class="math display">\[
@@ -603,11 +604,11 @@ P_{c,i}(t)=
 \frac{
 \exp\left[
 -\frac12(\mathbf r-\boldsymbol\mu_r)^T
-\mathbf C_c^{-1}
+\mathbf A_0^{-1}
 (\mathbf r-\boldsymbol\mu_r)
 \right]
 }{
-(2\pi)^{3/2}\sqrt{|\mathbf C_c|}
+(2\pi)^{3/2}\sqrt{|\mathbf A_0|}
 }
 \,dV
 \tag{2}\]</span></span></p>
@@ -1044,9 +1045,10 @@ P_c = \iint_{x^2 + y^2 \le R^2} N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 
 <p><span class="math display">\[
 P_c = \frac{1}{2\pi \sqrt{\det \mathbf{A}_{\text{plane}}}} \iint_{x^2 + y^2 \le R^2} \exp\left[ -\frac{1}{2} \begin{bmatrix} x - \mu_{x0} \\ y - \mu_{y0} \end{bmatrix}^T \mathbf{A}_{\text{plane}}^{-1} \begin{bmatrix} x - \mu_{x0} \\ y - \mu_{y0} \end{bmatrix} \right] dx \, dy
 \]</span></p>
-<p>This mathematical reduction converts a 3D time-dependent orbital flux integration into a 2D surface integration over the projected covariance ellipse, enabling microsecond numerical solutions via algorithms such as Alfano’s modified Simpson’s rule or Patera’s line contour method.</p>
-<hr>
 </section>
+</section>
+<section id="this-mathematical-reduction-converts-a-3d-time-dependent-orbital-flux-integration-into-a-2d-surface-integration-over-the-projected-covariance-ellipse-enabling-microsecond-numerical-solutions-via-algorithms-such-as-alfanos-modified-simpsons-rule-or-pateras-line-contour-method-which-are-discussed-in-the-following-section." class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="this-mathematical-reduction-converts-a-3d-time-dependent-orbital-flux-integration-into-a-2d-surface-integration-over-the-projected-covariance-ellipse-enabling-microsecond-numerical-solutions-via-algorithms-such-as-alfanos-modified-simpsons-rule-or-pateras-line-contour-method-which-are-discussed-in-the-following-section."><span class="header-section-number">4.3</span> This mathematical reduction converts a 3D time-dependent orbital flux integration into a 2D surface integration over the projected covariance ellipse, enabling microsecond numerical solutions via algorithms such as Alfano’s modified Simpson’s rule or Patera’s line contour method, which are discussed in the following section.</h2>
 </section>
 </section>
 <section id="sec-short-term-methods" class="level1 page-columns page-full" data-number="5">
@@ -1286,23 +1288,12 @@ P_c = 1 - \frac{1}{2\pi} \oint_{\text{ellipse}} \exp(-\alpha r^2) \, d\theta
 <section id="step-by-step-numerical-implementation-algorithm" class="level3">
 <h3 class="anchored" data-anchor-id="step-by-step-numerical-implementation-algorithm">Step-by-Step Numerical Implementation Algorithm</h3>
 <p>To compute the contour integral efficiently on a computer, Patera developed an algorithm based on vector rotations around a unit circle:</p>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">flowchart TD
+<pre class="{mermaid}"><code>flowchart TD
     A["Unit Circle Vector X = (1, 0)"] --&gt; B["Infinitesimal Rotation Matrix R"]
     B --&gt; C["Scale Matrix M (Circular -&gt; Ellipse)"]
     C --&gt; D["Add Relative Miss Vector q_rs -&gt; Vector X_e"]
     D --&gt; E["Compute Angular Step dθ &amp; Midpoint Exponent"]
-    E --&gt; F["Accumulate Sum around Contour &amp; Apply 1/2π"]
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
+    E --&gt; F["Accumulate Sum around Contour &amp; Apply 1/2π"]</code></pre>
 <ol type="1">
 <li><p><strong>Parametrization via Unit Vector:</strong> Define a starting point vector <span class="math inline">\(\mathbf{X} = (1, 0)^T\)</span> on a unit circle.</p></li>
 <li><p><strong>Angular Rotation Step:</strong> Generate a neighboring point <span class="math inline">\(\mathbf{X}'\)</span> using an infinitesimal 2D rotation matrix <span class="math inline">\(R\)</span> with step angle <span class="math inline">\(\epsilon\)</span>: <span class="math display">\[
