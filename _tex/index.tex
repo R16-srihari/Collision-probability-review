@@ -67,46 +67,6 @@
 \fi
 \makeatother
 
-\usepackage{color}
-\usepackage{fancyvrb}
-\newcommand{\VerbBar}{|}
-\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
-\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
-% Add ',fontsize=\small' for more characters per line
-\usepackage{framed}
-\definecolor{shadecolor}{RGB}{241,243,245}
-\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
-\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
-\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
-\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
-\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
-\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
-\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
-\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
-\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
-\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
-\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
 
 \usepackage{longtable,booktabs,array}
 \newcounter{none} % for unnumbered tables
@@ -262,7 +222,7 @@
 \title{Collision Probability Computation Methods for Space-Object
 Conjunction Assessment}
 \author{Srihari S}
-\date{2026-12-27}
+\date{2026-12-28}
 \begin{document}
 \maketitle
 
@@ -1371,15 +1331,17 @@ marginal Gaussian distribution in the encounter plane: \[
 N_3(\mathbf{r}, \boldsymbol{\mu}_r, \mathbf{A}_0) = N_1\left(z - \mathbf{b}^T \boldsymbol{\zeta}, \, \mu_z - \mathbf{b}^T \boldsymbol{\mu}_{\zeta 0}, \, \sigma_\nu^2\right) \cdot N_2\left(\boldsymbol{\zeta}, \, \boldsymbol{\mu}_{\zeta 0}, \, \mathbf{A}_{\text{plane}}\right)
 \]
 
-Where: * \textbf{The 2D Marginal PDF (\(N_2\)):} Represents the
-probability density projected into the encounter plane. It depends
-exclusively on the \(2 \times 2\) projected covariance matrix
-\(\mathbf{A}_{\text{plane}}\) and the projected miss-distance vector
-\(\boldsymbol{\mu}_{\zeta 0}\) at TCA: \[
-  N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{A}_{\text{plane}}) = \frac{1}{2\pi \sqrt{\det \mathbf{A}_{\text{plane}}}} \exp\left[ -\frac{1}{2} (\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0})^T \mathbf{A}_{\text{plane}}^{-1} (\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0}) \right]
-  \]
+Where:
 
 \begin{itemize}
+\item
+  \textbf{The 2D Marginal PDF (\(N_2\)):} Represents the probability
+  density projected into the encounter plane. It depends exclusively on
+  the \(2 \times 2\) projected covariance matrix
+  \(\mathbf{A}_{\text{plane}}\) and the projected miss-distance vector
+  \(\boldsymbol{\mu}_{\zeta 0}\) at TCA: \[
+  N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{A}_{\text{plane}}) = \frac{1}{2\pi \sqrt{\det \mathbf{A}_{\text{plane}}}} \exp\left[ -\frac{1}{2} (\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0})^T \mathbf{A}_{\text{plane}}^{-1} (\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0}) \right]
+  \]
 \item
   \textbf{The Projection Regression Vector (\(\mathbf{b}^T\)):} Defined
   as \(\mathbf{b}^T = \mathbf{w}^T \mathbf{A}_{\text{plane}}^{-1}\),
@@ -1411,17 +1373,26 @@ Under rectilinear relative motion (\(\mu_z(t) = v_0 t\), with
 \[P_I = \iint_{|\boldsymbol{\zeta}| \le R} N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{A}_{\text{plane}}) \left[ \int_{t_0}^{t_0+T} N_1\left(z - \mathbf{b}^T \boldsymbol{\zeta}, \, v_0 t - \mathbf{b}^T \boldsymbol{\mu}_{\zeta 0}, \, \sigma_\nu^2\right) v_0 \, dt \right] dx \, dy\]
 
 Evaluating the inner time integral
-\(P_\nu(\boldsymbol{\zeta}) = \int_{t_0}^{t_0+T} N_1 v_0 \, dt\): 1.
-Applying the change of variable
-\(\chi(t) = v_0 t + \mathbf{b}^T(\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0}) + \sqrt{R^2 - \boldsymbol{\zeta} \cdot \boldsymbol{\zeta}}\),
-we obtain \(d\chi = v_0 \, dt\). 2. Because relative velocity \(v_0\) is
-high and the passage occurs quickly, the limits of integration over time
-can be extended from \(t_0 \to -\infty\) to \(t_0 + T \to +\infty\)
-without introducing measurable error. 3. The inner time integral reduces
-to the definite integral of a normalized 1D Gaussian distribution over
-its entire domain: \[
-   P_\nu(\boldsymbol{\zeta}) = \int_{-\infty}^{+\infty} N_1(\chi, 0, \sigma_\nu^2) \, d\chi = 1
-   \]
+\(P_\nu(\boldsymbol{\zeta}) = \int_{t_0}^{t_0+T} N_1 v_0 \, dt\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Applying the change of variable
+  \(\chi(t) = v_0 t + \mathbf{b}^T(\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0}) + \sqrt{R^2 - \boldsymbol{\zeta} \cdot \boldsymbol{\zeta}}\),
+  we obtain \(d\chi = v_0 \, dt\).
+\item
+  Because relative velocity \(v_0\) is high and the passage occurs
+  quickly, the limits of integration over time can be extended from
+  \(t_0 \to -\infty\) to \(t_0 + T \to +\infty\) without introducing
+  measurable error.
+\item
+  The inner time integral reduces to the definite integral of a
+  normalized 1D Gaussian distribution over its entire domain: \[
+  P_\nu(\boldsymbol{\zeta}) = \int_{-\infty}^{+\infty} N_1(\chi, 0, \sigma_\nu^2) \, d\chi = 1
+  \]
+\end{enumerate}
 
 \subsubsection{Step 4: The 2D Encounter Plane
 Formula}\label{step-4-the-2d-encounter-plane-formula}
@@ -1438,12 +1409,11 @@ P_c = \iint_{x^2 + y^2 \le R^2} N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 
 P_c = \frac{1}{2\pi \sqrt{\det \mathbf{A}_{\text{plane}}}} \iint_{x^2 + y^2 \le R^2} \exp\left[ -\frac{1}{2} \begin{bmatrix} x - \mu_{x0} \\ y - \mu_{y0} \end{bmatrix}^T \mathbf{A}_{\text{plane}}^{-1} \begin{bmatrix} x - \mu_{x0} \\ y - \mu_{y0} \end{bmatrix} \right] dx \, dy
 \]
 
-\subsection{This mathematical reduction converts a 3D time-dependent
-orbital flux integration into a 2D surface integration over the
-projected covariance ellipse, enabling microsecond numerical solutions
-via algorithms such as Alfano's modified Simpson's rule or Patera's line
-contour method, which are discussed in the following
-section.}\label{this-mathematical-reduction-converts-a-3d-time-dependent-orbital-flux-integration-into-a-2d-surface-integration-over-the-projected-covariance-ellipse-enabling-microsecond-numerical-solutions-via-algorithms-such-as-alfanos-modified-simpsons-rule-or-pateras-line-contour-method-which-are-discussed-in-the-following-section.}
+This mathematical reduction converts a 3D time-dependent orbital flux
+integration into a 2D surface integration over the projected covariance
+ellipse, enabling microsecond numerical solutions via algorithms such as
+Alfano's modified Simpson's rule or Patera's line contour method, which
+are discussed in the following section.
 
 \section{Short-Term Collision Probability Computation
 Methods}\label{sec-short-term-methods}
@@ -1750,8 +1720,8 @@ perimeter of the shape.
 \subsubsection{Mathematical Derivation \&
 Transformations}\label{mathematical-derivation-transformations}
 
-\paragraph{Step A: Initial 2D Area Integral
-Formulation}\label{step-a-initial-2d-area-integral-formulation}
+\paragraph{\texorpdfstring{\textbf{Step A: Initial 2D Area Integral
+Formulation}}{Step A: Initial 2D Area Integral Formulation}}\label{step-a-initial-2d-area-integral-formulation}
 
 In the encounter plane \((x, y)\) perpendicular to the relative velocity
 vector, the combined position uncertainty is modeled by a 2D Gaussian
@@ -1766,8 +1736,8 @@ radius \(s = r_1 + r_2\) centered at the nominal miss vector
 P_c = \iint h(\mathbf{x}) u(\mathbf{x} - \mathbf{q}) \, dx \, dy
 \]
 
-\paragraph{Step B: Rotation to Eliminate
-Cross-Terms}\label{step-b-rotation-to-eliminate-cross-terms}
+\paragraph{\texorpdfstring{\textbf{Step B: Rotation to Eliminate
+Cross-Terms}}{Step B: Rotation to Eliminate Cross-Terms}}\label{step-b-rotation-to-eliminate-cross-terms}
 
 A coordinate rotation by an angle \(\phi\) is performed to eliminate the
 cross-term \(g x y\) in the PDF exponent. The rotation angle \(\phi\) is
@@ -1780,8 +1750,9 @@ axes of the covariance ellipse. The hard-body circle remains circular,
 but its center moves to a rotated displacement position
 \(\mathbf{q}_r\).
 
-\paragraph{Step C: Scaling Transformation to Achieve Radial
-Symmetry}\label{step-c-scaling-transformation-to-achieve-radial-symmetry}
+\paragraph{\texorpdfstring{\textbf{Step C: Scaling Transformation to
+Achieve Radial
+Symmetry}}{Step C: Scaling Transformation to Achieve Radial Symmetry}}\label{step-c-scaling-transformation-to-achieve-radial-symmetry}
 
 Next, a scaling transformation is applied to one of the coordinate axes
 (e.g., \(y' = y \cdot \sqrt{\alpha/\beta}\)). This scaling changes the
@@ -1815,18 +1786,18 @@ integrated analytically: \[
 This reduces the area integral over the hard-body ellipse to a
 closed-path line integral along its perimeter:
 
-\paragraph{Case 1: PDF Origin Lies OUTSIDE the Hard-Body Ellipse (DCA
-\textgreater{} Hard-Body
-Size)}\label{case-1-pdf-origin-lies-outside-the-hard-body-ellipse-dca-hard-body-size}
+\paragraph{\texorpdfstring{\textbf{Case 1: PDF Origin Lies OUTSIDE the
+Hard-Body Ellipse (DCA \textgreater{} Hard-Body
+Size)}}{Case 1: PDF Origin Lies OUTSIDE the Hard-Body Ellipse (DCA \textgreater{} Hard-Body Size)}}\label{case-1-pdf-origin-lies-outside-the-hard-body-ellipse-dca-hard-body-size}
 
 When the origin of the probability distribution lies outside the
 hard-body ellipse, the cumulative probability is given by: \[
 P_c = \frac{1}{2\pi} \oint_{\text{ellipse}} \exp(-\alpha r^2) \, d\theta
 \]
 
-\paragraph{\texorpdfstring{Case 2: PDF Origin Lies INSIDE the Hard-Body
-Ellipse (DCA \(\le\) Hard-Body
-Size)}{Case 2: PDF Origin Lies INSIDE the Hard-Body Ellipse (DCA \textbackslash le Hard-Body Size)}}\label{case-2-pdf-origin-lies-inside-the-hard-body-ellipse-dca-le-hard-body-size}
+\paragraph{\texorpdfstring{\textbf{Case 2: PDF Origin Lies INSIDE the
+Hard-Body Ellipse (DCA \(\le\) Hard-Body
+Size)}}{Case 2: PDF Origin Lies INSIDE the Hard-Body Ellipse (DCA \textbackslash le Hard-Body Size)}}\label{case-2-pdf-origin-lies-inside-the-hard-body-ellipse-dca-le-hard-body-size}
 
 If the nominal miss distance is small enough that the PDF origin falls
 within the hard-body perimeter, an infinitesimal loop around the origin
@@ -1843,16 +1814,11 @@ Algorithm}\label{step-by-step-numerical-implementation-algorithm}
 To compute the contour integral efficiently on a computer, Patera
 developed an algorithm based on vector rotations around a unit circle:
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\NormalTok{flowchart TD}
-\NormalTok{    A["Unit Circle Vector X = (1, 0)"] {-}{-}\textgreater{} B["Infinitesimal Rotation Matrix R"]}
-\NormalTok{    B {-}{-}\textgreater{} C["Scale Matrix M (Circular {-}\textgreater{} Ellipse)"]}
-\NormalTok{    C {-}{-}\textgreater{} D["Add Relative Miss Vector q\_rs {-}\textgreater{} Vector X\_e"]}
-\NormalTok{    D {-}{-}\textgreater{} E["Compute Angular Step dθ \& Midpoint Exponent"]}
-\NormalTok{    E {-}{-}\textgreater{} F["Accumulate Sum around Contour \& Apply 1/2π"]}
-\end{Highlighting}
-\end{Shaded}
+\includegraphics[width=2.88in,height=7.4in]{index_files/figure-latex/mermaid-figure-4.png}
+
+\textsubscript{Source:
+\href{https://R16-srihari.github.io/Collision-probability-review/index.qmd.html}{Article
+Notebook}}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}

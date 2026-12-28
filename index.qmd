@@ -701,6 +701,7 @@ N_3(\mathbf{r}, \boldsymbol{\mu}_r, \mathbf{A}_0) = N_1\left(z - \mathbf{b}^T \b
 $$
 
 Where:
+
 * **The 2D Marginal PDF ($N_2$):** Represents the probability density projected into the encounter plane. It depends exclusively on the $2 \times 2$ projected covariance matrix $\mathbf{A}_{\text{plane}}$ and the projected miss-distance vector $\boldsymbol{\mu}_{\zeta 0}$ at TCA:
   $$
   N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{A}_{\text{plane}}) = \frac{1}{2\pi \sqrt{\det \mathbf{A}_{\text{plane}}}} \exp\left[ -\frac{1}{2} (\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0})^T \mathbf{A}_{\text{plane}}^{-1} (\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0}) \right]
@@ -719,6 +720,7 @@ Under rectilinear relative motion ($\mu_z(t) = v_0 t$, with $\mu_{z0} = 0$ at TC
 $$P_I = \iint_{|\boldsymbol{\zeta}| \le R} N_2(\boldsymbol{\zeta}, \boldsymbol{\mu}_{\zeta 0}, \mathbf{A}_{\text{plane}}) \left[ \int_{t_0}^{t_0+T} N_1\left(z - \mathbf{b}^T \boldsymbol{\zeta}, \, v_0 t - \mathbf{b}^T \boldsymbol{\mu}_{\zeta 0}, \, \sigma_\nu^2\right) v_0 \, dt \right] dx \, dy$$
 
 Evaluating the inner time integral $P_\nu(\boldsymbol{\zeta}) = \int_{t_0}^{t_0+T} N_1 v_0 \, dt$:
+
 1. Applying the change of variable $\chi(t) = v_0 t + \mathbf{b}^T(\boldsymbol{\zeta} - \boldsymbol{\mu}_{\zeta 0}) + \sqrt{R^2 - \boldsymbol{\zeta} \cdot \boldsymbol{\zeta}}$, we obtain $d\chi = v_0 \, dt$.
 2. Because relative velocity $v_0$ is high and the passage occurs quickly, the limits of integration over time can be extended from $t_0 \to -\infty$ to $t_0 + T \to +\infty$ without introducing measurable error.
 3. The inner time integral reduces to the definite integral of a normalized 1D Gaussian distribution over its entire domain:
@@ -738,7 +740,7 @@ P_c = \frac{1}{2\pi \sqrt{\det \mathbf{A}_{\text{plane}}}} \iint_{x^2 + y^2 \le 
 $$
 
 This mathematical reduction converts a 3D time-dependent orbital flux integration into a 2D surface integration over the projected covariance ellipse, enabling microsecond numerical solutions via algorithms such as Alfano's modified Simpson's rule or Patera's line contour method, which are discussed in the following section.
----
+
 
 # Short-Term Collision Probability Computation Methods {#sec-short-term-methods}
 
@@ -958,7 +960,7 @@ Because the radial interior is integrated analytically, only the angular boundar
 
 ### Mathematical Derivation & Transformations
 
-#### Step A: Initial 2D Area Integral Formulation
+#### **Step A: Initial 2D Area Integral Formulation**
 In the encounter plane $(x, y)$ perpendicular to the relative velocity vector, the combined position uncertainty is modeled by a 2D Gaussian PDF $h(x, y)$:
 $$
 h(x, y) = \frac{\sqrt{e f - g^2 / 4}}{2\pi \sigma_x \sigma_y \sigma_z \sqrt{a}} \exp\left[ -(e x^2 + f y^2 + g x y) \right]
@@ -969,7 +971,7 @@ $$
 P_c = \iint h(\mathbf{x}) u(\mathbf{x} - \mathbf{q}) \, dx \, dy
 $$
 
-#### Step B: Rotation to Eliminate Cross-Terms
+#### **Step B: Rotation to Eliminate Cross-Terms**
 A coordinate rotation by an angle $\phi$ is performed to eliminate the cross-term $g x y$ in the PDF exponent. The rotation angle $\phi$ is determined by solving:
 $$
 (f - e) \sin(\phi) \cos(\phi) + g \left(\cos^2(\phi) - \sin^2(\phi)\right) = 0
@@ -977,7 +979,7 @@ $$
 
 This rotation reorients the coordinate axes to align with the principal axes of the covariance ellipse. The hard-body circle remains circular, but its center moves to a rotated displacement position $\mathbf{q}_r$.
 
-#### Step C: Scaling Transformation to Achieve Radial Symmetry
+#### **Step C: Scaling Transformation to Achieve Radial Symmetry**
 Next, a scaling transformation is applied to one of the coordinate axes (e.g., $y' = y \cdot \sqrt{\alpha/\beta}$). This scaling changes the PDF contours from ellipses into concentric circles, making the probability distribution **radially symmetric**:
 $$
 h(r) \propto \exp(-\alpha r^2)
@@ -1001,13 +1003,13 @@ $$
 
 This reduces the area integral over the hard-body ellipse to a closed-path line integral along its perimeter:
 
-#### Case 1: PDF Origin Lies OUTSIDE the Hard-Body Ellipse (DCA > Hard-Body Size)
+#### **Case 1: PDF Origin Lies OUTSIDE the Hard-Body Ellipse (DCA > Hard-Body Size)**
 When the origin of the probability distribution lies outside the hard-body ellipse, the cumulative probability is given by:
 $$
 P_c = \frac{1}{2\pi} \oint_{\text{ellipse}} \exp(-\alpha r^2) \, d\theta
 $$
 
-#### Case 2: PDF Origin Lies INSIDE the Hard-Body Ellipse (DCA $\le$ Hard-Body Size)
+#### **Case 2: PDF Origin Lies INSIDE the Hard-Body Ellipse (DCA $\le$ Hard-Body Size)**
 If the nominal miss distance is small enough that the PDF origin falls within the hard-body perimeter, an infinitesimal loop around the origin contributes a $2\pi$ term to the line integral:
 $$
 P_c = 1 - \frac{1}{2\pi} \oint_{\text{ellipse}} \exp(-\alpha r^2) \, d\theta
